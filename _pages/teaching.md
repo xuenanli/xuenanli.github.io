@@ -8,7 +8,14 @@ nav_order: 4
 ---
 
 
-<b>Current teaching</b>
+<b>Upcoming teaching</b>
+<ul>
+    <li>Purdue University
+        <ul>
+            <li>Spring 2027 · <a href="{{ '/teaching/math-341/' | relative_url }}">Math 341 — Foundations of Analysis</a></li>
+        </ul>
+    </li>
+</ul>
 
 <b>Previous teaching</b>
 <ul>

@@ -1,0 +1,93 @@
+{% assign link_columns = include.columns | split: "," %}
+<p>
+  {% if page.tentative_schedule_url %}
+    An ambitious and tentative schedule can be found <a href="{{ page.tentative_schedule_url | relative_url }}" aria-label="here (tentative schedule)">here</a>.
+    Below is the up-to-date schedule.
+  {% elsif page.course_url %}
+    This is a very ambitious and tentative schedule. The real up-to-date schedule is listed on the <a href="{{ page.course_url | relative_url }}#schedule">course webpage</a>.
+  {% endif %}
+  <strong class="quiz-date">Blue Tuesday dates</strong> indicate quiz days.
+  <strong class="exam-date">Purple dates</strong> indicate midterm exams.
+</p>
+<div class="table-responsive">
+  <table class="course-schedule" aria-label="{{ include.label | escape }}">
+    <colgroup>
+      <col class="week-column">
+      <col class="date-column">
+      <col>
+      {% for column in link_columns %}
+        <col class="{{ column }}-column">
+      {% endfor %}
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">Week</th>
+        <th scope="col">Date</th>
+        <th scope="col">Topic</th>
+        {% for column in link_columns %}
+          <th scope="col">{{ column | capitalize }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    {% assign weeks = page.schedule | map: "week" | uniq %}
+    {% for week in weeks %}
+      {% assign meetings = page.schedule | where: "week", week %}
+      <tbody>
+        {% for entry in meetings %}
+          <tr>
+            {% if forloop.first %}
+              <th scope="rowgroup" rowspan="{{ meetings.size }}">{{ week | escape }}</th>
+            {% endif %}
+            {% assign date_parts = entry.date | split: ", " %}
+            {% assign day_type = nil %}
+            {% if entry.exam %}
+              {% assign day_type = "exam" %}
+            {% elsif date_parts.first == page.quiz_weekday and entry.quiz != false %}
+              {% assign day_type = "quiz" %}
+            {% endif %}
+            <td>
+              <abbr{% if day_type %} class="{{ day_type }}-date"{% endif %} title="{{ entry.date | escape }}">{{ date_parts.last | escape }}</abbr>
+              {% if day_type %}<span class="sr-only"> ({{ day_type }} day)</span>{% endif %}
+            </td>
+            <td>
+              {% if entry.exam %}
+                <strong class="exam-topic">{{ entry.topic | escape }}</strong>
+              {% else %}
+                {{ entry.topic | escape }}
+              {% endif %}
+              {% if entry.description %}<div>{{ entry.description | escape }}</div>{% endif %}
+            </td>
+            {% for column in link_columns %}
+              {% assign links = entry[column] %}
+              <td class="{{ column }}-cell">
+                {% if links and links.size > 0 %}
+                  <ul>
+                    {% for link in links %}
+                      <li>
+                        {% if link.url %}
+                          <a href="{{ link.url | relative_url | escape }}">{{ link.name | escape }}</a>
+                        {% else %}
+                          {{ link.name | escape }}
+                        {% endif %}
+                      </li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              </td>
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+      {% if page.spring_break.after_week == week %}
+        <tbody id="spring-break">
+          <tr><td colspan="{{ link_columns.size | plus: 3 }}">Spring break · {{ page.spring_break.dates | escape }}</td></tr>
+        </tbody>
+      {% endif %}
+    {% endfor %}
+    {% if page.final_exam %}
+      <tbody id="final-exam">
+        <tr><td colspan="{{ link_columns.size | plus: 3 }}">{{ page.final_exam | escape }}</td></tr>
+      </tbody>
+    {% endif %}
+  </table>
+</div>

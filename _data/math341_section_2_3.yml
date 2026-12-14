@@ -1,0 +1,149 @@
+- number: 1
+  title: The nonnegative real numbers
+  problem: |-
+    Let \(S_1=\{x\in\mathbb R\mid x\ge 0\}\). Determine its lower bounds, prove that \(\inf S_1=0\), and show that \(S_1\) has no upper bound.
+  hint: |-
+    Apply the definition of a lower bound to \(0\in S_1\). Given a proposed upper bound \(u\), find a nonnegative number larger than \(u\).
+  solution: |-
+    Every \(w\le 0\) is a lower bound since \(w\le 0\le x\) for all \(x\in S_1\). Conversely, \(0\in S_1\), so every lower bound is at most \(0\). Thus \(0\) is the greatest lower bound.
+    For any \(u\in\mathbb R\), the number \(|u|+1\) belongs to \(S_1\) and exceeds \(u\). Hence no real number bounds \(S_1\) above.
+
+- number: 2
+  title: The positive real numbers
+  problem: |-
+    For \(S_2=\{x\in\mathbb R\mid x>0\}\), decide which lower and upper bounds exist. Does \(S_2\) have an infimum? A supremum? Justify each answer.
+  hint: |-
+    Test a proposed positive lower bound \(w\) against \(w/2\). For an upper bound, try the construction from Exercise 1.
+  solution: |-
+    Every \(w\le 0\) is a lower bound. If \(w>0\), then \(0<w/2<w\), so \(w\) fails to be a lower bound. Thus \(\inf S_2=0\), even though \(0\notin S_2\).
+    Every real \(u\) is exceeded by \(|u|+1\in S_2\). There is no upper bound and therefore no supremum in \(\mathbb R\).
+
+- number: 3
+  title: Reciprocals of natural numbers
+  problem: |-
+    Let \(S_3=\{1/n\mid n\in\mathbb N\}\). Prove that \(\sup S_3=1\) and \(\inf S_3\ge 0\).
+  hint: |-
+    Use \(n\ge 1\). Which term attains the upper bound? What does the existence of a lower bound tell you about the infimum?
+  solution: |-
+    For every \(n\in\mathbb N\), we have \(0<1/n\le 1\). Equality on the right holds for \(n=1\), so \(1\) is the maximum and hence the supremum.
+    Since \(S_3\) is nonempty and bounded below by \(0\), completeness gives an infimum. As the greatest lower bound it is at least \(0\). The Archimedean property in §2.4 will give equality.
+
+- number: 4
+  title: Alternating terms
+  problem: |-
+    Determine the infimum and supremum of \(S_4=\{1-(-1)^n/n\mid n\in\mathbb N\}\).
+  hint: |-
+    Separate odd and even indices. Compare the terms in each group with the first term of that group.
+  solution: |-
+    For odd \(n\), the term is \(1+1/n\), which lies in \((1,2]\) and equals \(2\) at \(n=1\). For even \(n\), we have \(n\ge 2\), so \(1-1/n\) lies in \([1/2,1)\) and equals \(1/2\) at \(n=2\).
+    Both bounds are attained. Thus \(\inf S_4=1/2\) and \(\sup S_4=2\).
+
+- number: 5
+  title: Bounds from inequalities
+  problem: |-
+    For each set of real numbers, find its infimum and supremum whenever they exist in \(\mathbb R\).
+    (a) \(A=\{x\mid 2x+5>0\}\).
+    (b) \(B=\{x\mid x+2\ge x^2\}\).
+    (c) \(C=\{x\ne 0\mid x<1/x\}\).
+    (d) \(D=\{x\mid x^2-2x-5<0\}\).
+  hint: |-
+    (a) Isolate \(x\).
+    (b) Factor \(x^2-x-2\).
+    (c) Consider positive and negative \(x\) separately before multiplying by \(x\).
+    (d) Complete the square. As in §2.1, assume the existence of positive square roots, proved in §2.4.
+  solution: |-
+    (a) We obtain \(A=(-5/2,\infty)\). If \(w>-5/2\), the midpoint of \(-5/2\) and \(w\) belongs to \(A\) and is smaller than \(w\). Thus \(\inf A=-5/2\). Since \(|u|+1\in A\) exceeds any proposed upper bound \(u\), there is no supremum.
+    (b) The inequality becomes \((x-2)(x+1)\le 0\), giving \(B=[-1,2]\). Both endpoints belong to \(B\), so \(\inf B=-1\) and \(\sup B=2\).
+    (c) For \(x>0\) we need \(x^2<1\), giving \(0<x<1\). For \(x<0\) the inequality reverses, giving \(x^2>1\), hence \(x<-1\). Thus \(C=(-\infty,-1)\cup(0,1)\). For each \(v<1\), the midpoint of \(\max\{v,0\}\) and \(1\) lies in \(C\) above \(v\). Hence \(\sup C=1\). For any real \(w\), the element \(-|w|-2\) lies below \(w\), so no infimum exists.
+    (d) We need \((x-1)^2<6\), so \(D=(1-\sqrt 6,1+\sqrt 6)\). For every \(\varepsilon>0\), put \(h=\min\{\varepsilon/2,\sqrt 6\}\). Moving each endpoint inward by \(h\) gives an element of \(D\) within \(\varepsilon\) of that endpoint. Thus \(\inf D=1-\sqrt 6\) and \(\sup D=1+\sqrt 6\).
+
+- number: 6
+  title: Reflection and the infimum
+  problem: |-
+    Suppose \(S\subseteq\mathbb R\) is nonempty and bounded below. For \(-S=\{-s\mid s\in S\}\), prove that \(\inf S=-\sup(-S)\).
+  hint: |-
+    Negate the inequality \(w\le s\). Which bounds of \(S\) become upper bounds of \(-S\)?
+  solution: |-
+    A real number \(w\) is a lower bound of \(S\) exactly when \(-w\) is an upper bound of \(-S\). Thus \(-S\) is nonempty and bounded above, so \(u=\sup(-S)\) exists by completeness.
+    Since \(u\) bounds \(-S\) above, \(-u\) bounds \(S\) below. For every lower bound \(w\) of \(S\), we have \(u\le -w\), hence \(w\le -u\). This makes \(-u\) the greatest lower bound of \(S\).
+
+- number: 7
+  title: An upper bound in the set
+  problem: |-
+    An upper bound \(u\) of \(S\subseteq\mathbb R\) also belongs to \(S\). Prove that \(u=\sup S\).
+  hint: |-
+    Compare \(u\), viewed as an element of \(S\), with an arbitrary upper bound \(v\).
+  solution: |-
+    Every upper bound \(v\) of \(S\) satisfies \(s\le v\) for all \(s\in S\). Taking \(s=u\) gives \(u\le v\). Thus \(u\) is an upper bound no larger than any other upper bound, which means \(u=\sup S\).
+
+- number: 8
+  title: Excluding all larger numbers
+  problem: |-
+    Let \(S\subseteq\mathbb R\) be nonempty and \(u\in\mathbb R\). Prove that \(u\) bounds \(S\) above if and only if every real \(t>u\) lies outside \(S\).
+  hint: |-
+    What would it mean for \(u\) to fail to be an upper bound?
+  solution: |-
+    If \(u\) is an upper bound, every element of \(S\) is at most \(u\), so no \(t>u\) can belong to \(S\).
+    Conversely, suppose every \(t>u\) lies outside \(S\). If some \(s\in S\) satisfied \(s>u\), taking \(t=s\) would contradict this condition. Thus \(s\le u\) for all \(s\in S\).
+
+- number: 9
+  title: Perturbing the supremum
+  problem: |-
+    Suppose \(S\) is a nonempty set of real numbers with \(u=\sup S\). For each \(n\in\mathbb N\), prove that \(u-1/n\) fails to bound \(S\) above while \(u+1/n\) does bound it above.
+  hint: |-
+    In the approximation property of the supremum, set \(\varepsilon=1/n\).
+  solution: |-
+    Fix \(n\in\mathbb N\). Since \(1/n>0\), Lemma 2.3.4 gives some \(s\in S\) with \(s>u-1/n\). This rules out \(u-1/n\) as an upper bound.
+    Every \(t\in S\) satisfies \(t\le u<u+1/n\), so \(u+1/n\) is an upper bound. Exercise 3 in §2.4 asks you to prove the converse.
+
+- number: 10
+  title: The supremum of a union
+  problem: |-
+    Prove that the union of two bounded subsets \(A,B\) of \(\mathbb R\) is bounded. When both sets are nonempty, also prove
+    \[\sup(A\cup B)=\sup\{\sup A,\sup B\}.\]
+  hint: |-
+    Combine two lower bounds by taking the smaller one. How should you combine upper bounds? Every upper bound of the union bounds both sets.
+  solution: |-
+    Choose a lower and an upper bound for each set. The smaller lower bound and the larger upper bound enclose every element of \(A\cup B\), proving boundedness.
+    Now assume both sets are nonempty. By completeness, \(a=\sup A\) and \(b=\sup B\) exist. Then \(m=\max\{a,b\}\) bounds the union above. Every upper bound \(v\) of the union satisfies \(a\le v\) and \(b\le v\), so \(m\le v\). Thus \(\sup(A\cup B)=m\), and \(m=\sup\{a,b\}\) by Exercise 7.
+
+- number: 11
+  title: Bounds of a subset
+  problem: |-
+    Suppose \(S\subseteq\mathbb R\) is bounded and \(S_0\subseteq S\) is nonempty. Prove
+    \[\inf S\le\inf S_0\le\sup S_0\le\sup S.\]
+  hint: |-
+    Which bounds of \(S\) also work for \(S_0\)? To prove the middle inequality, pick an element of \(S_0\).
+  solution: |-
+    Every bound of \(S\) also bounds \(S_0\) on the same side. Both sets are nonempty and bounded, so all four quantities exist. Since \(\inf S\) is a lower bound of \(S_0\), we have \(\inf S\le\inf S_0\). Similarly, \(\sup S\) bounds \(S_0\) above, giving \(\sup S_0\le\sup S\).
+    Choosing \(s\in S_0\) gives \(\inf S_0\le s\le\sup S_0\), which completes the chain.
+
+- number: 12
+  title: Adjoining one element
+  problem: |-
+    Suppose \(S\subseteq\mathbb R\) contains \(s^*=\sup S\). For any \(u\in\mathbb R\setminus S\), prove
+    \[\sup(S\cup\{u\})=\sup\{s^*,u\}.\]
+  hint: |-
+    Does the larger of \(s^*\) and \(u\) belong to the enlarged set?
+  solution: |-
+    Let \(m=\max\{s^*,u\}\). Each \(s\in S\) satisfies \(s\le s^*\le m\), and \(u\le m\). Thus \(m\) bounds \(S\cup\{u\}\) above. Since both \(s^*\) and \(u\) belong to the enlarged set, so does \(m\). Exercise 7 gives \(\sup(S\cup\{u\})=m\). The same argument gives \(\sup\{s^*,u\}=m\).
+
+- number: 13
+  title: Finite sets attain their suprema
+  problem: |-
+    Prove that every finite, nonempty set \(S\subseteq\mathbb R\) has a supremum and that \(\sup S\in S\).
+  hint: |-
+    Induct on the number of elements. Remove one element, apply the induction hypothesis, then use Exercise 12 to put it back.
+  solution: |-
+    For a singleton \(\{a\}\), the supremum is \(a\) by Exercise 7. Assume the claim holds for every set of \(n\) real numbers, where \(n\ge 1\).
+    Let \(S\) have \(n+1\) elements. Choose \(u\in S\) and put \(T=S\setminus\{u\}\). By induction \(s^*=\sup T\) exists and lies in \(T\). Exercise 12 gives \(\sup S=\max\{s^*,u\}\), which belongs to \(S\). This proves the claim by induction.
+
+- number: 14
+  title: Approximating the infimum
+  problem: |-
+    Let \(S\subseteq\mathbb R\) be nonempty and bounded below, and let \(w\) be a lower bound. Prove that \(w=\inf S\) if and only if for every \(\varepsilon>0\) some \(t\in S\) satisfies \(t<w+\varepsilon\).
+  hint: |-
+    If \(w\) is the greatest lower bound, can \(w+\varepsilon\) be a lower bound? For the converse, compare \(w\) with an arbitrary \(v>w\).
+  solution: |-
+    Suppose \(w=\inf S\). For \(\varepsilon>0\), the number \(w+\varepsilon\) exceeds the greatest lower bound. It must therefore exceed some \(t\in S\).
+    Conversely, suppose the approximation condition holds. Given \(v>w\), set \(\varepsilon=v-w>0\). There is \(t\in S\) with \(t<w+\varepsilon=v\), so \(v\) cannot be a lower bound. Since \(w\) is a lower bound and no larger number is one, \(w=\inf S\).

@@ -1,0 +1,141 @@
+- number: 1
+  title: Reading domains from formulas
+  problem: |-
+    For each formula find the continuity set and identify the rules used.
+    (a) \((x^2+2x+1)/(x^2+1)\)
+    (b) \(\sqrt{x+\sqrt x}\)
+    (c) \(\sqrt{1+|\sin x|}/x\)
+    (d) \(\cos\sqrt{1+x^2}\)
+  hint: |-
+    Start with the innermost functions, checking every radical and denominator.
+  solution: |-
+    (a) Both polynomials are continuous and \(x^2+1>0\). The quotient rule gives all of \(\mathbb R\).
+    (b) The inner root requires \(x\ge0\). On this set the sum is continuous and nonnegative, so the second root gives continuity on \([0,\infty)\).
+    (c) Sine, absolute value, addition and square root give a continuous numerator on \(\mathbb R\). Division restricts continuity to \(\mathbb R\setminus\{0\}\).
+    (d) The positive polynomial under the root gives a continuous inner function everywhere. Composition with cosine gives all of \(\mathbb R\).
+
+- number: 2
+  title: Positive integer powers
+  problem: |-
+    Show that \(x\mapsto f(x)^n\) is continuous on \(A\) whenever \(f\) is continuous there and \(n\in\mathbb N\).
+  hint: |-
+    Use induction, writing each power as a product.
+  solution: |-
+    For \(n=1\) the assertion is the hypothesis. If \(f^n\) is continuous on \(A\), then \(f^{n+1}=f^nf\) is continuous by the product rule. This proves the claim for every positive integer.
+
+- number: 3
+  title: Cancellation of discontinuities
+  problem: |-
+    Find two functions discontinuous at the same point whose (a) sum and (b) product are continuous there.
+  hint: |-
+    Try two complementary indicator functions.
+  solution: |-
+    Let \(f=1\) on the rationals and \(0\) elsewhere, and put \(g=1-f\). Density of rationals and irrationals shows both functions are discontinuous at every point. Yet (a) \(f+g=1\) and (b) \(fg=0\) everywhere.
+
+- number: 4
+  title: The fractional part
+  problem: |-
+    Locate the continuity points of \(x-\lfloor x\rfloor\) on the real line.
+  hint: |-
+    Look at the endpoints of each interval on which the floor is constant.
+  solution: |-
+    For \(m<x<m+1\) with \(m\in\mathbb Z\), the formula is \(x-m\), hence continuous. At \(m\) the left limit is \(1\) while the value is \(0\). The continuity set is \(\mathbb R\setminus\mathbb Z\).
+
+- number: 5
+  title: A discontinuous outer function
+  problem: |-
+    Let \(f(x)=x+1\). Put \(g(1)=0\) and \(g(x)=2\) elsewhere. Show the limit of \(g\circ f\) at \(0\) differs from its value there, and explain why Theorem 5.2.6 allows this.
+  hint: |-
+    Find where \(f(x)=1\).
+  solution: |-
+    The composition equals \(2\) for every \(x\ne0\), so its limit at \(0\) is \(2\). Its value there is \(g(1)=0\). The outer function fails continuity at precisely the required input \(f(0)=1\).
+
+- number: 6
+  title: A limit through a continuous function
+  problem: |-
+    For real functions \(f,g\) on \(\mathbb R\), suppose \(\lim_{x\to c}f(x)=b\) and \(g\) is continuous at \(b\). Prove \(\lim_{x\to c}g(f(x))=g(b)\).
+  hint: |-
+    Ask \(g\) first for its input tolerance. The inner function may equal \(b\) repeatedly.
+  solution: |-
+    For error \(\varepsilon>0\), choose \(\eta>0\) so \(|y-b|<\eta\) implies \(|g(y)-g(b)|<\varepsilon\). The inner limit gives \(\delta>0\) so \(0<|x-c|<\delta\) forces \(|f(x)-b|<\eta\). Substituting \(y=f(x)\) gives the required bound, including when \(f(x)=b\).
+
+- number: 7
+  title: A continuous magnitude
+  problem: |-
+    Construct a function on \([0,1]\) discontinuous at every point whose absolute value is continuous.
+  hint: |-
+    Use outputs with equal magnitude and opposite signs.
+  solution: |-
+    Assign \(1\) to rational inputs and \(-1\) to irrational inputs. Every relative neighborhood, even at an endpoint, contains both kinds of input. The two image values prevent continuity anywhere, but the absolute value is the constant \(1\).
+
+- number: 8
+  title: Agreement on the rationals
+  problem: |-
+    Continuous functions \(f,g\) on \(\mathbb R\) agree on \(\mathbb Q\). Must they agree everywhere?
+  hint: |-
+    Use a common rational sequence.
+  solution: |-
+    Yes. Given \(x\), take rationals \(r_n\to x\) by density. Continuity gives \(f(x)=\lim f(r_n)=\lim g(r_n)=g(x)\).
+
+- number: 9
+  title: Dyadic zeros
+  problem: |-
+    Suppose \(h\) is continuous on \(\mathbb R\) and \(h(m/2^n)=0\) for every integer \(m\) and positive integer \(n\). Show \(h\) vanishes identically.
+  hint: |-
+    Approximate \(2^n x\) from below by an integer.
+  solution: |-
+    Put \(r_n=\lfloor 2^n x\rfloor/2^n\). Since \(0\le x-r_n<2^{-n}\), we have \(r_n\to x\). Hence \(h(x)=\lim h(r_n)=0\).
+
+- number: 10
+  title: The positive set
+  problem: |-
+    For a continuous \(f\) on \(\mathbb R\), put \(P=\{x\mid f(x)>0\}\). Show every \(c\in P\) has a neighborhood contained in \(P\).
+  hint: |-
+    Keep the output within half its current distance from zero.
+  solution: |-
+    Continuity with \(\varepsilon=f(c)/2>0\) gives a \(\delta>0\) such that \(f(x)>f(c)/2>0\) on \(V_\delta(c)\). This is the desired inclusion.
+
+- number: 11
+  title: Limits preserve a weak inequality
+  problem: |-
+    For continuous \(f,g\) on \(\mathbb R\), let \(S=\{x\mid f(x)\ge g(x)\}\). Prove that \(s_n\in S\) and \(s_n\to s\) imply \(s\in S\).
+  hint: |-
+    Use continuity of the difference and the order law for limits.
+  solution: |-
+    The continuous difference has \((f-g)(s)=\lim (f-g)(s_n)\ge0\) because every term is nonnegative. Therefore \(f(s)\ge g(s)\).
+
+- number: 12
+  title: An additive function continuous at one point
+  problem: |-
+    Suppose \(f(x+y)=f(x)+f(y)\) on \(\mathbb R\) and \(f\) is continuous at \(x_0\). Prove continuity everywhere.
+  hint: |-
+    Express a change of input by \(t\) both at \(x_0\) and at any other point.
+  solution: |-
+    For all \(x,t\), \(f(x+t)-f(x)=f(t)=f(x_0+t)-f(x_0)\). As \(t\to0\) the last difference tends to zero by continuity at \(x_0\). This proves continuity at arbitrary \(x\).
+
+- number: 13
+  title: Continuous additive functions
+  problem: |-
+    For an additive continuous function \(f\) on \(\mathbb R\) write \(c=f(1)\). Prove \(f(x)=cx\) for every \(x\).
+  hint: |-
+    Find the values at integers, then divide by a positive integer.
+  solution: |-
+    Additivity gives \(f(0)=0\) and \(f(-x)=-f(x)\). Repeated addition gives \(f(m)=mc\) for integers \(m\) and \(nf(m/n)=f(m)\) for \(n\ge1\). Thus \(f(r)=cr\) for rational \(r\). Continuous functions agreeing on the rationals agree everywhere by Exercise 8.
+
+- number: 14
+  title: A multiplicative translation law
+  problem: |-
+    Suppose \(g(x+y)=g(x)g(y)\) for real inputs. Show that continuity at zero implies continuity everywhere. Also show that a single zero forces \(g\) to vanish identically.
+  hint: |-
+    Compare \(g(x+t)\) to \(g(x)g(0)\) and write any argument as a sum involving the zero.
+  solution: |-
+    As \(t\to0\), continuity at zero gives \(g(x+t)=g(x)g(t)\to g(x)g(0)=g(x)\). If \(g(a)=0\), then \(g(x)=g(a)g(x-a)=0\) for every \(x\), even without continuity.
+
+- number: 15
+  title: Pointwise maximum
+  problem: |-
+    For \(f,g\) continuous at \(c\), put \(h(x)=\sup\{f(x),g(x)\}\). Prove \(h=(f+g+|f-g|)/2\) and deduce continuity at \(c\).
+  hint: |-
+    Consider which of the two values is larger at an arbitrary point.
+  solution: |-
+    Where \(f(x)\ge g(x)\) the expression simplifies to \(f(x)\). Where \(g(x)>f(x)\) it simplifies to \(g(x)\). This gives the maximum in either case. The sum and difference rules, continuity of absolute value and multiplication by \(1/2\) give continuity of \(h\) at \(c\).

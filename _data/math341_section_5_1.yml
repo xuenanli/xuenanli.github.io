@@ -1,0 +1,138 @@
+- number: 1
+  title: A sequence test
+  problem: |-
+    Prove the equivalence between continuity of \(f\colon A\to\mathbb R\) at \(c\in A\) and \(f(x_n)\to f(c)\) for every sequence in \(A\) tending to \(c\).
+  hint: |-
+    For the reverse implication, suppose the same positive error persists at arbitrarily small distances.
+  solution: |-
+    Under continuity, an \(\varepsilon\) determines a \(\delta\), and \(|x_n-c|<\delta\) eventually forces \(|f(x_n)-f(c)|<\varepsilon\) eventually. If continuity fails, fix \(\varepsilon_0>0\) for which every \(\delta\) fails. With \(\delta=1/n\) choose \(x_n\in A\) within \(1/n\) of \(c\) whose output differs from \(f(c)\) by at least \(\varepsilon_0\). This sequence violates the stated condition.
+
+- number: 2
+  title: A witness to discontinuity
+  problem: |-
+    Show that \(f\) is discontinuous at \(c\in A\) exactly when some sequence in \(A\) tends to \(c\) without its images tending to \(f(c)\).
+  hint: |-
+    Negate the conclusion of Exercise 1, including its quantifier.
+  solution: |-
+    The negation of “every sequence in \(A\) converging to \(c\) has images converging to \(f(c)\)” asserts the existence of a sequence meeting the input condition and failing the output condition. By Exercise 1 this is equivalent to discontinuity.
+
+- number: 3
+  title: Joining two continuous functions
+  problem: |-
+    Assume \(a<b<c\), with \(f\) continuous on \([a,b]\) and \(g\) continuous on \([b,c]\). If \(f(b)=g(b)\), prove that using \(f\) on the first interval and \(g\) on the second gives a continuous function \(h\) on \([a,c]\).
+  hint: |-
+    At the join use the smaller of two radii.
+  solution: |-
+    Away from \(b\), a radius smaller than the distance to \(b\) reduces the problem to the corresponding branch. At \(b\) take radii for the same \(\varepsilon\) from the two continuity tests. Their minimum works on both sides because each output is compared to the same number \(h(b)=f(b)=g(b)\).
+
+- number: 4
+  title: The greatest integer function
+  problem: |-
+    Write \(\lfloor x\rfloor\) for the largest integer at most \(x\). Find the continuity sets of (a) \(\lfloor x\rfloor\), (b) \(x\lfloor x\rfloor\), (c) \(\lfloor\sin x\rfloor\), and (d) \(\lfloor1/x\rfloor\) for \(x\ne0\).
+  hint: |-
+    Look at integer crossings, then check what happens when the sine merely touches an integer.
+  solution: |-
+    (a) The floor is locally constant off \(\mathbb Z\) and jumps by one at each integer.
+    (b) At an integer \(m\) the left limit is \(m(m-1)\) while the right limit and value are \(m^2\). They agree only at \(0\). Thus continuity holds off \(\mathbb Z\setminus\{0\}\).
+    (c) At \(k\pi\) the sign changes, giving a jump. At \(\pi/2+2k\pi\) the value is \(1\) but nearby values are \(0\). At minima the floor stays \(-1\). All points except the two indicated families are continuity points, with \(k\in\mathbb Z\).
+    (d) On the punctured line \(1/x\) crosses every nonzero integer at its reciprocal and is locally separated from integers elsewhere. Exclude precisely \(x=1/m\) for \(m\in\mathbb Z\setminus\{0\}\) from this domain.
+
+- number: 5
+  title: Removing a hole
+  problem: |-
+    Can \((x^2+x-6)/(x-2)\) be assigned a value at \(2\) to make it continuous there?
+  hint: |-
+    Factor the numerator before taking the limit.
+  solution: |-
+    Since \(x^2+x-6=(x-2)(x+3)\), the punctured formula equals \(x+3\). The limit is \(5\). Assigning \(5\) gives continuity, and no other value works.
+
+- number: 6
+  title: Comparing two nearby values
+  problem: |-
+    Suppose \(f\colon A\to\mathbb R\) is continuous at \(c\in A\). For every \(\varepsilon>0\), find a neighborhood of \(c\) on which any two domain points have images less than \(\varepsilon\) apart.
+  hint: |-
+    Insert \(f(c)\) between the two outputs.
+  solution: |-
+    Choose \(\delta\) for error \(\varepsilon/2\) at \(c\). For \(x,y\in A\cap V_\delta(c)\) we have \(|f(x)-f(y)|\le |f(x)-f(c)|+|f(y)-f(c)|<\varepsilon\).
+
+- number: 7
+  title: Stability of a positive value
+  problem: |-
+    If \(f\colon\mathbb R\to\mathbb R\) is continuous at \(c\) and \(f(c)>0\), show that \(f\) stays positive on some neighborhood of \(c\).
+  hint: |-
+    Choose the error using the distance from \(f(c)\) to zero.
+  solution: |-
+    Taking \(\varepsilon=f(c)/2\) gives a radius on which \(f(x)>f(c)-\varepsilon=f(c)/2>0\).
+
+- number: 8
+  title: Limits of zeros
+  problem: |-
+    Let \(S\) be the set of zeros of a continuous real function on \(\mathbb R\). Prove that if \(x_n\in S\) and \(x_n\to x\), then \(x\in S\).
+  hint: |-
+    Compute the limit of the images in two ways.
+  solution: |-
+    Continuity gives \(f(x)=\lim f(x_n)\). Every image equals zero, so \(f(x)=0\) and \(x\in S\).
+
+- number: 9
+  title: Restriction of a function
+  problem: |-
+    For \(A\subseteq B\subseteq\mathbb R\), let \(g=f|_A\) where \(f\colon B\to\mathbb R\). At \(c\in A\), (a) prove continuity passes from \(f\) to \(g\), and (b) disprove the converse.
+  hint: |-
+    Removing inputs can eliminate a sequence that witnesses discontinuity.
+  solution: |-
+    (a) Every sequence in \(A\) approaching \(c\) is also in \(B\), so \(g(x_n)=f(x_n)\to f(c)=g(c)\).
+    (b) On \(\mathbb R\) let \(f\) equal \(1\) on the rationals and \(0\) elsewhere. On \(A=\mathbb Q\) the restriction is constant, while at \(c=0\) irrational inputs tending to \(0\) disprove continuity of \(f\).
+
+- number: 10
+  title: Absolute value
+  problem: |-
+    Prove that \(x\mapsto |x|\) is continuous at every real number.
+  hint: |-
+    Use the reverse triangle inequality.
+  solution: |-
+    For all \(x,c\), \(\big||x|-|c|\big|\le |x-c|\). Thus \(\delta=\varepsilon\) works at every \(c\).
+
+- number: 11
+  title: A bound on output differences
+  problem: |-
+    A function \(f\) on \(\mathbb R\) satisfies \(|f(x)-f(y)|\le K|x-y|\) for some fixed \(K>0\). Deduce continuity everywhere.
+  hint: |-
+    Solve \(K\delta=\varepsilon\).
+  solution: |-
+    Fix \(c\) and \(\varepsilon>0\). If \(|x-c|<\varepsilon/K\), then \(|f(x)-f(c)|\le K|x-c|<\varepsilon\). The same radius works for every \(c\).
+
+- number: 12
+  title: Vanishing on a dense set
+  problem: |-
+    A continuous function \(f\) on \(\mathbb R\) vanishes at every rational number. Show it vanishes everywhere.
+  hint: |-
+    Approach any input by rational inputs.
+  solution: |-
+    For each \(x\), density gives \(r_n\in\mathbb Q\) with \(|r_n-x|<1/n\). Then \(f(x)=\lim f(r_n)=0\) by continuity.
+
+- number: 13
+  title: Two affine formulas
+  problem: |-
+    Determine the points of continuity of \(g(x)=2x\) for rational \(x\) and \(g(x)=x+3\) otherwise.
+  hint: |-
+    The two limiting formulas must agree. Show agreement is sufficient too.
+  solution: |-
+    Rational and irrational sequences approaching \(c\) give limits \(2c\) and \(c+3\), forcing \(c=3\). There \(g(3)=6\) and both formulas give \(|g(x)-6|\le2|x-3|\). The radius \(\varepsilon/2\) proves continuity at this one point.
+
+- number: 14
+  title: Large denominators in every interval
+  problem: |-
+    On \((0,\infty)\) put \(k(x)=0\) for irrational \(x\) and \(k(m/n)=n\) for positive reduced fractions. Show that \(k\) is unbounded on every open subinterval and nowhere continuous.
+  hint: |-
+    Count the fractions with bounded denominator in a bounded interval.
+  solution: |-
+    Choose a nonempty bounded open interval inside the given interval. For each \(n\le N\) only finitely many numerators yield a fraction in it. Infinitely many rationals lie there by density, so some reduced denominator exceeds \(N\). This proves unboundedness. At any point of continuity the error bound \(1\) would give \(|k(x)|<|k(c)|+1\) on a neighborhood, a contradiction.
+
+- number: 15
+  title: Two distinct limiting values
+  problem: |-
+    A bounded function \(f\) on \((0,1)\) has no limit at zero. Construct two sequences there tending to zero whose images both converge but have different limits.
+  hint: |-
+    Extract one limiting value first. Use failure of convergence to that number to find a second sequence.
+  solution: |-
+    By Bolzano–Weierstrass, some subsequence of \(f(1/(n+1))\) converges to \(L\). Call its inputs \(x_j\). Since \(L\) is not the limit at zero, some \(\varepsilon_0>0\) allows choices \(0<t_n<1/(n+1)\) with \(|f(t_n)-L|\ge\varepsilon_0\). Boundedness gives a convergent subsequence of these images, with inputs \(y_j\) and limit \(M\). Passing to the limit gives \(|M-L|\ge\varepsilon_0\). Both input sequences tend to zero.

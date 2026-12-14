@@ -1,0 +1,134 @@
+- number: 1
+  title: Extremes of an increasing function
+  problem: |-
+    Let \(f\) be increasing on \([a,b]\). Show that \(a\) is a minimum point and \(b\) a maximum point. Prove the minimum point is unique when \(f\) increases strictly.
+  hint: |-
+    Compare every input with both endpoints.
+  solution: |-
+    Since \(a\le x\le b\), we have \(f(a)\le f(x)\le f(b)\). Strict increase gives \(f(a)<f(x)\) whenever \(x>a\), so only \(a\) attains the minimum.
+
+- number: 2
+  title: Sums of increasing functions
+  problem: |-
+    Suppose \(f,g\) increase on an interval \(I\). Show that \(f+g\) increases, strictly if \(f\) increases strictly.
+  hint: |-
+    Add the inequalities for an ordered pair.
+  solution: |-
+    For \(x<y\), add \(f(x)\le f(y)\) and \(g(x)\le g(y)\) to obtain \((f+g)(x)\le(f+g)(y)\). If the first inequality is strict, so is the resulting one.
+
+- number: 3
+  title: A product that decreases at first
+  problem: |-
+    Check that \(f(x)=x\) and \(g(x)=x-1\) both increase strictly on \([0,1]\) but their product fails to be increasing.
+  hint: |-
+    Evaluate the product at zero and halfway along the interval.
+  solution: |-
+    For \(x<y\), each function increases by \(y-x>0\). Yet \((fg)(0)=0\) and \((fg)(1/2)=-1/4\), contrary to increase.
+
+- number: 4
+  title: Positive factors
+  problem: |-
+    Prove the product of positive increasing functions \(f,g\) on an interval is increasing.
+  hint: |-
+    Change one factor at a time.
+  solution: |-
+    For \(x<y\), positivity preserves both inequalities in \(f(x)g(x)\le f(y)g(x)\le f(y)g(y)\). Thus \(fg\) increases.
+
+- number: 5
+  title: Continuity at a left endpoint
+  problem: |-
+    For \(a<b\) and increasing \(f\) on \([a,b]\), prove continuity at \(a\) is equivalent to \(f(a)=\inf\{f(x)\mid a<x\le b\}\).
+  hint: |-
+    Show that the displayed infimum is the right limit.
+  solution: |-
+    Let \(L\) denote the infimum, finite since \(f(a)\) is a lower bound. Given \(\varepsilon>0\), take \(v>a\) with \(f(v)<L+\varepsilon\). For \(a<x<v\), \(L\le f(x)\le f(v)<L+\varepsilon\), giving \(f(a+)=L\). The relative continuity test at \(a\) requires exactly \(L=f(a)\).
+
+- number: 6
+  title: A single alternating sequence
+  problem: |-
+    For increasing \(f\) on \(I\) and interior \(c\), prove continuity at \(c\) is equivalent to the existence of \(x_n\to c\) in \(I\) with odd terms below \(c\), even terms above \(c\) and \(f(x_n)\to f(c)\).
+  hint: |-
+    Separate the odd and even subsequences and identify their limits using monotonicity.
+  solution: |-
+    Under continuity choose \(r>0\) with \([c-r,c+r]\subseteq I\) and take \(x_n=c+(-1)^nr/n\). Conversely, the two subsequences of any sequence as specified have image limits \(f(c-)\) and \(f(c+)\) by Theorem 5.6.1. Both equal \(f(c)\) since the full image sequence converges to it. Corollary 5.6.2 gives continuity.
+
+- number: 7
+  title: The jump as a smallest possible gap
+  problem: |-
+    For increasing \(f\) on \(I\) and interior \(c\), show \(j_f(c)=\inf\{f(y)-f(x)\mid x,y\in I,\ x<c<y\}\).
+  hint: |-
+    Approximate the supremum on the left and the infimum on the right separately.
+  solution: |-
+    Write \(L=f(c-)\) and \(R=f(c+)\). Each listed difference is at least \(R-L\). For any \(\varepsilon>0\), choose \(x<c\) with \(f(x)>L-\varepsilon/2\) and \(y>c\) with \(f(y)<R+\varepsilon/2\). Their difference is below \(R-L+\varepsilon\), proving the infimum is \(R-L\).
+
+- number: 8
+  title: Comparing inverses
+  problem: |-
+    Suppose \(f,g\) are strictly increasing on \(I\) and \(f(x)>g(x)\) for every \(x\in I\). Prove \(f^{-1}(y)<g^{-1}(y)\) for \(y\in f(I)\cap g(I)\).
+  hint: |-
+    Evaluate \(f\) at the input where \(g\) reaches \(y\).
+  solution: |-
+    Let \(u=f^{-1}(y)\) and \(v=g^{-1}(y)\). Then \(f(v)>g(v)=y=f(u)\). Strict increase of \(f\) forces \(v>u\).
+
+- number: 9
+  title: An inverse equal to the original function
+  problem: |-
+    On \([0,1]\) define \(f(x)=x\) on rational inputs and \(f(x)=1-x\) on irrational inputs. Show \(f(f(x))=x\), establish injectivity and identify the unique point of continuity.
+  hint: |-
+    Reflection in \(1/2\) preserves irrationality.
+  solution: |-
+    Each rational is fixed. For irrational \(x\), the number \(1-x\) is irrational and the next application gives \(1-(1-x)=x\). Applying \(f\) to an equality of two images therefore proves injectivity. At any \(c\), approaching by rational and irrational inputs gives respective limits \(c\) and \(1-c\), so continuity forces \(c=1/2\). There \(|f(x)-1/2|=|x-1/2|\) proves continuity.
+
+- number: 10
+  title: An interior extreme value
+  problem: |-
+    A continuous function \(f\) on \([a,b]\) has an absolute maximum or minimum at \(a<c<b\). Show \(f\) cannot be injective.
+  hint: |-
+    Find an output reached on both sides of \(c\).
+  solution: |-
+    For a maximum, if an endpoint has the same value as \(c\), injectivity already fails. Otherwise choose \(v\) strictly between \(\max\{f(a),f(b)\}\) and \(f(c)\). By the Intermediate Value Theorem, \(v\) is reached in both \((a,c)\) and \((c,b)\). For a minimum apply the argument to \(-f\).
+
+- number: 11
+  title: A gap in the image
+  problem: |-
+    Let \(f(x)=x\) on \([0,1]\) and \(f(x)=1+x\) on \((1,2]\). Show \(f\) and its inverse are strictly increasing. Determine where each is continuous.
+  hint: |-
+    Write down the range before testing the inverse at a boundary.
+  solution: |-
+    The branches strictly increase and every second-branch value exceeds every first-branch value. Thus \(f\) and its inverse are strictly increasing. The right limit of \(f\) at \(1\) is \(2\), but \(f(1)=1\). Elsewhere \(f\) is continuous. The inverse on \([0,1]\cup(2,3]\) equals \(y\) on the first piece and \(y-1\) on the second. Every point has a relative neighborhood contained in its own piece, so the inverse is continuous everywhere on its domain.
+
+- number: 12
+  title: A continuous injection on an interval
+  problem: |-
+    Suppose \(f\) is continuous and injective on \([0,1]\) with \(f(0)<f(1)\). Prove it increases strictly.
+  hint: |-
+    For three ordered inputs, the middle output must lie strictly between the outer two.
+  solution: |-
+    For \(u<v<w\), if \(f(v)\) were above both outer values, a level strictly between their maximum and \(f(v)\) would occur on both sides by the Intermediate Value Theorem. The same applies below both outer values, and equalities contradict injectivity. Hence \(f(v)\) lies strictly between the outer values. Using \(0,v,1\) gives \(f(0)<f(v)<f(1)\). For \(0<x<y\le1\) apply the same fact to \(0,x,y\) to get \(f(x)<f(y)\). Pairs starting at zero are already covered.
+
+- number: 13
+  title: Exactly two preimages
+  problem: |-
+    Show that a function \(h\) on \([0,1]\) taking each of its attained values exactly twice cannot be continuous everywhere.
+  hint: |-
+    If two points maximize \(h\), count crossings of a level just below the maximum. Repeat for the minimum.
+  solution: |-
+    Assume continuity. The function is nonconstant, and its maximum \(M\) occurs at exactly two points \(c_1<c_2\). Choose \(d\) between them, so \(h(d)<M\). If \(c_1>0\), choose a level between \(\max\{h(0),h(d)\}\) and \(M\). It occurs in \((0,c_1)\), \((c_1,d)\) and \((d,c_2)\), a contradiction. Thus \(c_1=0\). If \(c_2<1\), a level between \(\max\{h(d),h(1)\}\) and \(M\) similarly occurs three times. Thus \(c_2=1\). Applying the same reasoning to \(-h\) forces both endpoints also to minimize \(h\), impossible for a nonconstant function.
+
+- number: 14
+  title: Independence of the fraction
+  problem: |-
+    For \(x>0\), \(m,p\in\mathbb Z\) and \(n,q\in\mathbb N\) with \(mq=np\), prove \((x^{1/n})^m=(x^{1/q})^p\).
+  hint: |-
+    Use a common positive integer power to remove both roots.
+  solution: |-
+    The two numbers are positive. Their \(nq\)th powers are \(x^{mq}\) and \(x^{np}\) respectively, equal by hypothesis. Since the \(nq\)th power is strictly increasing on the positive half line, the original numbers agree.
+
+- number: 15
+  title: Exponent laws for rational powers
+  problem: |-
+    For \(x>0\) and rational \(r,s\), show \(x^rx^s=x^{r+s}=x^sx^r\) and \((x^r)^s=x^{rs}=(x^s)^r\).
+  hint: |-
+    Use a common denominator for the product. For the iterated power, raise both candidates to the product of the denominators.
+  solution: |-
+    Write \(r=m/n\), \(s=p/q\) with positive denominators and let \(u=x^{1/(nq)}\). By Exercise 14, \(x^rx^s=u^{mq}u^{np}=u^{mq+np}=x^{r+s}\), and multiplication commutes. For \(v=(x^r)^s\), we have \(v^q=(x^r)^p\), hence \(v^{nq}=x^{mp}\). Also \((x^{rs})^{nq}=x^{mp}\). Equality of the positive \(nq\)th roots gives \(v=x^{rs}\). Interchange \(r,s\) for the final equality.

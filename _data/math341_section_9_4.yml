@@ -1,0 +1,206 @@
+- number: 1
+  title: Six series and their domains
+  problem: |-
+    For each \(\sum_{n=1}^{\infty}f_n(x)\), determine where the series converges and whether convergence is uniform. Give useful smaller domains of uniform convergence when necessary.
+    (a) \(1/(x^2+n^2)\).
+    (b) \(1/(nx)^2\), \(x\ne0\).
+    (c) \(\sin(x/n^2)\).
+    (d) \(1/(x^n+1)\), \(x\ne0\) as in the text. Also exclude \(x=-1\), where the odd terms are undefined.
+    (e) \(x^n/(x^n+1)\), \(x\ge0\).
+    (f) \((-1)^n/(n+x)\), \(x\ge0\).
+  hint: |-
+    Use the M-test where possible. Uniform convergence implies \(f_n\to0\) uniformly. For (f), use the alternating remainder bound.
+  solution: |-
+    (a) Absolute and uniform convergence on \(\mathbb R\) follows from the bound \(1/n^2\).
+    (b) For fixed nonzero \(x\), the series is \(x^{-2}\sum 1/n^2\). It converges uniformly on \(|x|\ge a>0\) by the bound \(1/(an)^2\). On the entire punctured line the choice \(x=1/n\) gives \(f_n(x)=1\), ruling out uniform convergence.
+    (c) The estimate \(|\sin(x/n^2)|\le |x|/n^2\) gives absolute convergence everywhere and uniform convergence on each bounded interval. Taking \(x=\pi n^2/2\) gives \(f_n(x)=1\), so convergence is not uniform on \(\mathbb R\).
+    (d) For \(|x|<1\) the terms tend to \(1\), and at \(x=1\) they equal \(1/2\). On \(|x|\ge a>1\), the bound \(1/(a^n-1)\le a^{-n}/(1-a^{-1})\) gives absolute and uniform convergence. On all of \(|x|>1\), the points \(x=2^{1/n}\) give \(f_n(x)=1/3\), so convergence is not uniform.
+    (e) On \(0\le x\le r<1\), the terms are bounded by \(r^n\), giving uniform convergence. On \([0,1)\) the choice \(x=2^{-1/n}\) gives \(f_n(x)=1/3\), ruling out uniform convergence there. For \(x\ge1\) the terms are at least \(1/2\), so the series diverges.
+    (f) On \([0,\infty)\) the error after \(N\) terms is at most \(1/(N+1+x)\le1/(N+1)\), proving uniform convergence. At each fixed \(x\) the absolute terms are comparable to \(1/n\), so convergence is conditional.
+
+- number: 2
+  title: Sine series with summable coefficients
+  problem: |-
+    Assume \(\sum|a_n|<\infty\). Prove that \(\sum a_n\sin(nx)\) converges absolutely and uniformly on \(\mathbb R\).
+  hint: |-
+    Find a summable bound independent of \(x\).
+  solution: |-
+    Since \(|a_n\sin(nx)|\le |a_n|\) for all \(x\), the Weierstrass M-test applies with \(M_n=|a_n|\). In fact the absolute series also converges uniformly.
+
+- number: 3
+  title: A necessary condition for uniform convergence
+  problem: |-
+    Let \(c_n>0\) decrease with \(n\). If \(\sum c_n\sin(nx)\) converges uniformly on \(\mathbb R\), prove that \(nc_n\to0\).
+  hint: |-
+    For \(\lceil n/2\rceil\le k\le n\), choose \(x\) so that \(kx\) lies in \([\pi/4,\pi/2]\).
+  solution: |-
+    Take \(x_n=\pi/(2n)\). Every term of the sum from \(k=\lceil n/2\rceil\) through \(n\) satisfies \(c_k\sin(kx_n)\ge c_n/\sqrt2\). There are at least \(n/2\) such terms, so the sum is at least \(nc_n/(2\sqrt2)\). Its initial index tends to infinity, and the uniform Cauchy criterion forces the sum to tend to zero even at the varying points \(x_n\). The conclusion follows.
+
+- number: 4
+  title: Extreme radii
+  problem: |-
+    Prove the Cauchy–Hadamard theorem for radius \(R=0\) and radius \(R=+\infty\).
+  hint: |-
+    Compare \(|a_n|^{1/n}\) with \(1/|x|\) for a fixed nonzero \(x\).
+  solution: |-
+    At the center the sum equals \(a_0\). When \(R=0\), the coefficient roots are unbounded. For each \(x\ne0\) infinitely many exceed \(1/|x|\), so infinitely many terms have magnitude greater than one. When \(R=+\infty\), the roots tend to zero. For each \(x\ne0\) they are eventually at most \(1/(2|x|)\), giving \(|a_nx^n|\le2^{-n}\) on the tail. Thus convergence is absolute everywhere in this case.
+
+- number: 5
+  title: Radius from successive coefficients
+  problem: |-
+    Prove \(R=\lim |a_n/a_{n+1}|\) whenever the ratios are eventually defined and have an extended real limit. Give an example in which the ratio limit fails to exist.
+  hint: |-
+    Apply the ratio test for each \(x\ne0\). For the example, alternate two positive coefficient values.
+  solution: |-
+    Write \(L=\lim |a_n/a_{n+1}|\). If \(0<L<\infty\), the term ratios in magnitude tend to \(|x|/L\). Thus the series converges absolutely for \(|x|<L\) and diverges for \(|x|>L\), giving \(R=L\). For \(L=0\) the ratios of terms tend to infinity at every nonzero \(x\), so \(R=0\). For \(L=\infty\) they tend to zero there, so \(R=\infty\).
+    If \(a_{2k}=1\) and \(a_{2k+1}=2\), the coefficient ratios alternate between \(1/2\) and \(2\). Nevertheless \(|a_n|^{1/n}\to1\), so \(R=1\).
+
+- number: 6
+  title: Six radii of convergence
+  problem: |-
+    Find the radius of \(\sum a_nx^n\) for each coefficient sequence. Start at \(n=1\) except in (d).
+    (a) \(1/n^n\).
+    (b) \(n^\alpha/n!\), \(\alpha\in\mathbb R\).
+    (c) \(n^n/n!\).
+    (d) \(1/\ln n\), \(n\ge2\).
+    (e) \((n!)^2/(2n)!\).
+    (f) \(n^{-\sqrt n}\).
+  hint: |-
+    Use coefficient ratios for the factorials and \(n\)th roots for the other three.
+  solution: |-
+    (a) The roots \(1/n\) tend to zero, giving \(R=\infty\).
+    (b) The ratios \(a_n/a_{n+1}=(n+1)(n/(n+1))^\alpha\) tend to infinity. Thus \(R=\infty\).
+    (c) The ratios are \((1+1/n)^{-n}\to1/e\), giving \(R=1/e\).
+    (d) The roots \(\exp(-\ln(\ln n)/n)\) tend to one, so \(R=1\).
+    (e) The ratios \((2n+2)(2n+1)/(n+1)^2\) tend to four, giving \(R=4\).
+    (f) The roots \(\exp(-(\ln n)/\sqrt n)\) tend to one, giving \(R=1\).
+
+- number: 7
+  title: Sparse powers
+  problem: |-
+    Find the radii of the power series whose coefficients equal \(1\) at (a) the positive squares or (b) the factorials \(m!\), \(m\ge1\), and vanish elsewhere.
+  hint: |-
+    Consider the upper limit of the coefficient roots along the nonzero indices.
+  solution: |-
+    In both cases every root is zero or one, and the value one occurs for arbitrarily large indices. Hence the upper limit is one and both radii are \(1\).
+
+- number: 8
+  title: Coefficient roots after multiplication by the index
+  problem: |-
+    Prove \(\limsup |na_n|^{1/n}=\limsup |a_n|^{1/n}\), allowing infinite upper limits.
+  hint: |-
+    Squeeze the factor \(n^{1/n}\) between \(1\) and \(1+\varepsilon\) on a tail.
+  solution: |-
+    Set \(b_n=|a_n|^{1/n}\) and \(L=\limsup b_n\). Since \(n^{1/n}\ge1\), the new upper limit is at least \(L\), settling the infinite case. If \(L<\infty\), then for each \(\varepsilon>0\) we have \(n^{1/n}b_n\le(1+\varepsilon)b_n\) eventually. Taking upper limits gives an upper bound of \((1+\varepsilon)L\). Let \(\varepsilon\downarrow0\).
+
+- number: 9
+  title: Coefficients between two positive bounds
+  problem: |-
+    If \(0<p\le |a_n|\le q\) for all \(n\ge1\), determine the radius of \(\sum a_nx^n\).
+  hint: |-
+    Take \(n\)th roots of the two inequalities.
+  solution: |-
+    The lower bound \(p^{1/n}\) and upper bound \(q^{1/n}\) both tend to one. Hence \(\limsup |a_n|^{1/n}=1\), giving \(R=1\).
+
+- number: 10
+  title: Power series of an even function
+  problem: |-
+    Let \(f(x)=\sum_{n=0}^{\infty}a_nx^n\) for \(|x|<R\), where \(R>0\). If \(f(-x)=f(x)\) throughout this interval, show that all odd coefficients vanish.
+  hint: |-
+    Expand \(f(-x)\) and use uniqueness of the coefficients.
+  solution: |-
+    We have \(f(-x)=\sum(-1)^na_nx^n\). Since this agrees with \(\sum a_nx^n\) near zero, Theorem 9.4.13 gives \(a_n=(-1)^na_n\). For odd \(n\) this means \(2a_n=0\).
+
+- number: 11
+  title: A common bound for all derivatives
+  problem: |-
+    Suppose \(f\) has derivatives of every order on \((-r,r)\) and \(|f^{(n)}(x)|\le B\) for every \(n\ge1\) and every \(|x|<r\). Show that its Taylor series at zero represents \(f\) throughout this interval.
+  hint: |-
+    Use one bound for the derivative in every Lagrange remainder.
+  solution: |-
+    Fix \(|x|<r\). Taylor’s theorem bounds the absolute error through degree \(N\) by \(B|x|^{N+1}/(N+1)!\). For \(x\ne0\) and \(B>0\), the successive ratio \(|x|/(N+2)\) tends to zero, so the bound tends to zero. For \(x=0\) or \(B=0\) the error is already zero. Therefore the Taylor polynomials converge to \(f(x)\).
+
+- number: 12
+  title: A smooth function with zero Taylor series
+  problem: |-
+    Set \(f(0)=0\) and \(f(x)=e^{-1/x^2}\) for \(x\ne0\). Prove by induction that every derivative exists everywhere and vanishes at zero. Where does the Taylor series at zero represent \(f\)?
+  hint: |-
+    Put \(u=1/x\). Show that away from zero every derivative is \(P(u)e^{-u^2}\) for a polynomial \(P\).
+  solution: |-
+    For each polynomial \(P\), \(P(u)e^{-u^2}\to0\) as \(|u|\to\infty\), since \(e^{u^2}\ge u^{2m}/m!\) for \(2m>\deg P\). Begin with \(P_0=1\) and \(f(0)=0\).
+    Suppose \(f^{(j)}(0)=0\) and \(f^{(j)}(x)=P_j(u)e^{-u^2}\) for \(x\ne0\). The difference quotient at zero is \(uP_j(u)e^{-u^2}\), tending to zero. For \(x\ne0\), use \(du/dx=-u^2\) to get \(P_{j+1}(u)=-u^2(P_j'(u)-2uP_j(u))\), again a polynomial. This proves the induction. All Taylor coefficients vanish, while \(f(x)>0\) for \(x\ne0\), so equality holds only at zero.
+
+- number: 13
+  title: Agreement on one side
+  problem: |-
+    Find a smooth function on \(\mathbb R\) whose Taylor series at zero represents it for every \(x\ge0\) and fails to represent it for every \(x<0\).
+  hint: |-
+    Modify the function in Exercise 12 on the positive half-line.
+  solution: |-
+    Take \(g(x)=e^{-1/x^2}\) for \(x<0\) and \(g(x)=0\) for \(x\ge0\). In each derivative calculation at zero the left difference quotient tends to zero by Exercise 12, and the right one is zero. Thus every derivative at zero vanishes. The identically zero series agrees with \(g\) exactly on \([0,\infty)\).
+
+- number: 14
+  title: General binomial expansion
+  problem: |-
+    For real \(m\) and \(0\le x<1\), use the Lagrange remainder to prove \((1+x)^m=\sum_{n=0}^{\infty}\binom mn x^n\). Here \(\binom m0=1\) and \(\binom mn=m(m-1)\cdots(m-n+1)/n!\) for \(n\ge1\).
+  hint: |-
+    The factor \((1+\xi)^{m-N-1}\) in the remainder is at most one for large \(N\) and \(0\le\xi\le x\).
+  solution: |-
+    Repeated differentiation gives the stated Taylor coefficients. The remainder through degree \(N\) is \(\binom m{N+1}(1+\xi)^{m-N-1}x^{N+1}\) for some \(\xi\) between zero and \(x\). For \(N+1\ge m\), its magnitude is at most \(|\binom m{N+1}|x^{N+1}\). For nonnegative integer \(m\) this eventually vanishes. Otherwise, if \(0<x<1\), the successive ratio of these bounds is \(x|m-N-1|/(N+2)\to x<1\). Hence the remainder tends to zero. At \(x=0\) equality is immediate.
+
+- number: 15
+  title: Summing the geometric series
+  problem: |-
+    Derive \(\sum_{n=0}^{\infty}x^n=1/(1-x)\) directly for \(|x|<1\).
+  hint: |-
+    Multiply the finite sum by \(1-x\).
+  solution: |-
+    Cancellation gives \((1-x)\sum_{n=0}^N x^n=1-x^{N+1}\). Divide by \(1-x\) and use \(x^{N+1}\to0\).
+
+- number: 16
+  title: A logarithm from integration
+  problem: |-
+    For \(|x|<1\), obtain \(\ln(1+x)=\sum_{n=1}^{\infty}(-1)^{n+1}x^n/n\) by integrating a geometric series.
+  hint: |-
+    Replace the variable in Exercise 15 by \(-t\).
+  solution: |-
+    On the closed interval between zero and \(x\), \(\sum_{j=0}^{\infty}(-t)^j=1/(1+t)\) converges uniformly by the bound \(|x|^j\). Integrating from zero to \(x\) gives \(\ln(1+x)=\sum_{j=0}^{\infty}(-1)^j x^{j+1}/(j+1)\). Set \(n=j+1\).
+
+- number: 17
+  title: The arctangent series
+  problem: |-
+    Prove that \(\arctan x=\sum_{n=0}^{\infty}(-1)^n x^{2n+1}/(2n+1)\) for \(|x|<1\).
+  hint: |-
+    Use the geometric series with ratio \(-t^2\).
+  solution: |-
+    Since \((\arctan t)'=1/(1+t^2)=\sum_{n=0}^{\infty}(-1)^nt^{2n}\), and \(|t|^{2n}\le |x|^{2n}\) between zero and \(x\), the M-test permits termwise integration there. The constant is fixed by \(\arctan 0=0\), giving the stated formula.
+
+- number: 18
+  title: The arcsine series
+  problem: |-
+    Put \(d_0=1\) and \(d_n=\prod_{j=1}^n(2j-1)/(2j)\). Prove that \(\arcsin x=\sum_{n=0}^{\infty}d_n x^{2n+1}/(2n+1)\) for \(|x|<1\).
+  hint: |-
+    For \(D(u)=\sum_{n=0}^{\infty}d_nu^n\), use \(2(n+1)d_{n+1}=(2n+1)d_n\) to find a differential equation.
+  solution: |-
+    Since \(0<d_n\le1\), the series for \(D\) has radius at least one. For \(|u|<1\), differentiate termwise to obtain \(2D'(u)=\sum_{n\ge0}(2n+1)d_nu^n=2uD'(u)+D(u)\). Thus the derivative of \(\sqrt{1-u}\,D(u)\) vanishes. Its value at zero is one, so \(D(u)=(1-u)^{-1/2}\).
+    Substituting \(u=t^2\) gives \((\arcsin t)'=\sum d_nt^{2n}\). On the interval between zero and \(x\), the M-test applies with bounds \(|x|^{2n}\). Integrate from zero to \(x\) to get the expansion.
+
+- number: 19
+  title: The Gaussian integral with variable endpoint
+  problem: |-
+    Expand \(\int_0^x e^{-t^2}\,dt\) as a power series valid for every real \(x\).
+  hint: |-
+    Substitute \(-t^2\) in the exponential series and control the terms on the interval of integration.
+  solution: |-
+    By Example 9.4.14, \(e^{-t^2}=\sum_{n\ge0}(-1)^nt^{2n}/n!\). For \(t\) between zero and \(x\), the absolute terms are bounded by \(|x|^{2n}/n!\), which sum to \(e^{x^2}\). Integrating term by term therefore yields \(\int_0^x e^{-t^2}\,dt=\sum_{n=0}^{\infty}(-1)^nx^{2n+1}/[n!(2n+1)]\).
+
+- number: 20
+  title: A complete elliptic integral
+  problem: |-
+    For \(|k|<1\), put \(F(\alpha,k)=\int_0^\alpha(1-k^2\sin^2 x)^{-1/2}\,dx\). With \(d_0=1\) and \(d_n=\prod_{j=1}^n(2j-1)/(2j)\), prove \(F(\pi/2,k)=(\pi/2)\sum_{n=0}^{\infty}d_n^2 k^{2n}\).
+  hint: |-
+    Use the series for \((1-u)^{-1/2}\) from Exercise 18 with \(u=k^2\sin^2 x\). Apply integration by parts to the integrals of the even powers of sine.
+  solution: |-
+    The integrand equals \(\sum_{n\ge0}d_n k^{2n}\sin^{2n}x\) by Exercise 18. Each term is bounded by \(|k|^{2n}\), so convergence is uniform. Write \(I_n=\int_0^{\pi/2}\sin^{2n}x\,dx\). Then \(I_0=\pi/2\).
+    For \(n\ge1\), integrate \(\sin^{2n-1}x\sin x\) by parts, taking \(-\cos x\) as the antiderivative of \(\sin x\). Both boundary terms vanish. Using \(\cos^2 x=1-\sin^2 x\) gives \(I_n=(2n-1)(I_{n-1}-I_n)\). Thus \(I_n=((2n-1)/(2n))I_{n-1}=(\pi/2)d_n\).
+    Termwise integration gives \(F(\pi/2,k)=\sum_{n\ge0}d_n k^{2n} I_n=(\pi/2)\sum_{n\ge0}d_n^2k^{2n}\).

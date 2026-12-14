@@ -1,0 +1,93 @@
+- number: 1
+  title: Checking the tag inequalities
+  problem: |-
+    On \([0,1]\) let \(\delta(0)=1/4\) and \(\delta(t)=t/2\) for \(t>0\). Use the pieces \([0,1/4]\), \([1/4,1/2]\), \([1/2,1]\). Show (a) tags \(0,1/2,3/4\) give a fine partition and (b) tags \(0,1/2,3/5\) do not.
+  hint: |-
+    Compare the distance to the farther endpoint of each piece with the radius at the tag.
+  solution: |-
+    (a) The required distances are \(1/4,1/4,1/4\). The available radii are \(1/4,1/4,3/8\), so all tests pass.
+    (b) With last tag \(3/5\), reaching \(1\) requires \(2/5\), greater than \(\delta(3/5)=3/10\). The last test fails.
+
+- number: 2
+  title: Enlarging the radii
+  problem: |-
+    Keep both partitions of Exercise 1 but set \(\delta_1(0)=1/4\) and \(\delta_1(t)=3t/4\) for \(t>0\). Which partitions are \(\delta_1\)-fine?
+  hint: |-
+    Only the test that previously failed needs recalculation.
+  solution: |-
+    Both are fine. Because \(\delta_1\ge\delta\), every old success remains valid. For the last tag in (b), \(\delta_1(3/5)=9/20\ge2/5\), so it reaches the farther endpoint too.
+
+- number: 3
+  title: Changing the radius at zero
+  problem: |-
+    Test the same two partitions using \(\delta_2(0)=1/10\) and \(\delta_2(t)=9t/10\) for \(t>0\).
+  hint: |-
+    Check the first interval before the other two.
+  solution: |-
+    Neither is fine. Both use the tag \(0\) on \([0,1/4]\), and the distance \(1/4\) to its right endpoint exceeds \(1/10\).
+
+- number: 4
+  title: Interior tags cannot reach the ends
+  problem: |-
+    For the gauge \(\gamma\) in Example 5.5.4(d), write \(J_t=[t-\gamma(t),t+\gamma(t)]\). Show (a) \(J_t=[t/2,3t/2]\subseteq(0,3/4]\) if \(0<t\le1/2\), and (b) \(J_t\subseteq(1/4,1)\) if \(1/2<t<1\).
+  hint: |-
+    For the second half use \(\gamma(t)=(1-t)/2\).
+  solution: |-
+    (a) Substitution gives the claimed endpoints. The lower is positive and the upper is at most \(3/4\).
+    (b) The endpoints are \((3t-1)/2\) and \((1+t)/2\). The first exceeds \(1/4\) and the second is less than \(1\).
+
+- number: 5
+  title: Joining partitions for a single gauge
+  problem: |-
+    Let \(a<c<b\) and let \(\delta\) be a gauge on \([a,b]\). Prove that adjoining a \(\delta\)-fine partition of \([a,c]\) to one of \([c,b]\) produces a \(\delta\)-fine partition of \([a,b]\) with division point \(c\).
+  hint: |-
+    Does joining change any pair consisting of a piece and its tag?
+  solution: |-
+    Concatenate the increasing endpoint lists, counting \(c\) once. The pieces cover \([a,b]\) and have disjoint interiors. Each retains its original tag and the same gauge value there, so every required inclusion remains true.
+
+- number: 6
+  title: Joining different gauges
+  problem: |-
+    Let \(\delta_L,\delta_R\) be gauges on \([a,c]\) and \([c,b]\). Use their respective values to the left and right of \(c\), and their minimum at \(c\), to form \(\delta\). Explain why this is a gauge and why joining fine partitions from the two sides gives a tagged partition with point \(c\) but might fail \(\delta\)-fineness. Give an example.
+  hint: |-
+    The only tag at which an old radius can decrease is \(c\).
+  solution: |-
+    All values of \(\delta\) are positive, and the joined pieces cover \([a,b]\) with only shared endpoints as in Exercise 5. A piece tagged at \(c\) can lose part of its allowed radius. On \([0,1]\) take \(\delta_L=1\) and the single tag \(1\). On \([1,2]\) take \(\delta_R=1/2\) and the single tag \(3/2\). Both partitions are fine separately. Now \(\delta(1)=1/2\), too small for the left piece tagged at \(1\) to reach \(0\).
+
+- number: 7
+  title: Splitting a fine partition
+  problem: |-
+    Using Exercise 6, put \(\delta^\star(c)=\min\{\delta_L(c),\delta_R(c)\}\). For \(t\ne c\) take the smaller of \(|t-c|/2\) and the gauge on its side. Show this defines a gauge and that every \(\delta^\star\)-fine partition having \(c\) as a division point splits into a \(\delta_L\)-fine partition on the left and a \(\delta_R\)-fine one on the right.
+  hint: |-
+    Compare \(\delta^\star\) to each original gauge on its closed subinterval.
+  solution: |-
+    Each minimum is positive, including the separate definition at \(c\). The piece list splits at the given division point. Every left tag \(t\) satisfies \(\delta^\star(t)\le\delta_L(t)\) even at \(c\), so its piece passes the left gauge test. Similarly the right pieces pass the right gauge test. Their union is the original tagged partition.
+
+- number: 8
+  title: A nested intervals proof of existence
+  problem: |-
+    Suppose a gauge \(\delta\) on \([a,b]\) admits no fine partition. (a) Show at least one half has the same failure. (b) Build nested closed intervals \(I_n\) of length \((b-a)/2^n\) with this failure. (c) For a common point \(\xi\) and \(p\) with \((b-a)/2^p<\delta(\xi)\), show that \(I_p\) tagged at \(\xi\) is fine and conclude.
+  hint: |-
+    Apply Exercise 5 repeatedly. A piece containing its tag fits whenever its entire length is smaller than the radius.
+  solution: |-
+    (a) Fine partitions of both halves would combine to give one of the whole interval, a contradiction.
+    (b) Starting at \(I_0=[a,b]\), always choose a failing half of \(I_n\) as \(I_{n+1}\). Lengths halve at each step.
+    (c) The Nested Intervals Property gives a common \(\xi\). Since \(\delta(\xi)>0\), choose \(p\) as specified. For all \(x\in I_p\), \(|x-\xi|\le(b-a)/2^p<\delta(\xi)\). Thus \(I_p\subseteq[\xi-\delta(\xi),\xi+\delta(\xi)]\). The single tagged piece contradicts the stipulated failure, proving existence.
+
+- number: 9
+  title: Local boundedness
+  problem: |-
+    Let \(I=[a,b]\). Suppose for every \(t\in I\) there is a radius \(\delta(t)>0\) such that \(f\) is bounded on \(I\cap[t-\delta(t),t+\delta(t)]\). Prove \(f\) bounded on \(I\) without assuming continuity.
+  hint: |-
+    Use a fine partition to reduce the collection of bounds to finitely many.
+  solution: |-
+    Choose one such radius at each point. Take a \(\delta\)-fine partition and let \(M_i\) bound \(|f|\) on the indicated neighborhood of the tag \(t_i\). Each piece is inside that neighborhood, so \(\max_i M_i\) bounds \(|f|\) on their union \(I\).
+
+- number: 10
+  title: Local increase
+  problem: |-
+    Suppose every \(t\in I=[a,b]\) has a radius \(\delta(t)>0\) for which \(f\) is increasing on \(I\cap[t-\delta(t),t+\delta(t)]\). Prove \(f\) increasing on \(I\).
+  hint: |-
+    For two inputs \(x<y\), choose a fine partition of \([x,y]\).
+  solution: |-
+    Restrict the gauge to \([x,y]\) and take a fine partition \(x=u_0<\cdots<u_n=y\). Each piece lies in the neighborhood of its tag, where \(f\) is increasing. Thus \(f(u_{i-1})\le f(u_i)\) for each \(i\). Chaining gives \(f(x)\le f(y)\) for arbitrary \(x<y\).

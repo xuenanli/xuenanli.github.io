@@ -1,0 +1,93 @@
+- number: 1
+  title: Four trigonometric values
+  problem: |-
+    Compute \(\cos(0.2)\), \(\sin(0.2)\), \(\cos(1)\) and \(\sin(1)\) to four decimal places. The arguments are in radians.
+  hint: |-
+    Use the degree-eight Taylor polynomials at zero. Bound the ninth derivatives by \(1\).
+  solution: |-
+    By Corollaries 8.4.2 and 8.4.3 all derivatives of sine and cosine have absolute value at most \(1\). Through degree eight the cosine polynomial is \(1-x^2/2!+x^4/4!-x^6/6!+x^8/8!\), and the sine polynomial is \(x-x^3/3!+x^5/5!-x^7/7!\). For both arguments the errors are at most \(1/9!<0.00000276\).
+    In the order requested, the polynomial values rounded to eight decimal places are \(0.98006658\), \(0.19866933\), \(0.54030258\) and \(0.84146825\). Including the error bounds, the four trigonometric values round to \(0.9801,\ 0.1987,\ 0.5403,\ 0.8415\).
+
+- number: 2
+  title: Global bounds on sine and cosine
+  problem: |-
+    Prove \(|\sin x|\le1\) and \(|\cos x|\le1\) for every real \(x\).
+  hint: |-
+    Use the sum of the squares.
+  solution: |-
+    The identity \(\cos^2x+\sin^2x=1\) writes \(1\) as a sum of two nonnegative numbers. Each is at most \(1\). Taking the nonnegative square root gives both absolute value bounds.
+
+- number: 3
+  title: Extending estimates to negative arguments
+  problem: |-
+    Explain why \(-x\le\sin x\le x\) fails for \(x<0\). Prove \(|\sin x|\le |x|\) and \(|\sin x-x|\le |x|^3/6\) for all real \(x\).
+  hint: |-
+    Apply Theorem 8.4.8 first at \(|x|\). Both sine and its difference from the identity are odd.
+  solution: |-
+    For \(x<0\), the proposed lower bound \(-x\) exceeds the upper bound \(x\). For \(t=|x|\) the theorem gives \(-t\le\sin t\le t\) and \(0\le t-\sin t\le t^3/6\). Oddness gives \(|\sin x|=|\sin t|\) and \(|\sin x-x|=|\sin t-t|\). Substitution proves the claims, with equality at zero.
+
+- number: 4
+  title: A sharper lower bound on pi
+  problem: |-
+    For \(x>0\) set \(P_4(x)=1-x^2/2+x^4/24\). Prove \(P_4(x)-x^6/720\le\cos x\le P_4(x)\), and use this estimate to bound \(\pi\) from below.
+  hint: |-
+    Integrate the upper bound for \(\cos x\) to improve the upper bound for \(\sin x\). Integrate once more with a minus sign.
+  solution: |-
+    The upper bound follows from Theorem 8.4.8. Thus \(\sin x=\int_0^x\cos t\,dt\le x-x^3/6+x^5/120\). Inserting this into \(\cos x=1-\int_0^x\sin t\,dt\) gives the lower bound. At \(x=1.5699\) the lower polynomial exceeds \(0.0000058\). Cosine decreases strictly on \([0,\sqrt3]\) by the proof of Lemma 8.4.9, so its first zero is larger than \(1.5699\). Consequently \(\pi>3.1398\).
+
+- number: 5
+  title: Approximating the first positive sine zero
+  problem: |-
+    Approximate \(\pi\) by locating the least positive zero of the sine. Use bisection or Newton’s method.
+  hint: |-
+    Start with \([3,3.2]\), using Exercise 4 and the upper bound in §8.4. Bisect and keep the half whose endpoints give opposite signs.
+  solution: |-
+    The bounds put \(\pi\) in \((3,3.2)\). Throughout this interval \(x-\pi\) has absolute value below \(0.2\), so \(\cos x=-\cos(x-\pi)<0\) by the quadratic lower bound. Thus sine decreases through its unique zero there.
+    After \(21\) bisections the endpoints are \(a=3+1484706/(5\cdot2^{21})\) and \(b=3+1484707/(5\cdot2^{21})\). To check their signs directly, use \(P(t)=\sum_{k=0}^{10}(-1)^kt^{2k+1}/(2k+1)!\). Substituting the two rational endpoints gives \(P(a)>5.5\cdot10^{-8}\) and \(P(b)<-3.9\cdot10^{-8}\). Taylor’s theorem bounds the errors by \(3.2^{22}/22!<1.2\cdot10^{-10}\). Hence \(a<\pi<b\), giving \(\pi\approx3.141593\) to six decimal places.
+
+- number: 6
+  title: Constructing the hyperbolic functions
+  problem: |-
+    Start with \(c_1(x)=1\), and set \(s_n(x)=\int_0^x c_n(t)\,dt\), \(c_{n+1}(x)=1+\int_0^x s_n(t)\,dt\), so \(s_1(x)=x\). Prove convergence on bounded intervals to \(c,s\) with \(c'=s,\ s'=c\). Show \(c''=c,\ s''=s\) and find their values and first derivatives at zero.
+  hint: |-
+    The polynomials have the same absolute coefficients as those in Theorem 8.4.1. Bound both tails by tails of the exponential expansion.
+  solution: |-
+    Successive integrations give \(c_n(x)=\sum_{k=0}^{n-1}x^{2k}/(2k)!\) and \(s_n(x)=\sum_{k=0}^{n-1}x^{2k+1}/(2k+1)!\). For \(|x|\le A\) and \(m>n\), both differences between indices \(m,n\) have absolute value at most \(\sum_{j=2n}^{2m-1} A^j/j!\), tending to zero uniformly in \(m>n\). Thus both sequences converge uniformly on every bounded interval to continuous functions.
+    Pass to the limit under the integrals to get \(s(x)=\int_0^x c(t)\,dt\), \(c(x)=1+\int_0^x s(t)\,dt\). Hence \(s'=c,\ c'=s\), and differentiating once more gives \(c''=c,\ s''=s\). Evaluation at zero gives \(c(0)=s'(0)=1\) and \(s(0)=c'(0)=0\).
+
+- number: 7
+  title: The hyperbolic identity and uniqueness
+  problem: |-
+    Let \(c,s\) be the hyperbolic cosine and sine from Exercise 6. Prove that all derivatives exist, \(c^2-s^2=1\), and that each initial value pair \((1,0)\), \((0,1)\) determines a unique solution of \(y''=y\).
+  hint: |-
+    Differentiate the difference of squares. For uniqueness, let \(D\) be a difference of solutions and examine \(D'+D\) and \(D'-D\).
+  solution: |-
+    Since \(c'=s\) and \(s'=c\), repeated derivatives alternate between the two functions. The derivative of \(c^2-s^2\) is \(2cs-2sc=0\), and the value at zero is \(1\).
+    For solutions with equal initial data, \(D''=D\) and \(D(0)=D'(0)=0\). Put \(u=D'+D\) and \(v=D'-D\). Then \(u'=u,\ v'=-v\), so \(e^{-x}u(x)\) and \(e^xv(x)\) are constant. Their values at zero vanish. Hence \(D=(u-v)/2=0\), proving uniqueness in both cases.
+
+- number: 8
+  title: Exponential formulas
+  problem: |-
+    For any solution of \(f''=f\) on \(\mathbb R\), show \(f=\alpha c+\beta s\), where \(c,s\) are the hyperbolic functions from Exercise 6. Apply the representation to \(e^x\) and \(e^{-x}\) to solve for \(c\) and \(s\).
+  hint: |-
+    Match the initial height and slope, then add and subtract the two representations.
+  solution: |-
+    The function \(g=f(0)c+f'(0)s\) satisfies \(g''=g\) and has the same initial data as \(f\). The difference argument in Exercise 7 gives \(f=g\). For \(e^x\) the initial pair is \((1,1)\), so \(e^x=c(x)+s(x)\). For \(e^{-x}\) the pair is \((1,-1)\), so \(e^{-x}=c(x)-s(x)\). Therefore \(c(x)=(e^x+e^{-x})/2\) and \(s(x)=(e^x-e^{-x})/2\).
+
+- number: 9
+  title: Hyperbolic addition laws
+  problem: |-
+    Prove that hyperbolic cosine \(c\) is even and hyperbolic sine \(s\) is odd. Show \(c(x+y)=c(x)c(y)+s(x)s(y)\) and \(s(x+y)=s(x)c(y)+c(x)s(y)\).
+  hint: |-
+    For parity, interchange the exponentials in Exercise 8. For the addition laws, hold \(y\) fixed and match initial data in \(x\).
+  solution: |-
+    Replacing \(x\) by \(-x\) preserves the sum \(e^x+e^{-x}\) and negates the difference \(e^x-e^{-x}\). This proves parity. Both translates solve \(f''=f\). For \(f(x)=c(x+y)\) the initial data are \((c(y),s(y))\), so \(f(x)=c(y)c(x)+s(y)s(x)\). For \(f(x)=s(x+y)\) they are \((s(y),c(y))\), and \(f(x)=s(y)c(x)+c(y)s(x)\).
+
+- number: 10
+  title: Growth of the hyperbolic functions
+  problem: |-
+    With \(c=\cosh\) and \(s=\sinh\), prove \(c(x)\ge1\) for all real \(x\). Establish strict increase of \(c,s\) on \((0,\infty)\) and show that both tend to infinity as \(x\to\infty\).
+  hint: |-
+    Use \(c(x)-1\) as a square and \(s(x)\) as a difference of exponentials.
+  solution: |-
+    We have \(c(x)-1=(e^{x/2}-e^{-x/2})^2/2\ge0\). For \(x>0\) strict increase of the exponential gives \(s(x)=(e^x-e^{-x})/2>0\). Thus \(c'=s>0\) and \(s'=c>0\) there, proving strict increase by the mean value theorem. Since \(e^x\to\infty\) and \(e^{-x}\to0\), both the half-sum and half-difference tend to infinity.

@@ -1,0 +1,182 @@
+- number: 1
+  title: Trapezoids for the natural logarithm
+  problem: |-
+    Use \(T_4\) on \(\ln2=\int_1^2 dx/x\). Verify \(0.6866\le\ln2\le0.6958\) and \(0.0013<1/768\le T_4-\ln2\le1/96<0.0105\).
+  hint: |-
+    Bound \(f''\) both above and below, retaining the sign of the error.
+  solution: |-
+    The five heights are \(1,4/5,2/3,4/7,1/2\). With \(h=1/4\), the trapezoidal sum is \(1171/1680\approx0.69702381\). On \([1,2]\) we have \(1/4\le2/x^3=f''(x)\le2\). Theorem 7.5.3 gives \(1/768\le T_4-\ln2\le1/96\). The fractions are about \(0.00130208\) and \(0.01041667\). Subtraction gives \(0.6866<T_4-1/96\le\ln2\le T_4-1/768<0.6958\).
+
+- number: 2
+  title: Simpson’s rule for the natural logarithm
+  problem: |-
+    Use \(S_4\) on \(\int_1^2 dx/x\). Establish \(0.6927\le\ln2\le0.6933\) and \(0.000016<1/61440\le S_4-\ln2\le1/1920<0.000521\).
+  hint: |-
+    Use Exercise 1’s heights with weights \(1,4,2,4,1\). Bound the fourth derivative.
+  solution: |-
+    We get \(S_4=(1+4(4/5)+2(2/3)+4(4/7)+1/2)/12=1747/2520\approx0.69325397\). The fourth derivative \(24/x^5\) lies between \(24/32\) and \(24\). Divide by \(180\cdot4^4\) to get the lower and upper errors \(1/61440\approx0.00001628\) and \(1/1920\approx0.00052083\). Therefore \(0.6927<S_4-1/1920\le\ln2\le S_4-1/61440<0.6933\).
+
+- number: 3
+  title: Four trapezoids for a quarter of pi
+  problem: |-
+    Let \(f(x)=1/(1+x^2)\) on \([0,1]\). Verify \(f''(x)=2(3x^2-1)/(1+x^2)^3\) and \(|f''|\le2\). Approximate \(\pi/4=\int_0^1 f\) using \(T_4\) and show the error is at most \(1/96<0.0105\).
+  hint: |-
+    Compare \(|3u-1|\) with \((1+u)^3\) for \(u=x^2\).
+  solution: |-
+    Differentiate \(f'=-2x/(1+x^2)^2\) to obtain the given \(f''\). Since \(|3u-1|\le1+3u\le(1+u)^3\), we can take \(B_2=2\). The heights are \(1,16/17,4/5,16/25,1/2\). Their trapezoidal sum is \(5323/6800\approx0.78279412\). The bound is \(2/(12\cdot4^2)=1/96<0.0105\).
+
+- number: 4
+  title: A trapezoidal tolerance
+  problem: |-
+    Using the bound in Exercise 3, find the smallest \(n\) certifying absolute error below \(10^{-6}\) in the estimate of \(\pi/4\).
+  hint: |-
+    Solve \(1/(6n^2)<10^{-6}\).
+  solution: |-
+    The inequality requires \(n>\sqrt{10^6/6}\approx408.2483\). The first integer meeting this guarantee is \(409\). The actual error can be smaller than the bound.
+
+- number: 5
+  title: Four cells with Simpson’s rule
+  problem: |-
+    For \(f(x)=(1+x^2)^{-1}\) on \([0,1]\), show \(f^{(4)}(x)=24(5x^4-10x^2+1)/(1+x^2)^5\) and \(|f^{(4)}|\le96\). Use \(S_4\) for \(\pi/4\) and prove the error is at most \(1/480<0.0021\).
+  hint: |-
+    Write \(5u^2-10u+1=5(u-1)^2-4\).
+  solution: |-
+    From Exercise 3 differentiate to obtain \(f'''(x)=24x(1-x^2)/(1+x^2)^4\). Another differentiation gives the stated fourth derivative. With \(u=x^2\in[0,1]\) the numerator polynomial without \(24\) lies in \([-4,1]\) and the denominator is at least one. Thus \(B_4=96\). Using Exercise 3’s heights gives \(S_4=8011/10200\approx0.78539216\). The bound is \(96/(180\cdot4^4)=1/480<0.0021\).
+
+- number: 6
+  title: Choosing an even number of cells
+  problem: |-
+    With Exercise 5’s bound, find the least even \(n\) ensuring Simpson error below \(10^{-6}\) for \(\pi/4\).
+  hint: |-
+    Solve the fourth-power inequality before imposing parity.
+  solution: |-
+    We require \(n^4>96\cdot10^6/180=533333\frac13\). Since \(26^4=456976\) and \(28^4=614656\), the smallest even choice certified by this estimate is \(28\).
+
+- number: 7
+  title: Cubic polynomials
+  problem: |-
+    Prove that Simpson’s rule integrates every polynomial of degree at most three exactly.
+  hint: |-
+    Which derivative appears in the error identity?
+  solution: |-
+    For such a polynomial \(p\), \(p^{(4)}=0\) throughout the interval. Theorem 7.5.8 gives \(S_n(p)-\int_a^b p=0\) for every even \(n\).
+
+- number: 8
+  title: Convexity and the signs of errors
+  problem: |-
+    If \(f''\ge0\) on \([a,b]\), prove \(M_n(f)\le\int_a^b f\le T_m(f)\) for any positive integers \(m,n\). What changes if \(f''\le0\)?
+  hint: |-
+    Compare each cell with a secant and a midpoint tangent. The two partitions need not coincide.
+  solution: |-
+    By the Mean Value Theorem \(f'\) is increasing when \(f''\ge0\). The graph therefore lies above any tangent, since slopes on the right are at least the tangent slope and those on the left are at most that slope. It also lies below each secant, since for \(u<x<v\) the slope on \([u,x]\) is at most that on \([x,v]\). Integrating the midpoint tangents gives \(M_n\) and integrating the secants gives \(T_m\). Summing on the respective partitions proves the bounds. Apply the same argument to \(-f\) for \(f''\le0\), giving \(T_m\le\int_a^b f\le M_n\).
+
+- number: 9
+  title: Halving the trapezoidal mesh
+  problem: |-
+    Prove \(T_{2n}=(M_n+T_n)/2\).
+  hint: |-
+    Group the new sum by old cells.
+  solution: |-
+    For one old cell of width \(h\) with endpoints \(u,v\) and midpoint \(m\), the two finer trapezoids contribute \(h(f(u)+2f(m)+f(v))/4\). This is half the old trapezoid plus half the midpoint contribution. Sum over the \(n\) old cells.
+
+- number: 10
+  title: Simpson weights from two other rules
+  problem: |-
+    Prove \(S_{2n}=(2M_n+T_n)/3\).
+  hint: |-
+    Use each old cell as a pair of finer cells.
+  solution: |-
+    With old width \(h\), the Simpson contribution of the new pair is \(h(f(u)+4f(m)+f(v))/6\). The endpoints contribute one third of the old trapezoid \(h(f(u)+f(v))/2\), while the middle contributes two thirds of \(hf(m)\). Sum the identities.
+
+- number: 11
+  title: A Simpson estimate using two derivatives
+  problem: |-
+    For \(f\in C^2[a,b]\) with \(|f''|\le B_2\) and even \(n\), check the proposed estimate \(|S_n-\int_a^b f|\le B_2(b-a)^2/(18n^2)\). Find a valid bound for general intervals.
+  hint: |-
+    Test \(x^4\) on \([0,L]\) before trying to prove the inequality. For a corrected estimate use \(F(t)=f(m+t)+f(m-t)\) on each pair centered at \(m\).
+  solution: |-
+    The printed estimate fails on long intervals. Take \(f(x)=x^4\), \(n=2\) and \(B_2=12L^2\). The Simpson sum is \(5L^5/24\) and the integral is \(L^5/5\). The error \(L^5/120\) exceeds the proposed \(L^4/6\) for \(L>20\).
+    A valid estimate has \((b-a)^3\) in place of \((b-a)^2\). Write \(h=(b-a)/n\) and \(K(t)=(h-t)(3t-h)/6\) for \(0\le t\le h\). Because \(F'(0)=0\), \(K(h)=0\), \(K'(0)=2h/3\), \(K'(h)=-h/3\) and \(K''=-1\), two integrations by parts give \(\int_0^h KF''=h(F(h)+2F(0))/3-\int_0^h F\). This is the error on one pair.
+    The kernel changes sign at \(h/3\). Its primitive \(-t(h-t)^2/6\) gives \(\int_0^h|K|=4h^3/81\). Since \(|F''|\le2B_2\), summing over \(n/2\) pairs gives error at most \(4B_2(b-a)^3/(81n^2)\le B_2(b-a)^3/(18n^2)\).
+
+- number: 12
+  title: A quarter circle
+  problem: |-
+    Let \(h(x)=\sqrt{1-x^2}\) on \([0,1]\), with integral \(\pi/4\). Explain why the derivative error formulas for \(T_n,M_n,S_n\) do not apply. Prove \(T_n(h)\le\pi/4\le M_n(h)\) and evaluate \(T_8,M_8\).
+  hint: |-
+    Look at the derivative near \(1\). Use concavity for bounds that survive the endpoint singularity.
+  solution: |-
+    Here \(h'(x)=-x/\sqrt{1-x^2}\) is unbounded near \(1\), so neither required smoothness condition holds. Since \(h''=-(1-x^2)^{-3/2}<0\) for \(x<1\), the graph lies above secants and below midpoint tangents. The comparisons extend to \(1\) by continuity, so integration gives the claimed order. Substitution in the sums yields \(T_8=(1/2+\sum_{j=1}^7 h(j/8))/8\approx0.7724547861\) and \(M_8=\frac18\sum_{j=1}^8h((2j-1)/16)\approx0.7891717328\).
+
+- number: 13
+  title: A shorter arc for computing pi
+  problem: |-
+    With \(h\) from Exercise 12, prove \(K=\int_0^{1/\sqrt2}h(x)\,dx=\pi/8+1/4\). Verify \(|h''|\le2^{3/2}\) and \(|h^{(4)}|\le9\cdot2^{7/2}\) there. Deduce errors at most \(1/(12n^2)\) for \(T_n\) and \(1/(10n^4)\) for \(S_n\) with even \(n\). Use the estimates to compute \(\pi\).
+  hint: |-
+    Put \(x=\sin t\). On the shorter interval \(1-x^2\ge1/2\).
+  solution: |-
+    The substitution gives \(K=\int_0^{\pi/4}\cos^2t\,dt=[t/2+\sin(2t)/4]_0^{\pi/4}=\pi/8+1/4\). From \(h''=-(1-x^2)^{-3/2}\) one obtains \(h^{(4)}=-3(1+4x^2)(1-x^2)^{-7/2}\). The claimed derivative bounds follow since \(x^2\le1/2\). The interval length \(2^{-1/2}\) gives the two error constants \(2^{-3/2}2^{3/2}/12=1/12\) and \(2^{-5/2}9\cdot2^{7/2}/180=1/10\).
+    For \(n=256\), \(S_n\approx0.642699081694844\). Thus \(8S_n-2\approx3.141592653559\) with total error below \(1.87\cdot10^{-10}\), including rounding. This certifies \(\pi\approx3.14159265\) to eight decimal places.
+
+- number: 14
+  title: A quartic beneath a square root
+  problem: |-
+    Approximate \(\int_0^2\sqrt{1+x^4}\,dx\) to high precision and give an error bound.
+  hint: |-
+    Differentiate four times. Each of \(1,x^4,x^8\) is bounded by \((1+x^4)^{7/2}\).
+  solution: |-
+    The fourth derivative is \(12(1-14x^4+5x^8)/(1+x^4)^{7/2}\), so \(B_4=240\) works. With \(n=16384\) and \(h=2/n\), sum the sampled heights using Simpson weights \(1,4,2,\ldots,4,1\) and multiply by \(h/3\). This gives \(S_n\approx3.653484493139719\). The rule error is at most \(32\cdot240/(180n^4)<6\cdot10^{-16}\). Including rounding, the displayed value has error below \(1.2\cdot10^{-15}\).
+
+- number: 15
+  title: A cubic beneath a square root
+  problem: |-
+    Estimate \(\int_0^2\sqrt{4+x^3}\,dx\) to high precision and bound the error.
+  hint: |-
+    The denominator of the fourth derivative is at least \(4^{7/2}\).
+  solution: |-
+    The fourth derivative is \((-720x^2+126x^5+9x^8/16)/(4+x^3)^{7/2}\). Bounding the numerator by \(720\cdot4+126\cdot32+9\cdot256/16\) and the denominator below by \(128\) gives \(B_4=56\). Evaluate Simpson’s sum with \(n=16384\) and \(h=2/n\) to obtain \(4.821159324667718\). The rule error is at most \(32\cdot56/(180n^4)<1.4\cdot10^{-16}\). Including rounding, the error is below \(7\cdot10^{-16}\).
+
+- number: 16
+  title: A reciprocal cubic
+  problem: |-
+    Estimate \(\int_0^1(1+x^3)^{-1}\,dx\) to high precision with a bound on the error.
+  hint: |-
+    After each differentiation collect the numerator over a single power of \(1+x^3\).
+  solution: |-
+    The fourth derivative is \((360x^2-1224x^5+360x^8)/(1+x^3)^5\). On this interval \(B_4=360+1224+360=1944\) suffices. For \(n=16384\) use heights \(1/(1+(j/n)^3)\) in Simpson’s rule. The sum rounds to \(0.835648848264721\) with rule error at most \(1944/(180n^4)<1.5\cdot10^{-16}\). The displayed estimate has total error below \(7\cdot10^{-16}\).
+
+- number: 17
+  title: The sine integral at pi
+  problem: |-
+    Approximate \(\int_0^\pi(\sin x)/x\,dx\) to high precision and bound the error. Use the continuous value at zero.
+  hint: |-
+    The identity \(\sin x/x=\int_0^1\cos(tx)\,dt\) also gives a bound for the fourth derivative.
+  solution: |-
+    Set \(f(0)=1\) and use the identity in the hint, obtained by integrating in \(t\). Four differentiations give \(f^{(4)}(x)=\int_0^1 t^4\cos(tx)\,dt\). Each differentiation is justified because the difference quotients of the preceding integrand converge uniformly in \(t\) by the Mean Value Theorem and uniform continuity of the next derivative on a compact rectangle. Thus \(B_4=\int_0^1 t^4\,dt=1/5\) works. For \(n=16384\) and \(h=\pi/n\) the Simpson sum rounds to \(1.851937051982466\). The rule error is bounded by \(\pi^5/(900n^4)<5\cdot10^{-18}\), so the displayed value has error below \(6\cdot10^{-16}\).
+
+- number: 18
+  title: A half-angle substitution
+  problem: |-
+    Estimate \(\int_0^{\pi/2}dx/(1+\sin x)\) to high precision and supply an error estimate.
+  hint: |-
+    Take \(x=2\arctan t\) to obtain a rational integrand.
+  solution: |-
+    Since \(\sin x=2t/(1+t^2)\) and \(dx=2\,dt/(1+t^2)\), the integral is \(\int_0^1 2/(1+t)^2\,dt=[-2/(1+t)]_0^1=1\). This is exact. As a numerical check, the transformed fourth derivative is \(240/(1+t)^6\). With \(n=16384\), Simpson’s sum is approximately \(1.000000000000000004\) and its rule error is at most \(240/(180n^4)<1.9\cdot10^{-17}\).
+
+- number: 19
+  title: Removing a square-root singularity
+  problem: |-
+    Estimate \(\int_0^{\pi/2}\sqrt{\sin x}\,dx\) to high precision with an error bound.
+  hint: |-
+    Try \(x=2\arctan(t^2)\). This makes the transformed integrand smooth at the left endpoint.
+  solution: |-
+    The substitution sends \([0,1]\) onto \([0,\pi/2]\) and gives \(\sin x=2t^2/(1+t^4)\) and \(dx=4t\,dt/(1+t^4)\). The new integrand is \(q(t)=4\sqrt2\,t^2/(1+t^4)^{3/2}\). Its fourth derivative is \(4\sqrt2(-540+6480t^4-7260t^8+840t^{12})/(1+t^4)^{11/2}\). Thus \(B_4=86000\) suffices since \(4\sqrt2\cdot15120<86000\). Simpson’s rule on the transformed interval with \(n=16384\) gives \(1.198140234735592\). The rule error is at most \(86000/(180n^4)<6.64\cdot10^{-15}\). Including rounding, the displayed estimate has error below \(7.2\cdot10^{-15}\).
+
+- number: 20
+  title: Cosine of a square
+  problem: |-
+    Approximate \(\int_0^1\cos(x^2)\,dx\) to high precision and bound the error.
+  hint: |-
+    Collect the fourth derivative into a sine term and a cosine term.
+  solution: |-
+    For \(f(x)=\cos(x^2)\) we have \(f^{(4)}=(16x^4-12)\cos(x^2)+48x^2\sin(x^2)\). Since \(|16x^4-12|\le12\) on \([0,1]\), take \(B_4=60\). Use Simpson weights on \(\cos((j/n)^2)\) with \(n=16384\) to get \(0.904524237900272\). The rule error is at most \(60/(180n^4)<5\cdot10^{-18}\) and the displayed value has error below \(6\cdot10^{-16}\) including rounding.

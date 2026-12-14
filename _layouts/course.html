@@ -1,0 +1,30 @@
+---
+layout: page
+---
+<div class="course">
+  <dl class="row">
+    <dt class="col-sm-3">Instructor</dt>
+    <dd class="col-sm-9">{{ page.instructor | escape }}</dd>
+    <dt class="col-sm-3">Class meetings</dt>
+    <dd class="col-sm-9">{{ page.meets | escape }} in <strong>{{ page.location | escape }}</strong></dd>
+    {% for section in page.sections %}
+      <dt class="col-sm-3">Section {{ section.number | escape }}</dt>
+      <dd class="col-sm-9">{{ section.time | escape }}</dd>
+    {% endfor %}
+    {% if page.office_hours %}
+      <dt class="col-sm-3">Office hours</dt>
+      <dd class="col-sm-9">{{ page.office_hours | escape }}{% if page.office_hours_location %} in <strong>{{ page.office_hours_location | escape }}</strong>{% endif %}</dd>
+    {% endif %}
+    {% if page.syllabus %}
+      <dt class="col-sm-3">Syllabus</dt>
+      <dd class="col-sm-9"><a href="{{ page.syllabus.url | relative_url | escape }}">{{ page.syllabus.name | escape }}</a></dd>
+    {% endif %}
+  </dl>
+
+  {{ content }}
+
+  {% if page.schedule and page.schedule.size > 0 %}
+    <h2 id="schedule">Schedule</h2>
+    {% include course-schedule.html columns="materials,assignments,quizzes" label="Course schedule" %}
+  {% endif %}
+</div>

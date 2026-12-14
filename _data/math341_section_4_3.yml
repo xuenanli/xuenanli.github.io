@@ -1,0 +1,132 @@
+- number: 1
+  title: Sequences from just one side
+  problem: |-
+    Prove Theorem 4.3.2 directly for the right-hand limit of \(f\colon A\to\mathbb R\) at \(c\). Assume \(c\) is a cluster point of the domain to its right.
+  hint: |-
+    If the right-hand definition fails, fix the offending tolerance and choose inputs in successively smaller intervals.
+  solution: |-
+    If the right-hand limit is \(L\), take its radius for a given \(\varepsilon>0\). Each sequence in the domain with \(x_n>c\) and \(x_n\to c\) eventually lies in \((c,c+\delta)\), so \(f(x_n)\to L\).
+    Conversely, failure at \(L\) gives \(\varepsilon_0>0\) for which every \(\delta>0\) admits \(x\in A\cap(c,c+\delta)\) with \(|f(x)-L|\ge\varepsilon_0\). Taking \(\delta=1/n\) produces a sequence approaching from the right whose image fails to converge to \(L\).
+
+- number: 2
+  title: Only the right-hand limit exists
+  problem: |-
+    Construct a function on \(\mathbb R\) with a finite right-hand limit at \(0\) and no left-hand limit there, even in the extended sense.
+  hint: |-
+    Use a constant on the right and oscillation on the left.
+  solution: |-
+    Take \(f(x)=0\) for \(x\ge0\) and \(f(x)=\sin(1/x)\) for \(x<0\). The right-hand limit is zero. Along \(-1/(2\pi n)\) and \(-1/(2\pi n+\pi/2)\) the left-hand outputs are \(0\) and \(-1\). These contradict a common limit.
+
+- number: 3
+  title: The reciprocal square root of the distance
+  problem: |-
+    For \(x\ne0\), put \(f(x)=|x|^{-1/2}\). Establish both one-sided limits at zero and deduce the two-sided limit.
+  hint: |-
+    Choose a positive threshold greater than the prescribed real bound and solve for the input radius.
+  solution: |-
+    For a real \(B\), let \(M=1+|B|\) and \(\delta=1/M^2\). The inequality \(0<|x|<\delta\) gives \(|x|^{-1/2}>M>B\). This applies on both sides, proving both one-sided limits and the two-sided limit are \(+\infty\).
+
+- number: 4
+  title: Reciprocals of positive functions
+  problem: |-
+    Suppose \(f(x)>0\) on \((c,\infty)\). Prove that \(f(x)\to+\infty\) as \(x\to c^+\) precisely when \(1/f(x)\to0\) from the same side.
+  hint: |-
+    Use the threshold \(1/\varepsilon\) in one direction and tolerance \(1/(1+|B|)\) in the other.
+  solution: |-
+    If \(f\to+\infty\), then near \(c\) on the right we have \(f(x)>1/\varepsilon\), giving \(0<1/f(x)<\varepsilon\). Conversely, for real \(B\), the reciprocal limit gives \(0<1/f(x)<1/(1+|B|)\) sufficiently close on the right. Hence \(f(x)>1+|B|>B\).
+
+- number: 5
+  title: Eight extended limits
+  problem: |-
+    Evaluate each limit or establish its failure.
+    (a) \(\lim_{x\to1^+}x/(x-1)\).
+    (b) \(\lim_{x\to1}x/(x-1)\).
+    (c) \(\lim_{x\to0^+}(x+2)/\sqrt x\).
+    (d) \(\lim_{x\to+\infty}(x+2)/\sqrt x\).
+    (e) \(\lim_{x\to0}\sqrt{x+1}/x\).
+    (f) \(\lim_{x\to+\infty}\sqrt{x+1}/x\).
+    (g) \(\lim_{x\to+\infty}(\sqrt x-5)/(\sqrt x+3)\).
+    (h) \(\lim_{x\to+\infty}(\sqrt x-x)/(\sqrt x+x)\).
+  hint: |-
+    Near a zero denominator, check the sign on each side. At infinity divide by the dominant power.
+  solution: |-
+    (a) \(1+1/(x-1)\to+\infty\) from the right.
+    (b) The left limit is \(-\infty\), so by (a) no two-sided limit exists.
+    (c) The expression dominates \(2/\sqrt x\to+\infty\).
+    (d) The expression dominates \(\sqrt x\to+\infty\).
+    (e) The numerator tends to \(1\) and stays above \(1/2\) near zero. Thus the right limit is \(+\infty\) and the left limit is \(-\infty\). No two-sided limit exists.
+    (f) For positive \(x\) the expression equals \(\sqrt{1/x+1/x^2}\to0\).
+    (g) Dividing by \(\sqrt x\) gives \((1-5/\sqrt x)/(1+3/\sqrt x)\to1\).
+    (h) Dividing by \(x\) gives \((1/\sqrt x-1)/(1/\sqrt x+1)\to-1\).
+
+- number: 6
+  title: The sequential criterion at positive infinity
+  problem: |-
+    Prove Theorem 4.3.11 for \(f\) on a ray \((a,\infty)\) and target \(L\in\mathbb R\).
+  hint: |-
+    A violating sequence can be chosen with \(x_n>n\).
+  solution: |-
+    Given the function limit and \(\varepsilon>0\), choose a cutoff \(K>a\). For \(x_n\to+\infty\), all sufficiently late \(x_n\) exceed \(K\), so \(|f(x_n)-L|<\varepsilon\) eventually. Conversely, if the limit fails, some \(\varepsilon_0>0\) has a violation beyond every cutoff. Choose \(x_n>\max\{a,n\}\) with \(|f(x_n)-L|\ge\varepsilon_0\). Then \(x_n\to+\infty\) while the images fail to tend to \(L\).
+
+- number: 7
+  title: Order at infinity
+  problem: |-
+    Let \(f(x)\to L\) and \(g(x)\to M\) as \(x\to+\infty\), with \(L,M\) finite. If \(f(x)\le g(x)\) throughout \((a,\infty)\), prove \(L\le M\).
+  hint: |-
+    Use the same sequence tending to infinity for both functions.
+  solution: |-
+    For \(x_n=a+n\), Theorem 4.3.11 gives \(f(x_n)\to L\) and \(g(x_n)\to M\). The sequence order theorem applies to \(f(x_n)\le g(x_n)\), proving \(L\le M\).
+
+- number: 8
+  title: Exchanging infinity with a right-hand limit
+  problem: |-
+    For \(f\) on \((0,\infty)\), show that \(\lim_{x\to+\infty}f(x)=L\) exactly when \(\lim_{t\to0^+} f(1/t)=L\).
+  hint: |-
+    Translate the inequality \(x>K>0\) to a condition on \(t=1/x\).
+  solution: |-
+    Given \(\varepsilon>0\), a positive cutoff \(K\) for the first assertion gives radius \(1/K\) for the second, since \(0<t<1/K\) implies \(1/t>K\). Conversely, if \(\delta>0\) works for the second assertion, \(x>1/\delta\) gives \(0<1/x<\delta\). The errors in the two formulations coincide.
+
+- number: 9
+  title: A bounded product on a tail
+  problem: |-
+    Let \(f\) be defined on \((a,\infty)\). If \(xf(x)\to L\in\mathbb R\) at positive infinity, prove \(f(x)\to0\) there.
+  hint: |-
+    Use accuracy \(1\) to bound the product on a tail.
+  solution: |-
+    There is a \(K>0\) such that \(x>K\) implies \(|xf(x)|<|L|+1\). For \(x>\max\{K,(|L|+1)/\varepsilon\}\), it follows that \(|f(x)|<(|L|+1)/x<\varepsilon\).
+
+- number: 10
+  title: Detecting infinite limits by sequences
+  problem: |-
+    Prove Theorem 4.3.14 for both \(+\infty\) and \(-\infty\) as output targets when the input tends to \(+\infty\).
+  hint: |-
+    Negate the eventual inequality at a fixed threshold and then apply the positive case to \(-f\).
+  solution: |-
+    If \(f(x)\to+\infty\), then for each \(B\) there is a \(K\) such that \(x>K\) gives \(f(x)>B\). Each sequence tending to \(+\infty\) eventually exceeds \(K\), giving the same image bound. If the function assertion fails, some \(B\) admits arbitrarily large \(x\) with \(f(x)\le B\). Pick one such \(x_n>\max\{a,n\}\) for each \(n\), contradicting the sequence assertion. Since \(f\to-\infty\) is equivalent to \(-f\to+\infty\), the other target follows.
+
+- number: 11
+  title: Multiplication by a positive limiting factor
+  problem: |-
+    Suppose \(f(x)\to L>0\) and \(g(x)\to+\infty\) at \(c\) on a common domain. Show \(f(x)g(x)\to+\infty\). Give a counterexample when \(L=0\).
+  hint: |-
+    A positive limit supplies a positive lower bound on a punctured neighborhood.
+  solution: |-
+    Eventually \(f(x)>L/2\). Given \(B\), also require \(g(x)>2(1+|B|)/L\). On the smaller neighborhood \(f(x)g(x)>1+|B|>B\). If \(f(x)=(x-c)^2\) and \(g(x)=1/(x-c)^2\) off \(c\), then \(L=0\) and the product is identically \(1\).
+
+- number: 12
+  title: Differences and ratios of diverging functions
+  problem: |-
+    Find positive functions \(f,g\) on \((0,\infty)\) tending to \(+\infty\) with \(f-g\to0\) at infinity. Can the same pair also have \(f/g\to0\)? If only the quotient condition is imposed, give an example.
+  hint: |-
+    Write \(f/g=1+(f-g)/g\).
+  solution: |-
+    The choice \(f(x)=x+1/x\), \(g(x)=x\) gives \(f-g=1/x\to0\). Whenever \(f-g\to0\) and \(g\to+\infty\), we have \(|(f-g)/g|\le|f-g|\) eventually. Thus \(f/g\to1\), ruling out a simultaneous zero limit. For the quotient condition alone, \(f(x)=x,\ g(x)=x^2\) gives \(f/g\to0\).
+
+- number: 13
+  title: Composition on a ray
+  problem: |-
+    Let \(f,g\) be defined on \((a,\infty)\) with \(f(x)\to L\in\mathbb R\) and \(g(x)\to+\infty\) as \(x\to+\infty\). Prove \((f\circ g)(x)\to L\).
+  hint: |-
+    First choose the cutoff for \(f\). Use that number as the threshold for \(g\).
+  solution: |-
+    For \(\varepsilon>0\), choose \(K>a\) such that \(t>K\) implies \(|f(t)-L|<\varepsilon\). Choose \(H>a\) so that \(x>H\) gives \(g(x)>K\). On this tail the composition is defined and \(|f(g(x))-L|<\varepsilon\).

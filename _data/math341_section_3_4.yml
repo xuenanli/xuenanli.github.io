@@ -1,0 +1,198 @@
+- number: 1
+  title: A convergent part of an unbounded sequence
+  problem: |-
+    Construct an unbounded real sequence and identify a subsequence of it that converges.
+  hint: |-
+    Specify the values at odd and even positions separately.
+  solution: |-
+    Set \(x_{2k-1}=k\) and \(x_{2k}=5\). The odd terms exceed any proposed upper bound for sufficiently large \(k\). The even subsequence is constant and converges to \(5\).
+
+- number: 2
+  title: Roots of a number between zero and one
+  problem: |-
+    For \(0<c<1\), use the even terms as in Example 3.4.3(b) to prove \(c^{1/n}\to1\).
+  hint: |-
+    Establish monotonicity and bounds before passing to the limit in \(x_{2n}^2=x_n\).
+  solution: |-
+    Put \(x_n=c^{1/n}\). Then \(0<x_n<1\), so \(x_n^{n+1}=cx_n<c=x_{n+1}^{n+1}\). Thus \(x_n<x_{n+1}\). By monotone convergence the limit \(L\) exists and satisfies \(c\le L\le1\). The even terms also tend to \(L\), giving \(L^2=L\) from \(x_{2n}^2=x_n\). Since \(L\ge c>0\), it follows that \(L=1\).
+
+- number: 3
+  title: Ratios of consecutive Fibonacci numbers
+  problem: |-
+    Set \(f_1=f_2=1\) and \(f_{n+2}=f_{n+1}+f_n\). Assume \(x_n=f_{n+1}/f_n\) has a limit \(L\). Determine \(L\).
+  hint: |-
+    Divide the recurrence by \(f_{n+1}\). Find a positive lower bound for \(x_n\) before using the quotient rule.
+  solution: |-
+    The Fibonacci numbers are positive and nondecreasing, so \(x_n\ge1\) and \(L\ge1\). We have \(x_{n+1}=1+1/x_n\). Since the shifted sequence has the same limit, \(L=1+1/L\). Of the two roots of \(L^2-L-1=0\), only \(L=(1+\sqrt5)/2\) satisfies \(L\ge1\).
+
+- number: 4
+  title: Two limits that disagree
+  problem: |-
+    Prove divergence by choosing two subsequences with different limits in each case.
+    (a) \(x_n=1-(-1)^n+1/n\).
+    (b) \(y_n=\sin(n\pi/4)\).
+  hint: |-
+    Use parity in (a). In (b), look for angles differing by a multiple of \(2\pi\).
+  solution: |-
+    (a) The even terms \(x_{2k}=1/(2k)\) tend to zero. The odd terms \(x_{2k-1}=2+1/(2k-1)\) tend to \(2\).
+    (b) At indices \(8k-6\) the sine equals \(1\), and at indices \(8k-2\) it equals \(-1\).
+    Thus each sequence has two distinct subsequential limits and diverges by 3.4.5.
+
+- number: 5
+  title: Interleaving two sequences
+  problem: |-
+    Form a sequence by setting \(z_{2n-1}=x_n\) and \(z_{2n}=y_n\). Prove that \((z_n)\) converges precisely when \((x_n)\) and \((y_n)\) both converge to the same limit.
+  hint: |-
+    In the reverse direction first choose a common threshold \(K\) for \(x_n\) and \(y_n\). Which index of \(z\) corresponds to \(x_K\)?
+  solution: |-
+    If \(z_n\to L\), its odd and even subsequences converge to \(L\) by Theorem 3.4.2. These are exactly \((x_n)\) and \((y_n)\).
+    Conversely, suppose \(x_n\to L\) and \(y_n\to L\). Given \(\varepsilon>0\), take \(K\) to be the larger of the two thresholds for this tolerance. For every \(m\ge2K-1\), the term \(z_m\) equals \(x_n\) or \(y_n\) for some \(n\ge K\). Hence \(|z_m-L|<\varepsilon\), proving convergence.
+
+- number: 6
+  title: Eventual decrease of the nth root of n
+  problem: |-
+    Let \(x_n=n^{1/n}\).
+    (a) Prove \(x_{n+1}<x_n\) exactly when \((1+1/n)^n<n\). Use Example 3.3.6 to show this holds for \(n\ge3\) and deduce the existence of \(L=\lim x_n\).
+    (b) Use the even terms to prove \(L=1\).
+  hint: |-
+    In (a), raise both positive sides to \(n(n+1)\). In (b), simplify \(x_{2n}^2\).
+  solution: |-
+    (a) Raising both sides to \(n(n+1)\) preserves the strict inequality, giving \((n+1)^n<n^{n+1}\). Dividing by \(n^n\) gives the desired equivalent condition. Example 3.3.6 gives \((1+1/n)^n<3\le n\) for \(n\ge3\). The decreasing tail is bounded below by \(1\), so the full sequence has a limit \(L\ge1\).
+    (b) Since \(x_{2n}\to L\) and \(x_{2n}^2=(2n)^{1/n}=2^{1/n}x_n\), Example 3.4.3(b) gives \(L^2=L\). The bound \(L\ge1\) yields \(L=1\).
+
+- number: 7
+  title: Variations on the sequence defining e
+  problem: |-
+    Establish convergence and compute the limit in each case.
+    (a) \(\left(1+\dfrac1{n^2}\right)^{n^2}\).
+    (b) \(\left(1+\dfrac1{2n}\right)^n\).
+    (c) \(\left(1+\dfrac1{n^2}\right)^{2n^2}\).
+    (d) \(\left(1+\dfrac2n\right)^n\).
+  hint: |-
+    Write \(a_m=(1+1/m)^m\). In (d), evaluate the even terms first. For \(n=2k+1\), compare the base with \(1+1/(k+1)\) and \(1+1/k\).
+  solution: |-
+    By Example 3.3.6, \(a_m\to e\). All subsequences have the same limit.
+    (a) The terms are \(a_{n^2}\to e\).
+    (b) The terms are \(\sqrt{a_{2n}}\to\sqrt e\).
+    (c) Squaring the expression in (a) gives \(a_{n^2}^2\to e^2\).
+    (d) Set \(b_n=(1+2/n)^n\). Then \(b_{2k}=a_k^2\to e^2\). For \(k\ge1\) we have \(1/(k+1)<2/(2k+1)<1/k\). Adding one and raising to \(2k+1\) gives
+    \[\frac{a_{k+1}^2}{1+1/(k+1)}<b_{2k+1}<a_k^2(1+1/k).\]
+    Both bounds tend to \(e^2\). By the squeeze theorem the odd terms tend to \(e^2\) as well, so Exercise 5 gives \(b_n\to e^2\).
+
+- number: 8
+  title: Factoring the exponent
+  problem: |-
+    Evaluate the following limits.
+    (a) \(\displaystyle\lim_{n\to\infty}(3n)^{1/(2n)}\).
+    (b) \(\displaystyle\lim_{n\to\infty}\left(1+\dfrac1{2n}\right)^{3n}\).
+  hint: |-
+    In (a) first square the expression and use Exercise 6. In (b) use Exercise 7(b).
+  solution: |-
+    (a) We have \((3n)^{1/(2n)}=\sqrt{3^{1/n}n^{1/n}}\). Each factor under the root tends to \(1\), so the limit is \(1\).
+    (b) The expression is the cube of \((1+1/(2n))^n\), which tends to \(\sqrt e\). Its cube therefore tends to \(e^{3/2}\).
+
+- number: 9
+  title: A further subsequence tending to zero
+  problem: |-
+    Every subsequence of \((x_n)\) contains a further subsequence converging to zero. Prove that \(x_n\to0\).
+  hint: |-
+    What would Theorem 3.4.4 supply if convergence to zero failed?
+  solution: |-
+    Suppose \(x_n\) fails to converge to zero. For some \(\varepsilon_0>0\), Theorem 3.4.4 gives a subsequence with \(|x_{n_k}|\ge\varepsilon_0\) for every \(k\). Every further subsequence satisfies the same bound, so none can converge to zero. This contradicts the hypothesis.
+
+- number: 10
+  title: Approaching the limit of the tail suprema
+  problem: |-
+    Suppose \((x_n)\) is bounded. Put \(s_n=\sup\{x_k\mid k\ge n\}\) and \(S=\inf\{s_n\mid n\in\mathbb N\}\). Construct a subsequence of \((x_n)\) converging to \(S\).
+  hint: |-
+    After selecting index \(n_j\), approximate the supremum of the tail starting at \(n_j+1\).
+  solution: |-
+    The tail suprema decrease to their infimum \(S\) by monotone convergence. Put \(n_0=0\). For \(j\ge1\), set \(m_j=n_{j-1}+1\) and choose \(n_j\ge m_j\) with
+    \[s_{m_j}-1/j<x_{n_j}\le s_{m_j}.\]
+    The supremum property ensures this choice even when the supremum is never attained. The indices \(n_j\) increase strictly, and \(s_{m_j}\to S\). Both bounds tend to \(S\), so \(x_{n_j}\to S\).
+
+- number: 11
+  title: Convergence after alternating the signs
+  problem: |-
+    Suppose \(x_n\ge0\) and \(((-1)^n x_n)\) converges. Prove that \((x_n)\) converges and determine its limit.
+  hint: |-
+    Consider the signs of the even and odd terms of the convergent sequence.
+  solution: |-
+    Let \(y_n=(-1)^n x_n\to L\). Then \(y_{2k}\ge0\) gives \(L\ge0\), and \(y_{2k-1}\le0\) gives \(L\le0\), since both subsequences converge to \(L\). Thus \(L=0\). Now \(x_n=|y_n|\to0\).
+
+- number: 12
+  title: Reciprocals along an unbounded sequence
+  problem: |-
+    For an unbounded real sequence \((x_n)\), find a subsequence of nonzero terms satisfying \(1/x_{n_k}\to0\).
+  hint: |-
+    Could removing a finite number of terms turn an unbounded sequence into a bounded one?
+  solution: |-
+    Every tail is unbounded, since a bound on a tail and the finitely many earlier absolute values would give a bound on the whole sequence. Beginning with \(n_0=0\), choose \(n_k>n_{k-1}\) so that \(|x_{n_k}|>k\). The reciprocals exist and satisfy \(|1/x_{n_k}|<1/k\), proving the claim.
+
+- number: 13
+  title: Following the bisection construction
+  problem: |-
+    Apply the nested-interval proof of Theorem 3.4.8 to \(x_n=(-1)^n/n\) starting with \(I_1=[-1,1]\) and \(n_1=1\). Favor the left half when both qualify, and always take the least available later index. Which subsequence results?
+  hint: |-
+    The first chosen half is \([-1,0]\). For \(k\ge2\), which odd indices satisfy \(-1/n\in[-2^{2-k},0]\)?
+  solution: |-
+    At the first bisection both halves contain infinitely many terms, so \(I_2=[-1,0]\). Thereafter only the half touching zero contains infinitely many terms, since the other half stays a positive distance from zero. Thus \(I_k=[-2^{2-k},0]\) for \(k\ge2\).
+    Each \(n_k\) for \(k\ge2\) is the least odd integer exceeding \(n_{k-1}\) with \(n_k\ge2^{k-2}\). The indices start \(1,3,5,7,9,17,33,65,\ldots\). From \(k=5\) onward \(n_k=2^{k-2}+1\), since this is the least odd integer above the even threshold and exceeds the preceding index.
+    The selected terms are \(-1,-1/3,-1/5,-1/7,-1/9,-1/17,-1/33,\ldots\), converging to zero.
+
+- number: 14
+  title: A supremum that is never attained
+  problem: |-
+    A bounded sequence has supremum \(s=\sup\{x_n\mid n\in\mathbb N\}\) and \(x_n<s\) for every \(n\). Prove that some subsequence tends to \(s\).
+  hint: |-
+    Compare \(s\) with the maximum of any finite initial segment. What is the supremum of the remaining tail?
+  solution: |-
+    For each \(m\ge2\), the maximum of \(x_1,\ldots,x_{m-1}\) is strictly less than \(s\). If the supremum of the tail starting at \(m\) were also less than \(s\), the larger of these two bounds would be an upper bound for the sequence smaller than \(s\). Hence every tail has supremum \(s\). Exercise 10 now gives the desired subsequence.
+
+- number: 15
+  title: Recovering the nested intervals property
+  problem: |-
+    Suppose \(I_n=[a_n,b_n]\) are nonempty bounded intervals with \(I_{n+1}\subseteq I_n\). Choose \(x_n\in I_n\). Use Bolzano–Weierstrass to show that at least one point belongs to every \(I_n\).
+  hint: |-
+    Use the proof of Bolzano–Weierstrass via monotone convergence. For any fixed \(m\), locate all selected terms whose original indices are at least \(m\).
+  solution: |-
+    Every \(x_n\) lies in \(I_1\), so by Theorem 3.4.8 some subsequence \(x_{n_k}\) converges to a real number \(x\). Fix \(m\). For \(k\ge m\) we have \(n_k\ge m\), so \(x_{n_k}\in I_{n_k}\subseteq I_m\). Passing to the limit in \(a_m\le x_{n_k}\le b_m\) gives \(a_m\le x\le b_m\). This same \(x\) belongs to \(I_m\) for every \(m\).
+
+- number: 16
+  title: Why the boundedness hypothesis matters
+  problem: |-
+    Give an unbounded sequence for which all convergent subsequences have the same limit, yet the full sequence diverges. Include at least one convergent subsequence.
+  hint: |-
+    Make the even terms constant and arrange that no convergent subsequence can contain infinitely many odd terms.
+  solution: |-
+    Set \(x_{2k}=0\) and \(x_{2k-1}=k\). The even terms converge to zero. Any subsequence containing infinitely many odd terms is unbounded, so every convergent subsequence is eventually zero. The full sequence is unbounded and diverges, demonstrating the role of boundedness in Theorem 3.4.9.
+
+- number: 17
+  title: Extremes of the sequence and of its limits
+  problem: |-
+    Put \(x_{2k-1}=1+1/k\) and \(x_{2k}=-1/k\). Find \(\limsup x_n\), \(\liminf x_n\), \(\sup_n x_n\), and \(\inf_n x_n\).
+  hint: |-
+    Compare the first term and the limit of each parity subsequence.
+  solution: |-
+    The odd terms decrease from \(2\) to \(1\), and the even terms increase from \(-1\) to \(0\). Every convergent subsequence contains a further subsequence of one parity, so the only subsequential limits are \(1\) and \(0\). Thus \(\limsup x_n=1\) and \(\liminf x_n=0\). The overall supremum is \(2\) and the infimum is \(-1\), attained at the first and second terms.
+
+- number: 18
+  title: Equality of the two extreme limits
+  problem: |-
+    For bounded \((x_n)\), prove that convergence is equivalent to \(\limsup x_n=\liminf x_n\).
+  hint: |-
+    Use the maximum and minimum of the set of subsequential limits, together with Theorem 3.4.9.
+  solution: |-
+    The set \(S\) of subsequential limits is nonempty by Bolzano–Weierstrass. Theorem 3.4.11 and its lower-bound counterpart give \(\limsup x_n=\max S\) and \(\liminf x_n=\min S\). If \(x_n\to L\), every subsequence tends to \(L\), so both extrema equal \(L\). Conversely, equality of the extrema forces \(S=\{L\}\) for their common value \(L\). Boundedness and Theorem 3.4.9 imply \(x_n\to L\).
+
+- number: 19
+  title: The limit superior of a sum
+  problem: |-
+    For bounded sequences \((x_n)\) and \((y_n)\), prove
+    \[\limsup(x_n+y_n)\le\limsup x_n+\limsup y_n.\]
+    Construct a pair for which the inequality is strict.
+  hint: |-
+    First compare suprema over the same tail. For strictness, arrange that the large values of the two sequences occur at opposite parities.
+  solution: |-
+    Let \(u_m=\sup_{n\ge m}x_n\) and \(v_m=\sup_{n\ge m}y_n\). For \(n\ge m\) we have \(x_n+y_n\le u_m+v_m\), hence \(\sup_{n\ge m}(x_n+y_n)\le u_m+v_m\). The sum sequence is bounded, so taking limits as \(m\to\infty\) and applying Theorem 3.4.11 gives the claimed inequality.
+    Take \(x_n=(-1)^n\) and \(y_n=-(-1)^n\). Each has limit superior \(1\), while their sum is identically zero. The inequality becomes \(0<2\).

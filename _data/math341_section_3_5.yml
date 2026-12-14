@@ -1,0 +1,154 @@
+- number: 1
+  title: A bounded counterexample
+  problem: |-
+    Construct a bounded real sequence that fails the Cauchy condition. Exhibit a single tolerance that fails for every tail.
+  hint: |-
+    Choose two distinct numbers and arrange for both to occur infinitely often.
+  solution: |-
+    Let \(x_n=1\) for odd \(n\) and \(x_n=4\) for even \(n\). All terms lie in \([1,4]\). For every \(H\), the distance between \(x_H\) and \(x_{H+1}\) is \(3\). Thus \(\varepsilon_0=3\) works in the negation of the Cauchy condition.
+
+- number: 2
+  title: Two direct Cauchy estimates
+  problem: |-
+    Verify the Cauchy condition directly for each sequence.
+    (a) \(x_n=(n+1)/n\).
+    (b) \(s_n=1+1/2!+\cdots+1/n!\).
+  hint: |-
+    Assume \(m>n\). Cancel the common terms in each difference. For (b), use \(j!\ge2^{j-1}\) and a finite geometric sum.
+  solution: |-
+    By symmetry it suffices to treat \(m>n\). Equal indices give distance zero.
+    (a) Given \(\varepsilon>0\), choose \(H>1/\varepsilon\). For \(m>n\ge H\), we have \(|x_m-x_n|=1/n-1/m<1/H<\varepsilon\).
+    (b) Choose \(H\) with \(2^{1-H}<\varepsilon\). Each factor from \(2\) through \(j\) is at least \(2\), so for \(m>n\ge H\),
+    \[|s_m-s_n|=\sum_{j=n+1}^m\frac1{j!}\le\sum_{j=n+1}^m2^{1-j}<2^{1-n}\le 2^{1-H}<\varepsilon.\]
+
+- number: 3
+  title: Finding separated pairs
+  problem: |-
+    For each sequence, disprove the Cauchy condition by finding two sufficiently separated terms in every tail.
+    (a) \(x_n=(-1)^n\).
+    (b) \(y_n=n+\dfrac{(-1)^n}{n}\).
+    (c) \(z_n=\ln n\).
+  hint: |-
+    Compare adjacent indices in (a), an odd index and the next even one in (b), and an index and its double in (c).
+  solution: |-
+    Fix any \(H\in\mathbb N\).
+    (a) \(|x_{H+1}-x_H|=2\), so take \(\varepsilon_0=2\).
+    (b) Choose an odd \(n\ge H\). Then \(y_{n+1}-y_n=1+1/(n+1)+1/n>1\), so take \(\varepsilon_0=1\).
+    (c) \(z_{2H}-z_H=\ln(2H)-\ln H=\ln2\), so take \(\varepsilon_0=\ln2>0\).
+    In every case the tolerance is independent of \(H\).
+
+- number: 4
+  title: Sums and products
+  problem: |-
+    Assume \((x_n)\) and \((y_n)\) are Cauchy. Prove directly from the Cauchy condition that both \((x_n+y_n)\) and \((x_ny_n)\) are Cauchy.
+  hint: |-
+    Use Lemma 3.5.4 to bound both sequences. In the product difference, add and subtract \(x_my_n\).
+  solution: |-
+    By Lemma 3.5.4 choose \(M\ge1\) with \(|x_j|,|y_j|\le M\) for all \(j\). Given \(\varepsilon>0\), take the larger of the two Cauchy cutoffs for \(\varepsilon/(2M)\). For \(m,n\) beyond this cutoff, set \(d=|x_m-x_n|+|y_m-y_n|<\varepsilon/M\).
+    The sum difference has absolute value at most \(d<\varepsilon\). For the product,
+    \[|x_my_m-x_ny_n|\le |x_m||y_m-y_n|+|y_n||x_m-x_n|\le Md<\varepsilon.\]
+    Thus the same cutoff works for both sequences.
+
+- number: 5
+  title: Shrinking consecutive differences
+  problem: |-
+    Let \(x_n=\sqrt n\). Prove that \(|x_{n+1}-x_n|\to0\) and that \((x_n)\) fails the Cauchy condition.
+  hint: |-
+    Rationalize the difference between neighbors. Then compare \(x_n\) with \(x_{4n}\).
+  solution: |-
+    We have \(0<\sqrt{n+1}-\sqrt n=1/(\sqrt{n+1}+\sqrt n)\le1/(2\sqrt n)\to0\).
+    For every \(H\ge1\), however, \(x_{4H}-x_H=2\sqrt H-\sqrt H=\sqrt H\ge1\). No cutoff works for \(\varepsilon=1\).
+
+- number: 6
+  title: A fixed gap between indices
+  problem: |-
+    Fix \(p\in\mathbb N\). Find a sequence that fails the Cauchy condition even though \(|x_{n+p}-x_n|\to0\).
+  hint: |-
+    Reconsider the harmonic sums. Exactly \(p\) terms survive in the difference.
+  solution: |-
+    Take \(x_n=\sum_{j=1}^n1/j\). For fixed \(p\), \(0<x_{n+p}-x_n\le p/(n+1)\to0\). For every \(H\), the difference \(x_{2H}-x_H\) contains \(H\) terms, each at least \(1/(2H)\). Hence \(x_{2H}-x_H\ge1/2\) and the Cauchy condition fails.
+
+- number: 7
+  title: Integer values
+  problem: |-
+    Prove that an integer-valued Cauchy sequence is constant from some index onward.
+  hint: |-
+    What is the smallest possible positive distance between two integers?
+  solution: |-
+    Choose \(H\) for \(\varepsilon=1\). For all \(n\ge H\), the integer \(x_n-x_H\) has absolute value strictly below \(1\). It must be zero, so all these terms equal \(x_H\).
+
+- number: 8
+  title: Bounded increasing sequences
+  problem: |-
+    Prove the Cauchy condition directly for a bounded increasing sequence, without invoking the monotone convergence theorem.
+  hint: |-
+    Let \(s\) be the supremum of the terms. Find one term in \((s-\varepsilon,s]\).
+  solution: |-
+    By completeness, \(s=\sup\{x_n\mid n\in\mathbb N\}\) exists. Given \(\varepsilon>0\), choose \(H\) with \(x_H>s-\varepsilon\), since \(s-\varepsilon\) cannot be an upper bound. Monotonicity gives \(s-\varepsilon<x_H\le x_j\le s\) for every \(j\ge H\). Hence \(|x_m-x_n|\le s-x_H<\varepsilon\) whenever \(m,n\ge H\).
+
+- number: 9
+  title: A geometric bound on successive steps
+  problem: |-
+    Suppose \(0<r<1\) and \(|x_{n+1}-x_n|<r^n\) for every \(n\). Prove that \((x_n)\) is Cauchy.
+  hint: |-
+    Express \(x_m-x_n\) as a sum of successive differences and bound the sum by a geometric progression.
+  solution: |-
+    For \(m>n\), the triangle inequality gives
+    \[|x_m-x_n|\le\sum_{j=n}^{m-1}|x_{j+1}-x_j|<r^n\frac{1-r^{m-n}}{1-r}\le\frac{r^n}{1-r}.\]
+    Given \(\varepsilon>0\), choose \(H\) with \(r^H<(1-r)\varepsilon\). The estimate gives the desired inequality for \(m>n\ge H\). Symmetry and the case \(m=n\) complete the proof.
+
+- number: 10
+  title: Averaging two starting values
+  problem: |-
+    Given real numbers \(x_1<x_2\), define \(x_{n+2}=(x_n+x_{n+1})/2\). Prove convergence and express the limit in terms of \(x_1,x_2\).
+  hint: |-
+    Compare successive differences. Then look for a constant value of \(x_n+2x_{n+1}\).
+  solution: |-
+    Subtraction gives \(x_{n+2}-x_{n+1}=-(x_{n+1}-x_n)/2\). The sequence is contractive with \(C=1/2\) and has a limit \(L\) by Theorem 3.5.8.
+    Since \(x_{n+1}+2x_{n+2}=x_n+2x_{n+1}\), induction gives \(x_n+2x_{n+1}=x_1+2x_2\). Passing to the limit gives \(L=(x_1+2x_2)/3\).
+
+- number: 11
+  title: A weighted average
+  problem: |-
+    Given real numbers \(y_1<y_2\), define \(y_{n+2}=\tfrac13y_{n+1}+\tfrac23y_n\). Prove convergence and find the limit.
+  hint: |-
+    Compute \(y_{n+2}-y_{n+1}\). Compare \(2y_{n+1}+3y_{n+2}\) with \(2y_n+3y_{n+1}\).
+  solution: |-
+    Since \(y_{n+2}-y_{n+1}=-(2/3)(y_{n+1}-y_n)\), the sequence is contractive with \(C=2/3\). Write \(L\) for its limit. The recurrence gives
+    \[2y_{n+1}+3y_{n+2}=2y_n+3y_{n+1}=2y_1+3y_2,\]
+    where the last equality follows by iteration. Taking limits gives \(5L=2y_1+3y_2\), or \(L=(2y_1+3y_2)/5\).
+
+- number: 12
+  title: Iteration of a reciprocal
+  problem: |-
+    Start with any \(x_1>0\) and let \(x_{n+1}=1/(2+x_n)\). Find a contraction constant and determine the limit.
+  hint: |-
+    Positivity persists. Subtract two consecutive reciprocals and bound the denominator from below.
+  solution: |-
+    All terms are positive by induction. For every \(n\),
+    \[|x_{n+2}-x_{n+1}|=\frac{|x_{n+1}-x_n|}{(2+x_{n+1})(2+x_n)}\le\frac14|x_{n+1}-x_n|.\]
+    Theorem 3.5.8 gives a limit \(L\ge0\). Thus \(2+L>0\) and \(L=1/(2+L)\). Of the roots of \(L^2+2L-1=0\), only \(L=\sqrt2-1\) is nonnegative.
+
+- number: 13
+  title: Adding a reciprocal
+  problem: |-
+    Let \(x_1=2\) and \(x_{n+1}=2+1/x_n\). Prove that the sequence is contractive and evaluate its limit.
+  hint: |-
+    Establish a common lower bound on \(x_n\) before estimating the difference of two reciprocals.
+  solution: |-
+    The recursion preserves \(x_n\ge2\). Consequently
+    \[|x_{n+2}-x_{n+1}|=\frac{|x_{n+1}-x_n|}{x_{n+1}x_n}\le\frac14|x_{n+1}-x_n|.\]
+    The limit \(L\) exists and satisfies \(L\ge2\). Passing to the limit gives \(L=2+1/L\). The equation \(L^2-2L-1=0\) has only one root at least \(2\), namely \(1+\sqrt2\).
+
+- number: 14
+  title: A cubic root with certified accuracy
+  problem: |-
+    Construct a contractive iteration for the root \(r\in(0,1)\) of \(x^3-5x+1=0\). Give a numerical approximation with error less than \(10^{-4}\).
+  hint: |-
+    Use \(T(t)=(t^3+1)/5\) and start at \(1/5\). Factor the difference of cubes and apply the second estimate of Corollary 3.5.10.
+  solution: |-
+    The map \(T\) takes \([0,1]\) into \([1/5,2/5]\). For \(s,t\in[0,1]\), we have \(|T(s)-T(t)|=|s-t|(s^2+st+t^2)/5\le(3/5)|s-t|\).
+    Let \(x_1=0.2\) and \(x_{n+1}=T(x_n)\). Theorem 3.5.8 gives a limit in \([1/5,2/5]\) satisfying \(T(r)=r\). Two fixed points would have distance at most \(3/5\) of their distance, so this root is unique in \((0,1)\).
+    The next terms are \(x_2=0.2016\) and \(x_3=0.2016387080192\). With \(C=3/5\), Corollary 3.5.10(ii) yields
+    \[|r-x_3|\le\frac32|x_3-x_2|<0.000059.\]
+    Since \(|x_3-0.20164|<0.000002\), the approximation \(0.20164\) has error below \(0.000061<10^{-4}\).

@@ -1,0 +1,164 @@
+- number: 1
+  title: A necessary condition for a finite quotient
+  problem: |-
+    Suppose \(f,g\) are continuous on \([a,b]\), differentiable inside, and \(g(x)\ne0\) except possibly at \(c\in[a,b]\). Write \(A=\lim_{x\to c}f(x)\) and \(B=\lim_{x\to c}g(x)\). If \(B=0\) and \(f/g\) has a finite limit at \(c\), show \(A=0\).
+  hint: |-
+    Express the numerator as a product on the punctured domain.
+  solution: |-
+    Write \(f(x)=[f(x)/g(x)]g(x)\) for \(x\ne c\). If the ratio tends to \(L\in\mathbb R\), the product law gives \(A=L\cdot0=0\). This argument also works at an endpoint.
+
+- number: 2
+  title: A positive denominator approaching zero
+  problem: |-
+    In the setting of Exercise 1, assume \(g(x)>0\) for \(x\ne c\) and \(B=0\). Prove that \(f/g\) tends to \(+\infty\) for \(A>0\) and to \(-\infty\) for \(A<0\).
+  hint: |-
+    For \(A>0\), bound the numerator below by \(A/2\).
+  solution: |-
+    Given \(M>0\), if \(A>0\) then sufficiently near \(c\) with \(x\ne c\) we have \(f(x)>A/2\) and \(0<g(x)<A/(2M)\). It follows that \(f(x)/g(x)>M\). If \(A<0\), apply the positive case to \(-f\) and negate the quotient.
+
+- number: 3
+  title: Oscillation survives cancellation
+  problem: |-
+    On \([0,1]\) put \(g(x)=x^2\), \(f(0)=0\) and \(f(x)=x^2\sin(1/x)\) for \(x>0\). Verify differentiability and show that both functions tend to zero at zero, but their quotient has no limit.
+  hint: |-
+    Cancel the common factor only after checking the behavior of the individual functions.
+  solution: |-
+    Both functions are differentiable for positive \(x\). At zero \(g'(0)=0\) and \(f(x)/x=x\sin(1/x)\to0\), so \(f'(0)=0\). Since \(|f(x)|\le x^2=g(x)\), both tend to zero. The ratio is \(\sin(1/x)\), equal to \(1\) at \(1/(2n\pi+\pi/2)\) and \(-1\) at \(1/(2n\pi+3\pi/2)\). Both sequences tend to zero.
+
+- number: 4
+  title: Endpoint derivatives without nearby differentiability
+  problem: |-
+    Let \(f(x)=x^2\) for rational \(x\) and \(f(x)=0\) otherwise, and put \(g(x)=\sin x\). Use Theorem 6.3.1 to evaluate \(\lim_{x\to0}f(x)/g(x)\). Explain why Theorem 6.3.3 is unavailable.
+  hint: |-
+    Bound the difference quotient for \(f\) at zero. What happens at any other base point?
+  solution: |-
+    Both functions vanish at zero. Since \(|f(x)/x|\le|x|\), \(f'(0)=0\), while \(g'(0)=1\). Sine is nonzero close to zero off the point itself, so Theorem 6.3.1 on either side gives limit \(0/1=0\). At any \(t\ne0\), rational and irrational sequences approaching \(t\) give limits \(t^2\) and \(0\). Thus \(f\) is discontinuous and hence nondifferentiable at every such \(t\), violating Rule I.
+
+- number: 5
+  title: A quotient limit without a derivative ratio limit
+  problem: |-
+    Set \(f(0)=0\), \(f(x)=x^2\sin(1/x)\) for \(x\ne0\) and \(g(x)=\sin x\). Show \(f/g\to0\) as \(x\to0\) while \(f'/g'\) has no limit there.
+  hint: |-
+    Use \(x/\sin x\to1\) and then evaluate the derivative ratio at reciprocal multiples of \(\pi\).
+  solution: |-
+    The product \(x\sin(1/x)\cdot x/\sin x\) tends to \(0\cdot1=0\). For \(x\ne0\) near zero, \(f'(x)/g'(x)=[2x\sin(1/x)-\cos(1/x)]/\cos x\). At \(x_n=1/(n\pi)\) this is \((-1)^{n+1}/\cos x_n\), whose even and odd subsequences have different limits.
+
+- number: 6
+  title: Higher order cancellation
+  problem: |-
+    Compute the two limits as \(x\to0\).
+    (a) \((e^x+e^{-x}-2)/(1-\cos x)\).
+    (b) \((x^2-\sin^2 x)/x^4\).
+  hint: |-
+    In (b) two differentiations produce \(1-\cos(2x)\). Use a double-angle identity.
+  solution: |-
+    (a) The first derivative ratio is \((e^x-e^{-x})/\sin x\), still of form \(0/0\). The next ratio \((e^x+e^{-x})/\cos x\) tends to \(2\). Rule I applied twice gives \(2\).
+    (b) The first ratio is \((2x-\sin(2x))/(4x^3)\), again of form \(0/0\). The second is \((2-2\cos(2x))/(12x^2)=\tfrac13(\sin x/x)^2\to1/3\). The denominator derivatives in both parts are nonzero for small nonzero \(x\).
+
+- number: 7
+  title: Four right limits
+  problem: |-
+    On \((0,\pi/2)\) evaluate each limit as \(x\downarrow0\).
+    (a) \(\ln(1+x)/\sin x\).
+    (b) \(\tan x/x\).
+    (c) \(\ln(\cos x)/x\).
+    (d) \((\tan x-x)/x^3\).
+  hint: |-
+    Each has form \(0/0\). Use \(\sec^2 x-1=\tan^2 x\) to relate (d) to (b).
+  solution: |-
+    (a) The derivative ratio \(1/[(1+x)\cos x]\) tends to \(1\).
+    (b) The ratio \(\sec^2 x\) tends to \(1\).
+    (c) The ratio \(-\tan x\) tends to \(0\).
+    (d) We get \((\sec^2 x-1)/(3x^2)=\tfrac13(\tan x/x)^2\to1/3\) by (b). Rule I therefore gives each stated value.
+
+- number: 8
+  title: Limits with powers and logarithms
+  problem: |-
+    Evaluate the following limits on the indicated domains.
+    (a) \(\arctan x/x\) as \(x\to0\) on \(\mathbb R\).
+    (b) \(1/[x(\ln x)^2]\) as \(x\downarrow0\) on \((0,1)\).
+    (c) \(x^3\ln x\) as \(x\downarrow0\) on \((0,\infty)\).
+    (d) \(x^3/e^3\) as \(x\to\infty\) on \((0,\infty)\).
+  hint: |-
+    For (b) put \(t=-\ln x\). For (d) check whether the printed exponent depends on \(x\).
+  solution: |-
+    (a) Rule I gives the limit of \(1/(1+x^2)\), namely \(1\).
+    (b) The expression is \(e^t/t^2\) with \(t\to\infty\). Two applications of Rule II give the limit of \(e^t/2\), which is \(+\infty\).
+    (c) Write \(\ln x/x^{-3}\). The denominator tends to infinity and the derivative ratio is \(-x^3/3\to0\). Thus the limit is zero.
+    (d) As printed, \(e^3\) is constant, so \(x^3/e^3\to+\infty\). For the variant \(x^3/e^x\), three applications of Rule II would instead give \(6/e^x\to0\).
+
+- number: 9
+  title: Comparing logarithmic growth
+  problem: |-
+    Compute the following limits.
+    (a) \(\ln x/x^2\) as \(x\to\infty\).
+    (b) \(\ln x/\sqrt x\) as \(x\to\infty\).
+    (c) \(x\ln(\sin x)\) as \(x\downarrow0\) within \((0,\pi)\).
+    (d) \((x+\ln x)/(x\ln x)\) as \(x\to\infty\).
+  hint: |-
+    For (c) put the logarithm over \(1/x\). For (d) split the fraction.
+  solution: |-
+    (a) Rule II gives the limit of \((1/x)/(2x)=1/(2x^2)\), hence zero.
+    (b) Similarly \((1/x)/(1/(2\sqrt x))=2/\sqrt x\to0\).
+    (c) Differentiating numerator and denominator of \(\ln(\sin x)/(1/x)\) gives \(-x^2\cos x/\sin x=-x\cos x\,(x/\sin x)\to0\). Rule II applies.
+    (d) For \(x>1\) the expression is \(1/\ln x+1/x\), tending to zero.
+
+- number: 10
+  title: Variable powers and a difference of reciprocals
+  problem: |-
+    Evaluate on \(x>0\).
+    (a) \(x^{2x}\) as \(x\downarrow0\).
+    (b) \((1+3/x)^x\) as \(x\downarrow0\).
+    (c) \((1+3/x)^x\) as \(x\to\infty\).
+    (d) \(1/x-1/\arctan x\) as \(x\downarrow0\).
+  hint: |-
+    Use logarithms in the first three parts. In (d) combine the fractions before applying a rule.
+  solution: |-
+    (a) The logarithm is \(2x\ln x\to0\), so the answer is \(1\).
+    (b) The logarithm \(\ln(1+3/x)/(1/x)\) has derivative ratio \(3/(1+3/x)\to0\). Rule II and exponentiation give \(1\).
+    (c) Now that logarithm has form \(0/0\) and the same derivative ratio tends to \(3\). Rule I gives logarithmic limit \(3\), hence the answer \(e^3\).
+    (d) Write \((\arctan x-x)/(x\arctan x)\). The derivative ratio is \([-x^2/(1+x^2)]/[\arctan x+x/(1+x^2)]\). Divide both parts by \(x\) and use \(\arctan x/x\to1\) to get \(0/2=0\). Rule I proves the limit.
+
+- number: 11
+  title: Powers near zero and infinity
+  problem: |-
+    Find the limits.
+    (a) \(x^{1/x}\) as \(x\to\infty\).
+    (b) \((\sin x)^x\) as \(x\downarrow0\) in \((0,\pi)\).
+    (c) \(x^{\sin x}\) as \(x\downarrow0\).
+    (d) \(\sec x-\tan x\) as \(x\uparrow\pi/2\) in \((0,\pi/2)\).
+  hint: |-
+    For (c), factor the logarithm using \(\sin x/x\). For (d), multiply by the sum.
+  solution: |-
+    (a) The logarithm \(\ln x/x\) tends to zero by Rule II, giving \(1\).
+    (b) The logarithm \(x\ln(\sin x)\) tends to zero by Exercise 9(c), giving \(1\).
+    (c) The logarithm is \((\sin x/x)(x\ln x)\to1\cdot0=0\), again giving \(1\).
+    (d) Since \((\sec x-\tan x)(\sec x+\tan x)=1\), the difference is \(\cos x/(1+\sin x)\to0\).
+
+- number: 12
+  title: A function and its derivative at infinity
+  problem: |-
+    Suppose \(f\) is differentiable on \((0,\infty)\) and \(f(x)+f'(x)\to L\in\mathbb R\) as \(x\to\infty\). Prove that \(f(x)\to L\) and \(f'(x)\to0\).
+  hint: |-
+    Find a factor \(u\) for which \((uf)'=u(f+f')\).
+  solution: |-
+    Write \(f(x)=e^xf(x)/e^x\). The denominator and its derivative are positive and the denominator grows without bound. The derivative ratio is \(e^x(f(x)+f'(x))/e^x\to L\), so Rule II yields \(f(x)\to L\). Finally \(f'(x)=(f(x)+f'(x))-f(x)\to L-L=0\).
+
+- number: 13
+  title: A direct trigonometric simplification
+  problem: |-
+    Investigate \(\tan x/\sec x\) as \(x\uparrow\pi/2\) using L’Hospital’s Rule, then compute the limit directly in terms of sine and cosine.
+  hint: |-
+    The derivative ratio is the reciprocal of the original quotient. Simplify each expression separately.
+  solution: |-
+    Both functions tend to \(+\infty\). The derivative ratio is \(\sec^2 x/(\sec x\tan x)=\sec x/\tan x=1/\sin x\to1\), so Rule II gives \(1\). Directly, \((\sin x/\cos x)/(1/\cos x)=\sin x\to1\). Repeating differentiation without simplification would cycle between the two quotients.
+
+- number: 14
+  title: A parameter and an exceptional value
+  problem: |-
+    For \(c>0\), examine \(\lim_{x\to c}(x^c-c^x)/(x^x-c^c)\). Prove the formula \((1-\ln c)/(1+\ln c)\) when defined and determine what happens when \(1+\ln c=0\).
+  hint: |-
+    Differentiate \(x^x=e^{x\ln x}\). When \(c=e^{-1}\) check the signs on each side separately.
+  solution: |-
+    Both differences vanish at \(c\). The derivatives there are \(c^c(1-\ln c)\) and \(c^c(1+\ln c)\), since \((x^x)'=x^x(1+\ln x)\). For \(c\ne e^{-1}\) Theorem 6.3.1 on both sides gives the stated quotient.
+    At \(c=e^{-1}\) the numerator derivative tends to \(2c^c>0\). The denominator derivative tends to zero through negative values on the left and positive values on the right. Rule I on each side gives \(-\infty\) on the left and \(+\infty\) on the right. There is no two-sided limit at this exceptional parameter.

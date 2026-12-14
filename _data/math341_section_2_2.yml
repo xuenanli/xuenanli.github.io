@@ -1,0 +1,222 @@
+- number: 1
+  title: Square roots and quotients
+  problem: |-
+    For real \(a,b\) with \(b\ne 0\), prove both identities.
+    (a) \(|a|=\sqrt{a^2}\).
+    (b) \(\left|\frac{a}{b}\right|=\frac{|a|}{|b|}\).
+  hint: |-
+    (a) Which nonnegative number has square \(a^2\)?
+    (b) Apply the product rule for absolute values to \(b(a/b)\).
+  solution: |-
+    (a) By Theorem 2.2.2(b), \(|a|^2=a^2\). Since \(|a|\ge 0\), it is the nonnegative square root of \(a^2\).
+    (b) Theorem 2.2.2(a) gives \(|a|=|b(a/b)|=|b|\,|a/b|\). Since \(b\ne 0\), we can divide by \(|b|>0\).
+
+- number: 2
+  title: Equality in the triangle inequality
+  problem: |-
+    Prove that two real numbers \(a,b\) satisfy \(|a+b|=|a|+|b|\) exactly when \(ab\ge 0\).
+  hint: |-
+    Both sides are nonnegative. Square them and compare the cross terms.
+  solution: |-
+    Squaring is reversible here because both sides are nonnegative. The left square is \(a^2+2ab+b^2\), and the right square is \(a^2+2|ab|+b^2\). They agree exactly when \(ab=|ab|\), or equivalently \(ab\ge 0\). This includes the case where either summand is zero.
+
+- number: 3
+  title: Distance through a third point
+  problem: |-
+    Fix real numbers \(x\le z\). Prove that \(x\le y\le z\) is equivalent to
+    \[|x-y|+|y-z|=|x-z|.\]
+    Explain what the equality means on the real line.
+  hint: |-
+    If \(y\) lies outside the interval, compute how much farther one travels by going through \(y\).
+  solution: |-
+    For \(x\le y\le z\), the sum is \((y-x)+(z-y)=z-x\). If \(y<x\), it is \(z-x+2(x-y)\). If \(y>z\), it is \(z-x+2(y-z)\). In either outside case the sum exceeds \(z-x=|x-z|\).
+    Traveling from \(x\) to \(z\) via \(y\) adds no distance exactly when \(y\) is on the segment joining the endpoints. A detour beyond an endpoint covers the extra distance twice.
+
+- number: 4
+  title: A neighborhood as an interval
+  problem: |-
+    Let \(a,x\in\mathbb R\) and \(\varepsilon>0\). Prove that \(|x-a|<\varepsilon\) holds exactly when \(a-\varepsilon<x<a+\varepsilon\).
+  hint: |-
+    Express the bound on the absolute value as upper bounds on both \(x-a\) and \(a-x\).
+  solution: |-
+    Since \(|x-a|\) is the larger of \(x-a\) and \(a-x\), it is less than \(\varepsilon\) exactly when both are less than \(\varepsilon\). Thus \(-\varepsilon<x-a<\varepsilon\). Adding \(a\) gives \(a-\varepsilon<x<a+\varepsilon\), and every step is reversible.
+
+- number: 5
+  title: Distance inside an open interval
+  problem: |-
+    Take any \(x,y\in(a,b)\). Show that \(|x-y|<b-a\) and give a geometric interpretation.
+  hint: |-
+    Order the two points before subtracting them.
+  solution: |-
+    Interchanging \(x\) and \(y\) leaves the distance unchanged, so assume \(x\le y\). Since \(a<x\le y<b\), we have \(|x-y|=y-x<b-x<b-a\). The segment joining two interior points is strictly shorter than the full interval.
+
+- number: 6
+  title: Linear and quadratic bounds
+  problem: |-
+    Find the real solution set of each inequality.
+    (a) \(|4x-5|\le 13\).
+    (b) \(|x^2-1|\le 3\).
+  hint: |-
+    Replace each absolute value bound by two inequalities. In (b), one of them holds for every real \(x\).
+  solution: |-
+    (a) From \(-13\le 4x-5\le 13\) we get \(-8\le 4x\le 18\). The solution set is \([-2,9/2]\).
+    (b) We need \(-2\le x^2\le 4\). The lower bound is automatic, and the upper bound is equivalent to \(|x|\le 2\). The solution set is \([-2,2]\).
+
+- number: 7
+  title: A fixed sum of distances
+  problem: |-
+    Which real numbers \(x\) satisfy \(|x+1|+|x-2|=7\)?
+  hint: |-
+    How far apart are \(-1\) and \(2\)? If \(x\) is outside that segment, use the extra distance from Exercise 3.
+  solution: |-
+    Between \(-1\) and \(2\), including the endpoints, the sum is \(3\). Outside this segment the sum is \(3+2d\), where \(d\) is the distance to the nearer endpoint. Hence \(d=2\). Going two units left of \(-1\) or two units right of \(2\) gives precisely \(x=-3\) and \(x=4\).
+
+- number: 8
+  title: Equations with a variable on both sides
+  problem: |-
+    Solve each equation over the reals.
+    (a) \(x+1=|2x-1|\).
+    (b) \(2x-1=|x-5|\).
+  hint: |-
+    For \(|u|=v\), first require \(v\ge 0\). Then \(u=v\) or \(u=-v\).
+  solution: |-
+    (a) We need \(x\ge-1\). The equation \(2x-1=x+1\) gives \(x=2\), and \(2x-1=-(x+1)\) gives \(x=0\). Both satisfy the restriction.
+    (b) We need \(x\ge 1/2\). The equation \(x-5=2x-1\) gives \(x=-4\), which is excluded. The equation \(x-5=-(2x-1)\) gives \(x=2\), the only solution.
+
+- number: 9
+  title: Comparing a V-shaped graph with a line
+  solution_figure: math341-2-2-graphs.html
+  problem: |-
+    Solve both inequalities. For each, sketch the graphs of the two sides and mark the solution on the horizontal axis.
+    (a) \(|x-2|\le x+1\).
+    (b) \(3|x|\le 2-x\).
+  hint: |-
+    The graph of an absolute value lies below or on a line precisely where both of its linear branches, extended to full lines, do.
+  solution: |-
+    (a) We need both \(x-2\le x+1\), which always holds, and \(2-x\le x+1\), which gives \(x\ge 1/2\). Draw the V with vertex \((2,0)\) and slopes \(-1,1\). The line \(y=x+1\) meets its left branch at \((1/2,3/2)\). Mark the ray \([1/2,\infty)\).
+    (b) The inequalities \(3x\le 2-x\) and \(-3x\le 2-x\) give \(x\le 1/2\) and \(x\ge-1\). The V has vertex \((0,0)\) and slopes \(-3,3\). The line \(y=2-x\) meets it at \((-1,3)\) and \((1/2,3/2)\). Mark the closed interval \([-1,1/2]\).
+
+- number: 10
+  title: Comparing and adding distances
+  problem: |-
+    Determine all real \(x\) satisfying each condition.
+    (a) \(|x-1|>|x+1|\).
+    (b) \(|x|+|x+1|<2\).
+  hint: |-
+    In (a), square both nonnegative quantities. In (b), consider the points \(-1\) and \(0\) and use Exercise 3.
+  solution: |-
+    (a) Squaring and canceling gives \(-2x>2x\), so \(x<0\).
+    (b) On \([-1,0]\) the sum equals \(1\). Outside it, the sum is \(1+2d\), where \(d\) is the distance to the nearer endpoint. We need \(d<1/2\), so the full solution is \((-3/2,1/2)\).
+
+- number: 11
+  title: A difference of distances
+  solution_figure: math341-2-2-graphs.html
+  problem: |-
+    Sketch the graph of \(y=|x|-|x-1|\).
+  hint: |-
+    Locate the points where \(x\) and \(x-1\) change sign. Find a linear formula on each of the three pieces.
+  solution: |-
+    For \(x\le 0\), the difference is \(-x-(1-x)=-1\). For \(0\le x\le 1\), it is \(x-(1-x)=2x-1\). For \(x\ge 1\), it is \(x-(x-1)=1\).
+    Draw a horizontal ray to the left from \((0,-1)\), a segment from \((0,-1)\) to \((1,1)\), and a horizontal ray to the right from \((1,1)\). Both junctions belong to the graph.
+
+- number: 12
+  title: A sum of distances between two bounds
+  problem: |-
+    Solve \(4<|x+2|+|x-1|<5\) for real \(x\).
+  hint: |-
+    On \([-2,1]\) the sum is constant. How does it grow as you move away from either endpoint?
+  solution: |-
+    The sum equals \(3\) on \([-2,1]\), so we must look outside. If \(d\) is the distance to the nearer endpoint, then \(4<3+2d<5\), hence \(1/2<d<1\). Substituting \(x=-2-d\) or \(x=1+d\) gives
+    \[(-3,-5/2)\cup(3/2,2).\]
+
+- number: 13
+  title: Simultaneous inequalities
+  problem: |-
+    Find all real \(x\) for which both \(|2x-3|<5\) and \(|x+1|>2\) hold.
+  hint: |-
+    The second inequality excludes a closed interval. Remove it from the solution set of the first.
+  solution: |-
+    The first condition is equivalent to \(-5<2x-3<5\), hence \(-1<x<4\). The second requires \(x<-3\) or \(x>1\). Their intersection is \((1,4)\).
+
+- number: 14
+  title: Curves in the plane
+  solution_figure: math341-2-2-graphs.html
+  problem: |-
+    Describe and sketch the points \((x,y)\in\mathbb R^2\) satisfying each equation.
+    (a) \(|x|=|y|\).
+    (b) \(|x|+|y|=1\).
+    (c) \(|xy|=2\).
+    (d) \(|x|-|y|=2\).
+  hint: |-
+    Solve first with \(x,y\ge 0\). Reflect the resulting curve across both axes to recover all sign choices.
+  solution: |-
+    (a) Squaring gives \((x-y)(x+y)=0\). Draw the two lines \(y=x\) and \(y=-x\).
+    (b) The first-quadrant segment \(y=1-x\), \(0\le x\le1\), reflects to the boundary of a diamond with vertices \((\pm1,0)\) and \((0,\pm1)\).
+    (c) We have \(xy=2\) or \(xy=-2\). Draw \(y=2/x\) and \(y=-2/x\) for \(x\ne0\). There is one branch in each quadrant, approaching both axes without touching them.
+    (d) We need \(|y|=|x|-2\), so \(|x|\ge2\). Draw two rays of slopes \(1\) and \(-1\) extending right from \((2,0)\). Reflect them across the vertical axis to get the two rays extending left from \((-2,0)\).
+
+- number: 15
+  title: Regions in the plane
+  solution_figure: math341-2-2-graphs.html
+  problem: |-
+    Describe and sketch the region in \(\mathbb R^2\) defined by each inequality.
+    (a) \(|x|\le|y|\).
+    (b) \(|x|+|y|\le1\).
+    (c) \(|xy|\le2\).
+    (d) \(|x|-|y|\ge2\).
+  hint: |-
+    Use the curves from Exercise 14 as boundaries. For a fixed \(x\), decide which values of \(y\) are allowed. Check \(x=0\) separately in (c).
+  solution: |-
+    Include every boundary curve because the inequalities are non-strict.
+    (a) Shade the upper and lower wedges \(y\ge|x|\) and \(y\le-|x|\), between the lines \(y=x\) and \(y=-x\).
+    (b) The condition \(|y|\le 1-|x|\) requires \(|x|\le1\). Shade the entire diamond with vertices \((\pm1,0)\) and \((0,\pm1)\).
+    (c) For \(x\ne0\), shade the vertical segment \(-2/|x|\le y\le 2/|x|\) at each \(x\). At \(x=0\) every \(y\) works. Thus the shaded region contains both axes and extends out to the four hyperbola branches.
+    (d) We have \(|x|\ge 2+|y|\). Shade the two outward wedges \(x\ge 2+|y|\) and \(x\le-2-|y|\), with vertices \((2,0)\) and \((-2,0)\).
+
+- number: 16
+  title: Neighborhoods with the same center
+  problem: |-
+    Let \(a\in\mathbb R\) and \(\varepsilon,\delta>0\). Write each set as \(V_\gamma(a)\), specifying the radius in each case.
+    (a) \(V_\varepsilon(a)\cap V_\delta(a)\).
+    (b) \(V_\varepsilon(a)\cup V_\delta(a)\).
+  hint: |-
+    Which neighborhood contains the other when \(\varepsilon\le\delta\)?
+  solution: |-
+    If \(\varepsilon\le\delta\), then \(|x-a|<\varepsilon\) implies \(|x-a|<\delta\), so \(V_\varepsilon(a)\subseteq V_\delta(a)\). When \(\delta\le\varepsilon\), the inclusion reverses.
+    (a) The intersection is the smaller neighborhood, with \(\gamma=\min\{\varepsilon,\delta\}\).
+    (b) The union is the larger neighborhood, with \(\gamma=\max\{\varepsilon,\delta\}\).
+
+- number: 17
+  title: Separating two distinct points
+  problem: |-
+    Given \(a,b\in\mathbb R\) with \(a\ne b\), find a common radius \(\varepsilon>0\) for which \(V_\varepsilon(a)\) and \(V_\varepsilon(b)\) are disjoint. Prove that your choice works.
+  hint: |-
+    If \(x\) belonged to both neighborhoods, what upper bound would the triangle inequality give for \(|a-b|\)?
+  solution: |-
+    Take \(\varepsilon=|a-b|/2>0\). A point \(x\) common to both neighborhoods would give
+    \[|a-b|\le |a-x|+|x-b|<2\varepsilon=|a-b|,\]
+    which is impossible. The midpoint is excluded from both neighborhoods because their defining inequalities are strict.
+
+- number: 18
+  title: Formulas for maxima and minima
+  problem: |-
+    (a) For real numbers \(a,b\), prove the identities
+    \[\max\{a,b\}=\tfrac12(a+b+|a-b|),\]
+    \[\min\{a,b\}=\tfrac12(a+b-|a-b|).\]
+    (b) For \(a,b,c\in\mathbb R\), prove that
+    \[\min\{a,b,c\}=\min\{\min\{a,b\},c\}.\]
+  hint: |-
+    (a) Start with \(a\ge b\) and then use symmetry.
+    (b) The minimum must be an entry of the list and no larger than any entry.
+  solution: |-
+    (a) If \(a\ge b\), substitute \(|a-b|=a-b\). The two right-hand sides reduce to \(a\) and \(b\), respectively. Swapping the names \(a,b\) leaves both formulas unchanged and covers \(b\ge a\).
+    (b) Set \(m=\min\{a,b\}\) and \(t=\min\{m,c\}\). Then \(t\le m\le a\), \(t\le m\le b\), and \(t\le c\). Since \(t\) is either \(m\) or \(c\), it is one of \(a,b,c\). Thus \(t\) is their minimum.
+
+- number: 19
+  title: Finding the middle number
+  problem: |-
+    For three real numbers \(a,b,c\), take the maximum of each pair. Prove that the smallest of these three maxima equals the middle entry of \(a,b,c\) in increasing order, counting repetitions.
+  hint: |-
+    Name the sorted entries \(r\le s\le t\). Which pairs contain \(t\)?
+  solution: |-
+    Relabeling the entries merely permutes the three pairs. For \(r\le s\le t\), the maxima of \((r,s)\), \((s,t)\), and \((t,r)\) are \(s,t,t\), respectively. Their minimum is \(s\), the middle entry. The same argument allows ties.

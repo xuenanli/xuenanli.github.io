@@ -1,0 +1,159 @@
+- number: 1
+  title: Finding the mesh
+  problem: |-
+    Find the mesh of each partition of \([0,4]\).
+    (a) \(P_1=(0,1,2,4)\).
+    (b) \(P_2=(0,2,3,4)\).
+    (c) \(P_3=(0,1,1.5,2,3.4,4)\).
+    (d) \(P_4=(0,0.5,2.5,3.5,4)\).
+  hint: |-
+    Subtract consecutive entries, then take the largest difference.
+  solution: |-
+    (a) Widths \(1,1,2\) give \(2\).
+    (b) Widths \(2,1,1\) give \(2\).
+    (c) Widths \(1,0.5,0.5,1.4,0.6\) give \(1.4\).
+    (d) Widths \(0.5,2,1,0.5\) give \(2\).
+
+- number: 2
+  title: Endpoint tags
+  problem: |-
+    For \(f(x)=x^2\) use the partitions of Exercise 1. Compute the sums using (a) left and (b) right tags on \(P_1\), then (c) left and (d) right tags on \(P_2\).
+  hint: |-
+    Square each tag before multiplying by the width.
+  solution: |-
+    (a) \(0+1+4\cdot2=9\).
+    (b) \(1+4+16\cdot2=37\).
+    (c) \(0\cdot2+4+9=13\).
+    (d) \(4\cdot2+9+16=33\).
+
+- number: 3
+  title: Allowing equality
+  problem: |-
+    Prove that \(f\) on \([a,b]\) is Riemann integrable exactly when some \(L\) satisfies the following condition. For each \(\varepsilon>0\) some \(\delta>0\) gives \(|S(f,P)-L|\le\varepsilon\) whenever \(\|P\|\le\delta\).
+  hint: |-
+    Halve the mesh bound in one direction and the tolerance in the other.
+  solution: |-
+    Starting from integrability, take half the mesh bound supplied by the definition. Even equality now implies the original strict mesh inequality, hence error below \(\varepsilon\). Conversely apply the proposed condition with \(\varepsilon/2\). A mesh strictly below the supplied bound gives error at most \(\varepsilon/2<\varepsilon\).
+
+- number: 4
+  title: Intervals selected by tags
+  problem: |-
+    Let \(r=\|P\|\) for a tagged partition of \([0,3]\). Let \(U_1,U_2\) be the unions of cells tagged in \([0,1]\) and \([1,2]\), respectively. Prove the inclusions below, treating a reversed interval as empty.
+    (a) \([0,1-r]\subseteq U_1\subseteq[0,1+r]\).
+    (b) \([1+r,2-r]\subseteq U_2\subseteq[1-r,2+r]\).
+  hint: |-
+    A point and its cell’s tag are at most \(r\) apart.
+  solution: |-
+    (a) If \(x\le1-r\) in the domain, any cell containing \(x\) has tag at most \(x+r\le1\). Conversely a cell tagged at most \(1\) extends no farther than \(1+r\).
+    (b) For \(1+r\le x\le2-r\), every corresponding tag lies in \([x-r,x+r]\subseteq[1,2]\). A cell with a tag in \([1,2]\) lies in \([1-r,2+r]\).
+
+- number: 5
+  title: Distance from a tag
+  problem: |-
+    Suppose \(P\) has mesh \(r\) on \([a,b]\) and \(c_1<c_2\).
+    (a) If the tag of \(I_i\) belongs to \([c_1,c_2]\), locate every \(u\in I_i\) in \([c_1-r,c_2+r]\).
+    (b) If \(v\in[a,b]\) satisfies \(c_1+r\le v\le c_2-r\), prove every cell containing \(v\) has its tag in \([c_1,c_2]\).
+  hint: |-
+    Bound distances by the width of the shared cell.
+  solution: |-
+    (a) \(c_1-r\le t_i-r\le u\le t_i+r\le c_2+r\).
+    (b) \(c_1\le v-r\le t_i\le v+r\le c_2\) in each such cell, including both cells if \(v\) is a common endpoint.
+
+- number: 6
+  title: A jump with two point values
+  problem: |-
+    (a) On \([0,2]\) let \(f=2\) for \(x<1\) and \(f=1\) otherwise. Prove integrability and evaluate the integral.
+    (b) Repeat after setting \(h(1)=3\) and keeping \(h=f\) elsewhere.
+  hint: |-
+    Estimate the combined width of cells whose tags are below \(1\).
+  solution: |-
+    (a) That width \(w\) is between \(1-\|P\|\) and \(1+\|P\|\), since points strictly below \(1-\|P\|\) are covered and none above \(1+\|P\|\) are. Thus \(|S(f,P)-3|=|2w+2-w-3|\le\|P\|\). The integral is \(3\).
+    (b) Theorem 7.1.3 gives the same integral \(3\).
+
+- number: 7
+  title: Finite linear combinations
+  problem: |-
+    Use induction and Theorem 7.1.5 to show that for integrable \(f_i\) on \([a,b]\) and real \(k_i\), the sum \(\sum_{i=1}^n k_if_i\) is integrable with integral \(\sum_{i=1}^n k_i\int_a^b f_i\).
+  hint: |-
+    Group the first \(n\) terms together.
+  solution: |-
+    The scalar rule gives the claim at \(n=1\). If \(F_n\) is the first \(n\) terms, the hypothesis supplies its integral. The scalar rule makes \(k_{n+1}f_{n+1}\) integrable. The sum rule gives integrability of \(F_{n+1}\) and adds \(k_{n+1}\int_a^b f_{n+1}\) to the asserted value for \(F_n\), proving the induction step.
+
+- number: 8
+  title: A uniform bound on the integral
+  problem: |-
+    Suppose \(f\in\mathcal R[a,b]\) and \(|f|\le M\). Show \(|\int_a^b f|\le M(b-a)\).
+  hint: |-
+    Use two constant functions.
+  solution: |-
+    Integrate \(-M\le f\le M\) by order preservation. The integral lies between \(-M(b-a)\) and \(M(b-a)\), exactly the required estimate.
+
+- number: 9
+  title: Sequences of tagged partitions
+  problem: |-
+    Given \(f\in\mathcal R[a,b]\) and tagged partitions \(P_n\) with \(\|P_n\|\to0\), prove \(S(f,P_n)\to\int_a^b f\).
+  hint: |-
+    Fix the tolerance before choosing an index.
+  solution: |-
+    For \(\varepsilon>0\) take the mesh bound \(\delta\) from integrability. Since the meshes tend to zero, some \(N\) gives \(\|P_n\|<\delta\) for all \(n\ge N\). Then \(|S(f,P_n)-\int_a^b f|<\varepsilon\) throughout that tail.
+
+- number: 10
+  title: A convergent sequence of sums can mislead
+  problem: |-
+    Let \(g=0\) at rational points of \([0,1]\) and \(g(x)=1/x\) at irrational points. Explain why \(g\) fails to be integrable, yet some tagged partitions with mesh tending to zero give convergent sums.
+  hint: |-
+    Choose equal widths and rational tags.
+  solution: |-
+    At \(x_n=\sqrt2/(2n)\) the values \(n\sqrt2\) are unbounded, contrary to Theorem 7.1.6. The equal partition into \(n\) cells with left tags \(j/n\) has mesh \(1/n\) and sum zero for every \(n\).
+
+- number: 11
+  title: Two distinct limits
+  problem: |-
+    Suppose a bounded \(f\) on \([a,b]\) admits two sequences of tagged partitions whose meshes tend to zero but whose sums converge to different numbers. Prove \(f\) is not Riemann integrable.
+  hint: |-
+    Apply Exercise 9 twice under the assumption of integrability.
+  solution: |-
+    If \(f\) were integrable, Exercise 9 would give the same limit \(\int_a^b f\) for each sequence. Uniqueness of limits contradicts the distinct values.
+
+- number: 12
+  title: Dirichlet’s function
+  problem: |-
+    Apply Exercise 11 to the function on \([0,1]\) equal to \(1\) on the rationals and \(0\) on the irrationals.
+  hint: |-
+    Keep the partition points identical for both sequences.
+  solution: |-
+    Divide the interval into \(n\) equal parts. Density allows rational tags throughout one copy and irrational tags throughout the other. The sums are \(1\) and \(0\) for all \(n\), respectively, and both meshes equal \(1/n\). Exercise 11 rules out integrability.
+
+- number: 13
+  title: An interval of constant height
+  problem: |-
+    Let \(a\le c\le d\le b\). Set \(\varphi=\alpha>0\) on \([c,d]\) and zero elsewhere in \([a,b]\). Prove \(\varphi\) is integrable with integral \(\alpha(d-c)\).
+  hint: |-
+    Apply Exercise 5 to the selected cells. Try \(\delta=\varepsilon/(4\alpha)\).
+  solution: |-
+    For mesh \(r\), the width \(w\) of cells tagged in \([c,d]\) satisfies \(d-c-2r\le w\le d-c+2r\). Indeed their union is inside \([c-r,d+r]\) and contains \([c+r,d-r]\) when nonempty. A negative lower bound holds automatically. Thus \(|S(\varphi,P)-\alpha(d-c)|\le2\alpha r<\varepsilon\) for \(r<\delta\). This includes \(c=d\).
+
+- number: 14
+  title: Exact tags for a quadratic
+  problem: |-
+    On \(0\le a<b\) let \(Q(x)=x^2\). For each cell \([u,v]\) of a partition put \(q=\sqrt{(v^2+uv+u^2)/3}\).
+    (a) Verify \(0\le u\le q\le v\).
+    (b) Show \(Q(q)(v-u)=(v^3-u^3)/3\).
+    (c) Sum these terms using the proposed tags.
+    (d) Compare with arbitrary tags to prove integrability and obtain \(\int_a^b x^2\,dx=(b^3-a^3)/3\).
+  hint: |-
+    Factor both the difference of cubes and the difference of squares.
+  solution: |-
+    (a) Each of \(u^2,uv,v^2\) lies between \(u^2\) and \(v^2\), so their average does too. Take square roots.
+    (b) \((v-u)(v^2+uv+u^2)=v^3-u^3\).
+    (c) All interior cubes cancel, leaving \((b^3-a^3)/3\).
+    (d) A replacement tag \(t\) satisfies \(|t^2-q^2|\le2b|t-q|\le2b\|P\|\). The total change is at most \(2b(b-a)\|P\|\). Use \(\delta=\varepsilon/[2b(b-a)]\).
+
+- number: 15
+  title: Translation invariance
+  problem: |-
+    Given \(f\in\mathcal R[a,b]\) and \(c\in\mathbb R\), put \(g(y)=f(y-c)\) on \([a+c,b+c]\). Prove \(g\) is integrable and \(\int_{a+c}^{b+c}g=\int_a^b f\).
+  hint: |-
+    Translate all partition points and tags in the same direction.
+  solution: |-
+    Subtract \(c\) from every point and tag of a tagged partition of the shifted interval. The new partition covers \([a,b]\) with unchanged widths and mesh. Each original height \(g(t_i)\) equals \(f(t_i-c)\). The two sums coincide, so the mesh bound for \(f\) gives the same error bound for \(g\) at the same integral.

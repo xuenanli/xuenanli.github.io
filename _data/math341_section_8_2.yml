@@ -1,0 +1,179 @@
+- number: 1
+  title: A jump inside an interval
+  problem: |-
+    Use continuity to show that \(x^n/(1+x^n)\) fails to converge uniformly on \([0,2]\).
+  hint: |-
+    Determine the limit below, at, and above \(1\).
+  solution: |-
+    For \(0\le x<1\) the limit is zero, and at \(x=1\) it is \(1/2\). For \(x>1\) write the fraction as \(1/(1+x^{-n})\) to obtain limit one. The limit is discontinuous at \(1\). Since the terms are continuous throughout \([0,2]\), Theorem 8.2.2 rules out uniform convergence.
+
+- number: 2
+  title: A continuous limit of shrinking triangles
+  problem: |-
+    On \([0,1]\) let \(f_n\), for \(n\ge2\), be linear from \((0,0)\) to \((1/n,n)\) and then to \((2/n,0)\), and zero thereafter. Prove that the continuous functions of Example 8.2.1(c) have a continuous pointwise limit and fail to converge uniformly.
+  hint: |-
+    Compare a fixed input with the changing location of the peak.
+  solution: |-
+    The pieces agree at the joining points, hence each \(f_n\) is continuous. Every \(f_n(0)\) is zero and for \(x>0\) the value is zero once \(n>2/x\). The limit is the continuous zero function. But \(f_n(1/n)=n\), so the uniform error grows without bound.
+
+- number: 3
+  title: Everywhere discontinuous approximations
+  problem: |-
+    Construct functions on \([0,1]\) discontinuous at every point that converge uniformly to a continuous function.
+  hint: |-
+    Multiply the indicator of the rationals by a sequence of nonzero constants tending to zero.
+  solution: |-
+    Let \(f_n(x)=1/n\) for rational \(x\) and \(f_n(x)=0\) for irrational \(x\). Every relative neighborhood contains both types of input, so for fixed \(n\) the oscillation is \(1/n>0\) at every point. The uniform norm equals \(1/n\to0\), giving the continuous limit zero.
+
+- number: 4
+  title: A moving evaluation point
+  problem: |-
+    Suppose \(f_n\) are continuous on an interval \(I\) and converge uniformly there to \(f\). If \(x_n\in I\) and \(x_n\to x_0\in I\), prove \(f_n(x_n)\to f(x_0)\).
+  hint: |-
+    Insert \(f(x_n)\) between the two values.
+  solution: |-
+    By Theorem 8.2.2, \(f\) is continuous. The error is at most \(|f_n(x_n)-f(x_n)|+|f(x_n)-f(x_0)|\). The first term tends to zero by uniform convergence, since its error estimate holds even at \(x_n\). The second tends to zero by continuity at \(x_0\).
+
+- number: 5
+  title: Small translations
+  problem: |-
+    If \(f\) is uniformly continuous on \(\mathbb R\), prove that \(f_n(x)=f(x+1/n)\) converges uniformly to \(f\) on \(\mathbb R\).
+  hint: |-
+    The translation changes every input by the same distance.
+  solution: |-
+    For a tolerance \(\varepsilon>0\), use uniform continuity to choose \(\delta>0\) such that inputs less than \(\delta\) apart give outputs less than \(\varepsilon\) apart. For all \(n>1/\delta\), \(1/n<\delta\). Thus \(|f_n(x)-f(x)|<\varepsilon\) for every real \(x\).
+
+- number: 6
+  title: A discontinuity at the left endpoint
+  problem: |-
+    Determine the pointwise limit of \((1+x)^{-n}\) on \([0,1]\) and decide whether the convergence is uniform.
+  hint: |-
+    Compare the base \(1/(1+x)\) at zero and at a positive input.
+  solution: |-
+    At zero all terms equal one. For \(x>0\) the base is in \((0,1)\), so the limit is zero. The limit is discontinuous at zero, whereas each term is continuous. By Theorem 8.2.2 convergence cannot be uniform.
+
+- number: 7
+  title: Boundedness of a uniform limit
+  problem: |-
+    Suppose \(f_n\to f\) uniformly on \(A\) and \(|f_n(x)|\le M_n\) for every \(x\in A\), where \(M_n\) may depend on \(n\). Show \(f\) is bounded.
+  hint: |-
+    Choose just one approximating function whose error is everywhere less than one.
+  solution: |-
+    Uniform convergence provides \(N\) with \(|f_N(x)-f(x)|<1\) on \(A\). Thus \(|f(x)|\le |f_N(x)|+|f_N(x)-f(x)|<M_N+1\) for all \(x\). This is one finite bound for \(f\).
+
+- number: 8
+  title: A pointwise limit unbounded near zero
+  problem: |-
+    For \(x\ge0\) let \(f_n(x)=nx/(1+nx^2)\). Prove that each term is bounded and the pointwise limit is unbounded. Decide whether convergence is uniform.
+  hint: |-
+    Use \(1+nx^2\ge2\sqrt n\,x\) for \(x>0\), then divide the original fraction by \(n\) to take the limit.
+  solution: |-
+    The inequality gives \(0\le f_n(x)\le\sqrt n/2\) for \(x>0\), also true at zero. The limit is zero at zero and \(x/(1/n+x^2)\to1/x\) for \(x>0\). Since \(1/x\) is unbounded near zero, Exercise 7 rules out uniform convergence.
+
+- number: 9
+  title: Differentiation at an endpoint
+  problem: |-
+    For \(f_n(x)=x^n/n\) on \([0,1]\), show that \(f_n\) converges uniformly to a differentiable \(f\), while the derivatives have a pointwise limit \(g\) with \(g(1)\ne f'(1)\).
+  hint: |-
+    Differentiate the power before passing to the limit.
+  solution: |-
+    The bound \(0\le f_n(x)\le1/n\) gives uniform convergence to \(f=0\), with \(f'=0\). For \(n\ge2\), \(f_n'(x)=x^{n-1}\) tends to zero on \([0,1)\) and equals one at \(1\). Thus \(g(1)=1\) and \(f'(1)=0\). The discontinuity of \(g\) prevents uniform convergence of the continuous derivatives.
+
+- number: 10
+  title: Differentiating a decaying exponential
+  problem: |-
+    On \([0,\infty)\), compare the derivative of the limit of \(g_n(x)=e^{-nx}/n\) with the limit of \(g_n'(x)\). Discuss uniform convergence.
+  hint: |-
+    Examine the right derivative at the origin.
+  solution: |-
+    Since \(0\le g_n(x)\le1/n\), the functions converge uniformly to zero, which has derivative zero everywhere. The derivatives \(g_n'(x)=-e^{-nx}\) converge to zero at positive inputs and to \(-1\) at zero. Their limit disagrees with the derivative of the limit at zero. Convergence of the derivatives is nonuniform since their limit is discontinuous.
+
+- number: 11
+  title: Continuous derivatives and the integral
+  problem: |-
+    Assume \(f_n\to f\) pointwise on \([a,b]\), each \(f_n'\) is continuous there, and \(f_n'\to g\) uniformly. Show \(f(x)-f(a)=\int_a^x g(t)\,dt\) and \(f'=g\).
+  hint: |-
+    Apply the Fundamental Theorem of Calculus before and after taking the limit.
+  solution: |-
+    For every \(n\), \(f_n(x)-f_n(a)=\int_a^x f_n'(t)\,dt\). The left side tends to \(f(x)-f(a)\), and Theorem 8.2.4 applied on \([a,x]\) gives the asserted integral on the right. The uniform limit \(g\) of continuous derivatives is continuous by Theorem 8.2.2. Differentiating the integral now gives \(f'(x)=g(x)\), with one-sided derivatives at the endpoints.
+
+- number: 12
+  title: A Gaussian integral away from zero
+  problem: |-
+    Prove \(\lim_{n\to\infty}\int_1^2 e^{-nx^2}\,dx=0\).
+  hint: |-
+    Use the smallest possible value of \(x^2\) on the interval.
+  solution: |-
+    Since \(x^2\ge1\), we have \(0\le e^{-nx^2}\le e^{-n}\). Integrating over an interval of length one puts the integral between zero and \(e^{-n}\to0\).
+
+- number: 13
+  title: An oscillatory integral at zero
+  problem: |-
+    Determine \(\lim_{n\to\infty}\int_a^\pi\sin(nx)/(nx)\,dx\) for \(a>0\). Does the answer change at \(a=0\)?
+  hint: |-
+    For positive endpoints use a uniform estimate. At zero extend the integrand continuously and split the interval at a fixed small \(\delta>0\).
+  solution: |-
+    For \(a>0\), the magnitude of the integral is at most \(|\pi-a|/(n\min(a,\pi))\to0\), including when the endpoints are reversed. For \(a=0\), give the integrand value \(1\) at zero. Since \(|\sin t|\le|t|\), the part on \([0,\delta]\) has magnitude at most \(\delta\). The part on \([\delta,\pi]\) has magnitude at most \((\pi-\delta)/(n\delta)\). First take \(0<\delta<\min(\pi,\varepsilon/2)\), then choose \(n\) large enough to make the second bound less than \(\varepsilon/2\). The limit is again zero.
+
+- number: 14
+  title: Integration without uniform convergence
+  problem: |-
+    Show that \(f_n(x)=nx/(1+nx)\) on \([0,1]\) converges nonuniformly to a Riemann integrable \(f\) and verify \(\lim_n\int_0^1 f_n=\int_0^1 f\).
+  hint: |-
+    Rewrite \(f_n=1-1/(1+nx)\). Identify the jump and bound all terms by one.
+  solution: |-
+    The limit is zero at zero and one for \(x>0\). This single discontinuity gives an integrable function with integral one. The continuous terms cannot converge uniformly to a discontinuous limit. Since \(0\le f_n\le1\), Theorem 8.2.5 gives \(\lim_n\int_0^1 f_n=\int_0^1 f=1\).
+
+- number: 15
+  title: A moving peak with vanishing area
+  problem: |-
+    For \(g_n(x)=nx(1-x)^n\) on \([0,1]\), determine pointwise and uniform convergence and find the limit of \(\int_0^1 g_n(x)\,dx\).
+  hint: |-
+    For \(0<x<1\) use geometric decay. Test \(x_n=1/(n+1)\) and integrate using \(u=1-x\).
+  solution: |-
+    The endpoints give zero. For fixed \(0<x<1\), the ratio \(g_{n+1}(x)/g_n(x)\to1-x<1\), so the limit is zero there as well. At \(x_n=1/(n+1)\), \(g_n(x_n)=(n/(n+1))^{n+1}\to e^{-1}\). Thus convergence is nonuniform. The integral is \(n\int_0^1(u^n-u^{n+1})\,du=n/((n+1)(n+2))\to0\).
+
+- number: 16
+  title: Increasing indicators of finite sets
+  problem: |-
+    Enumerate the rationals in \([0,1]\) as \(r_1,r_2,\ldots\). Let \(f_n\) equal one on \(\{r_1,\ldots,r_n\}\) and zero elsewhere. Prove that these Riemann integrable functions increase pointwise to a function that is not Riemann integrable.
+  hint: |-
+    Use the finite number of exceptional points for each \(n\), then the density of both rationals and irrationals for the limit.
+  solution: |-
+    For fixed \(n\), only finitely many points differ from the zero function. Thus \(f_n\) is integrable with integral zero. The sets are nested, so \(f_n\le f_{n+1}\). Each rational eventually has value one and each irrational always has value zero. On every nondegenerate subinterval the limit has infimum zero and supremum one, making all lower sums zero and all upper sums one. The limit fails the integrability hypothesis of Theorem 8.2.5.
+
+- number: 17
+  title: Dini’s theorem without continuous approximations
+  problem: |-
+    On \([0,1]\) let \(f_n\) be the indicator of \((0,1/n)\). Prove that these discontinuous functions decrease pointwise to a continuous function and fail to converge uniformly.
+  hint: |-
+    Compare any fixed input with the moving midpoint of \((0,1/n)\).
+  solution: |-
+    Since \((0,1/(n+1))\subseteq(0,1/n)\), the indicators decrease pointwise. Each term is discontinuous at zero. The values at zero are always zero, and each fixed positive input eventually lies outside the interval. The continuous limit is zero, yet \(f_n(1/(2n))=1\) for all \(n\), so the uniform error is one.
+
+- number: 18
+  title: Dini’s theorem without a continuous limit
+  problem: |-
+    Show that the continuous functions \(f_n(x)=x^n\) on \([0,1]\) form a decreasing sequence with a discontinuous limit. Test uniform convergence.
+  hint: |-
+    Compare \(x^{n+1}\) with \(x^n\) and examine \(x=1\).
+  solution: |-
+    Each \(f_n\) is continuous and \(x^{n+1}\le x^n\) throughout the interval. The limit is zero on \([0,1)\) and one at \(1\). The jump at \(1\) contradicts continuity of a uniform limit, so convergence is nonuniform.
+
+- number: 19
+  title: Dini’s theorem on an unbounded interval
+  problem: |-
+    Show that \(f_n(x)=x/n\) on \([0,\infty)\) decreases pointwise to a continuous limit and that the convergence is nonuniform.
+  hint: |-
+    Choose \(x_n\) growing at the same rate as \(n\).
+  solution: |-
+    Each \(f_n\) is continuous. For \(x\ge0\), \(0\le x/(n+1)\le x/n\to0\), so the limit is the continuous zero function. At \(x_n=n\) the value remains one. This violates the uniform error bound for tolerance \(1/2\).
+
+- number: 20
+  title: Dini’s theorem on a half-open interval
+  problem: |-
+    Construct a decreasing sequence of continuous functions on \([0,1)\) with a continuous pointwise limit and nonuniform convergence.
+  hint: |-
+    Restrict the powers from Exercise 18 to the smaller domain.
+  solution: |-
+    Take \(f_n(x)=x^n\). Each term is continuous and the sequence decreases to zero at every point of \([0,1)\). The limit is continuous on this domain. At \(x_n=2^{-1/n}<1\), the error is \(1/2\) for all \(n\), so convergence fails to be uniform.

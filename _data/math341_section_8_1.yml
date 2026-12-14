@@ -1,0 +1,215 @@
+- number: 1
+  title: A ratio with a growing denominator
+  problem: |-
+    Prove that \(x/(x+n)\to0\) pointwise on \([0,\infty)\).
+  hint: |-
+    Bound the denominator from below by \(n\).
+  solution: |-
+    For each fixed \(x\ge0\), we have \(0\le x/(x+n)\le x/n\). The upper bound tends to zero, so the squeeze theorem applies.
+
+- number: 2
+  title: A scaled rational function
+  problem: |-
+    Find the limit of \(nx/(1+n^2x^2)\) at every real \(x\).
+  hint: |-
+    Treat zero separately and bound the absolute value at the other points.
+  solution: |-
+    The value at zero is always zero. For \(x\ne0\), the magnitude is at most \(n|x|/(n^2x^2)=1/(n|x|)\to0\). The limit is zero on \(\mathbb R\).
+
+- number: 3
+  title: A jump at zero
+  problem: |-
+    Determine the pointwise limit of \(nx/(1+nx)\) for \(x\ge0\).
+  hint: |-
+    Subtract the fraction from \(1\).
+  solution: |-
+    At zero the quotient vanishes. For \(x>0\), write it as \(1-1/(1+nx)\), which tends to \(1\). The limit is zero at the origin and one everywhere else in the domain.
+
+- number: 4
+  title: A transition at one
+  problem: |-
+    For \(x\ge0\), determine the limit of \(x^n/(1+x^n)\).
+  hint: |-
+    Compare \(x\) with \(1\). When \(x>1\), divide by \(x^n\).
+  solution: |-
+    If \(0\le x<1\), then \(x^n\to0\) and the quotient tends to zero. At \(1\) it equals \(1/2\). If \(x>1\), then \(1/(1+x^{-n})\to1\).
+
+- number: 5
+  title: Oscillation with a growing denominator
+  problem: |-
+    Find the pointwise limit of \(\sin(nx)/(1+nx)\) on \([0,\infty)\).
+  hint: |-
+    Use \(|\sin t|\le1\) away from zero.
+  solution: |-
+    At zero the numerator is zero. For each \(x>0\), the magnitude is bounded by \(1/(1+nx)\to0\). The limit is identically zero.
+
+- number: 6
+  title: The two tails of the arctangent
+  problem: |-
+    Prove that \(\arctan(nx)\to(\pi/2)\operatorname{sgn}(x)\) on \(\mathbb R\).
+  hint: |-
+    Consider the signs of \(x\) and use the oddness of the arctangent.
+  solution: |-
+    For fixed \(x>0\), \(nx\to+\infty\) and \(\arctan(nx)\to\pi/2\). At zero every term is zero. If \(x<0\), oddness gives the negative of the limit at \(-x\), namely \(-\pi/2\).
+
+- number: 7
+  title: Exponential decay
+  problem: |-
+    Determine the limit of \(e^{-nx}\) for every \(x\ge0\).
+  hint: |-
+    Write the expression as a power of \(e^{-x}\).
+  solution: |-
+    When \(x=0\), all terms equal one. For \(x>0\), the base \(e^{-x}\) belongs to \((0,1)\), so \((e^{-x})^n\to0\).
+
+- number: 8
+  title: Multiplication by the input
+  problem: |-
+    Prove \(xe^{-nx}\to0\) at each \(x\ge0\).
+  hint: |-
+    At each point \(x\) the factor outside the exponential is constant in \(n\).
+  solution: |-
+    For \(x>0\), multiply \(e^{-nx}\to0\) by \(x\). At \(x=0\) the prefactor forces the value to be zero for every \(n\).
+
+- number: 9
+  title: Quadratic factors and exponential decay
+  problem: |-
+    Prove that both \(x^2e^{-nx}\) and \(n^2x^2e^{-nx}\) tend to zero for every \(x\ge0\).
+  hint: |-
+    At a positive \(x\), compare consecutive terms of the second sequence.
+  solution: |-
+    Both expressions vanish at zero. For fixed \(x>0\), the first tends to zero by geometric decay. For \(a_n=n^2x^2e^{-nx}\), the ratio \(a_{n+1}/a_n=(1+1/n)^2e^{-x}\) tends to \(e^{-x}<1\). Eventually the ratio is bounded by a fixed \(q<1\), so comparison with a geometric sequence gives \(a_n\to0\).
+
+- number: 10
+  title: Even powers of a cosine
+  problem: |-
+    Show that \((\cos(\pi x))^{2n}\) converges for every real \(x\) and identify its limit.
+  hint: |-
+    Find all \(x\) at which \(\cos^2(\pi x)=1\).
+  solution: |-
+    At every integer the cosine equals \(1\) or \(-1\), so the even powers equal one. At any other point \(0\le\cos^2(\pi x)<1\) and its \(n\)th power tends to zero. The limit is the indicator of \(\mathbb Z\).
+
+- number: 11
+  title: A bounded interval and a half-line
+  problem: |-
+    For \(a>0\), compare convergence of \(x/(x+n)\) to zero on \([0,a]\) and on \([0,\infty)\). Where is it uniform?
+  hint: |-
+    Use \(a\) for a fixed upper bound on the first interval. Try \(x=n\) on the second.
+  solution: |-
+    On \([0,a]\), the error is at most \(a/n\to0\), giving uniform convergence. On the half-line the value at \(x_n=n\) is \(1/2\) for every \(n\), so convergence fails to be uniform.
+
+- number: 12
+  title: A peak approaching zero
+  problem: |-
+    For \(a>0\), determine whether \(nx/(1+n^2x^2)\to0\) uniformly on \([a,\infty)\) and on \([0,\infty)\).
+  hint: |-
+    On the larger domain choose \(x_n\) so that \(nx_n=1\).
+  solution: |-
+    For \(x\ge a\) the error is bounded by \(1/(nx)\le1/(na)\to0\). On the full half-line \(x_n=1/n\) gives value \(1/2\), ruling out uniform convergence there.
+
+- number: 13
+  title: Uniformity away from a jump
+  problem: |-
+    For \(a>0\), test uniform convergence of \(nx/(1+nx)\) on \([a,\infty)\) and \([0,\infty)\).
+  hint: |-
+    When \(x>0\) the error relative to the limit is \(1/(1+nx)\).
+  solution: |-
+    The limit is \(1\) at positive points and \(0\) at zero. On \([a,\infty)\) the error is at most \(1/(1+na)\to0\). At \(x_n=1/n\), the function equals \(1/2\) while the limit equals \(1\), proving failure on \([0,\infty)\).
+
+- number: 14
+  title: Including the endpoint
+  problem: |-
+    For \(0<b<1\), compare uniform convergence of \(x^n/(1+x^n)\) on \([0,b]\) and on \([0,1]\).
+  hint: |-
+    For the second interval arrange \(x_n^n=1/2\).
+  solution: |-
+    Below \(1\) the limit is zero, and at \(1\) it is \(1/2\). On \([0,b]\) the error is at most \(b^n\to0\). At \(x_n=2^{-1/n}<1\) the quotient is \(1/3\), so the error stays at \(1/3\) and convergence on \([0,1]\) is nonuniform.
+
+- number: 15
+  title: A moving sine maximum
+  problem: |-
+    Decide whether \(\sin(nx)/(1+nx)\to0\) uniformly on \([a,\infty)\), \(a>0\), and on \([0,\infty)\).
+  hint: |-
+    Set the sine argument equal to \(\pi/2\).
+  solution: |-
+    For \(x\ge a\), the absolute value is at most \(1/(1+na)\to0\). At \(x_n=\pi/(2n)\), it equals \(1/(1+\pi/2)\) for every \(n\). Thus uniform convergence holds on the first domain and fails on the second.
+
+- number: 16
+  title: Approaching the arctangent asymptote
+  problem: |-
+    Compare the convergence of \(\arctan(nx)\) to \(\pi/2\) on \([a,\infty)\), \(a>0\), and \((0,\infty)\). Is each convergence uniform?
+  hint: |-
+    Monotonicity puts the largest error at the smallest allowed input when one exists.
+  solution: |-
+    For \(x\ge a\), \(0\le\pi/2-\arctan(nx)\le\pi/2-\arctan(na)\to0\). On \((0,\infty)\), choosing \(x_n=1/n\) gives an error of \(\pi/4\). Uniform convergence therefore holds only on the first of these domains.
+
+- number: 17
+  title: Exponential decay away from zero
+  problem: |-
+    Test \(e^{-nx}\) for uniform convergence on \([a,\infty)\), \(a>0\), and on \([0,\infty)\).
+  hint: |-
+    Separate the value of the limit at zero from its values at positive points.
+  solution: |-
+    On \([a,\infty)\) the error is bounded by \(e^{-na}\to0\). On \([0,\infty)\) the pointwise limit equals one at zero and zero elsewhere. The positive points \(x_n=1/n\) have error \(e^{-1}\) for every \(n\), disproving uniform convergence.
+
+- number: 18
+  title: Maximum of a decaying product
+  problem: |-
+    Prove uniform convergence of \(xe^{-nx}\) to zero on \([0,\infty)\).
+  hint: |-
+    Find where the derivative changes sign.
+  solution: |-
+    The derivative \(e^{-nx}(1-nx)\) is positive before \(1/n\) and negative after it. Thus the nonnegative function has maximum \(1/(ne)\), which tends to zero independently of the input.
+
+- number: 19
+  title: An extra power of the input
+  problem: |-
+    Show that \(x^2e^{-nx}\to0\) uniformly for \(x\ge0\).
+  hint: |-
+    Use \(t=nx\) to reduce the maximization to a single function.
+  solution: |-
+    We have \(x^2e^{-nx}=t^2e^{-t}/n^2\). On \([0,\infty)\), the derivative \(te^{-t}(2-t)\) of \(t^2e^{-t}\) gives the maximum \(4e^{-2}\) at \(t=2\). The uniform error is \(4e^{-2}/n^2\to0\).
+
+- number: 20
+  title: A peak of constant height
+  problem: |-
+    For \(a>0\), compare uniform convergence of \(n^2x^2e^{-nx}\) to zero on \([a,\infty)\) and \([0,\infty)\).
+  hint: |-
+    Find the maximum of \(t^2e^{-t}\) and compare the allowed values of \(t=nx\) on the two domains.
+  solution: |-
+    On the full half-line \(x_n=2/n\) gives an error of \(4e^{-2}\), so convergence is nonuniform. For \(x\ge a\) and \(na\ge2\), the function \(t^2e^{-t}\) is decreasing for \(t\ge na\), so the error is at most \((na)^2e^{-na}\to0\) by Exercise 9. This establishes uniform convergence away from zero.
+
+- number: 21
+  title: Sums of uniformly convergent sequences
+  problem: |-
+    Prove that \(f_n+g_n\) tends uniformly to \(f+g\) on \(A\) if \(f_n\) and \(g_n\) converge uniformly there to \(f\) and \(g\), respectively.
+  hint: |-
+    Use tolerance \(\varepsilon/2\) for each sequence.
+  solution: |-
+    Let \(N\) be the larger of the two indices for tolerance \(\varepsilon/2\). For every \(n\ge N\) and \(x\in A\), the error is at most \(|f_n(x)-f(x)|+|g_n(x)-g(x)|<\varepsilon\). The same \(N\) works on all of \(A\).
+
+- number: 22
+  title: Squaring on the real line
+  problem: |-
+    For \(f_n(x)=x+1/n\) on \(\mathbb R\), prove that \(f_n\) converges uniformly to the identity but that \(f_n^2\) has no uniform limit.
+  hint: |-
+    Expand \(f_n(x)^2-x^2\) and test it at \(x=n\).
+  solution: |-
+    The error \(|f_n(x)-x|=1/n\) is independent of \(x\). Squaring gives the pointwise limit \(x^2\), the only possible uniform limit. The difference \(2x/n+1/n^2\) is \(2+1/n^2\) at \(x=n\), so convergence of the squares is nonuniform.
+
+- number: 23
+  title: Products of bounded functions
+  problem: |-
+    Let \(f_n,g_n\) be bounded functions on \(A\) that converge uniformly to \(f,g\), respectively. Prove uniform convergence of \(f_ng_n\) to \(fg\).
+  hint: |-
+    Write the error as \(f_n(g_n-g)+g(f_n-f)\). Establish a bound on the entire tail of \((f_n)\).
+  solution: |-
+    The uniform limits are bounded by Lemma 8.1.8. Eventually \(\|f_n\|_A\le1+\|f\|_A\). Hence \(\|f_ng_n-fg\|_A\le(1+\|f\|_A)\|g_n-g\|_A+\|g\|_A\|f_n-f\|_A\to0\), which is the desired uniform convergence.
+
+- number: 24
+  title: Composing with a continuous function
+  problem: |-
+    Assume \(f_n\to f\) uniformly on \(A\) with \(|f_n(x)|\le M\) for all \(n,x\). If \(g\) is continuous on \([-M,M]\), prove that \(g\circ f_n\to g\circ f\) uniformly on \(A\).
+  hint: |-
+    Apply uniform continuity on the common compact range interval.
+  solution: |-
+    Taking limits gives \(|f(x)|\le M\). For \(\varepsilon>0\), uniform continuity of \(g\) on \([-M,M]\) supplies \(\delta>0\) such that inputs less than \(\delta\) apart have outputs less than \(\varepsilon\) apart. Choose \(N\) with \(|f_n(x)-f(x)|<\delta\) for every \(x\in A\) and \(n\ge N\). Then \(|g(f_n(x))-g(f(x))|<\varepsilon\) for those \(x,n\).

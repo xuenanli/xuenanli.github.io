@@ -1,0 +1,10 @@
+{% assign figure_id = include.number | replace: ".", "-" %}
+{% assign figure_path = "/assets/img/math341/fig-" | append: figure_id | append: ".png" %}
+{% assign textbook_url = page.reading_url | split: "#" | first %}
+<figure class="textbook-figure" id="figure-{{ figure_id }}">
+  <img src="{{ figure_path | relative_url }}" width="{{ include.width }}" height="{{ include.height }}" alt="{{ include.alt | escape }}">
+  <figcaption>
+    <a href="{{ textbook_url | escape }}#page={{ include.pdf_page }}" title="Bartle &amp; Sherbert, Introduction to Real Analysis, 4th ed.">Figure {{ include.number }}</a>.
+    {{ include.caption | escape }}
+  </figcaption>
+</figure>

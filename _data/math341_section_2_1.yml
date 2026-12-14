@@ -1,0 +1,289 @@
+- number: 1
+  title: Additive inverses
+  problem: |-
+    For \(a,b\in\mathbb{R}\), prove each assertion.
+    (a) If \(a+b=0\), then \(b=-a\).
+    (b) \(-(-a)=a\).
+    (c) \((-1)a=-a\).
+    (d) \((-1)(-1)=1\).
+  hint: |-
+    Add \(-a\) to both sides in (a). For (b) and (c), find a sum that equals zero and apply (a).
+  solution: |-
+    (a) Adding \(-a\) to both sides gives \((-a)+(a+b)=(-a)+0\). Associativity reduces the left side to \(0+b=b\), and the right side is \(-a\).
+    (b) Since \((-a)+a=0\), part (a) gives \(a=-(-a)\).
+    (c) Distributivity gives \(a+(-1)a=(1+(-1))a=0a=0\). Apply (a).
+    (d) Parts (c) and (b) give \((-1)(-1)=-(-1)=1\).
+
+- number: 2
+  title: Signs in sums, products, and quotients
+  problem: |-
+    For \(a,b\in\mathbb{R}\), establish the following identities.
+    (a) \(-(a+b)=(-a)+(-b)\).
+    (b) \((-a)(-b)=ab\).
+    (c) If \(a\ne0\), then \(1/(-a)=-(1/a)\).
+    (d) If \(b\ne0\), then \(-(a/b)=(-a)/b\).
+  hint: |-
+    Write each negative as a product with \(-1\). In (c), check that multiplying the proposed reciprocal by \(-a\) gives \(1\).
+  solution: |-
+    (a) By distributivity, \[-(a+b)=(-1)(a+b)=(-1)a+(-1)b=(-a)+(-b).\]
+    (b) Regrouping factors gives \((-a)(-b)=((-1)(-1))ab=ab\).
+    (c) Since \(a\ne0\), also \(-a\ne0\). By (b), \((-a)(-(1/a))=a(1/a)=1\). Uniqueness of the reciprocal gives the result.
+    (d) By associativity, \(-(a/b)=(-1)(ab^{-1})=((-1)a)b^{-1}\). This is \((-a)/b\) by the definition of division.
+
+- number: 3
+  title: Solving equations with field axioms
+  problem: |-
+    Find all real solutions of each equation. Identify the property or theorem that justifies each step.
+    (a) \(2x+5=8\).
+    (b) \(x^2=2x\).
+    (c) \(x^2-1=3\).
+    (d) \((x-1)(x+2)=0\).
+  hint: |-
+    Add the same number to both sides or multiply both sides by the same nonzero number. Factor the quadratics before applying the zero-product rule.
+  solution: |-
+    (a) Adding \(-5\) to both sides gives \(2x=3\) by the additive inverse and identity laws. Multiplication by the reciprocal of \(2\) gives \(x=3/2\).
+    (b) Subtracting \(2x\) and using distributivity gives \(x(x-2)=0\). By the zero-product rule, \(x=0\) or \(x-2=0\). Adding \(2\) in the second case gives \(x=2\).
+    (c) Adding \(1\) and then subtracting \(4\) gives \(x^2-4=0\). By distributivity, \((x-2)(x+2)=0\). The zero-product rule and additive inverses give \(x=2\) or \(x=-2\).
+    (d) The zero-product rule gives \(x-1=0\) or \(x+2=0\). Adding \(1\) or \(-2\), respectively, gives \(x=1\) or \(x=-2\). Each step in (a)–(d) is reversible, so every listed value is a solution.
+
+- number: 4
+  title: Numbers equal to their squares
+  problem: |-
+    Prove that every \(a\in\mathbb{R}\) satisfying \(a^2=a\) is either \(0\) or \(1\).
+  hint: |-
+    Bring both terms to one side and factor out \(a\). Dividing by \(a\) would require a separate case.
+  solution: |-
+    The equation gives \(0=a^2-a=a(a-1)\). The zero-product rule yields \(a=0\) or \(a-1=0\), hence \(a=0\) or \(a=1\).
+
+- number: 5
+  title: Reciprocal of a product
+  problem: |-
+    For nonzero real numbers \(a\) and \(b\), prove that \(\frac{1}{ab}=\frac{1}{a}\frac{1}{b}\).
+  hint: |-
+    Multiply the right-hand side by \(ab\) and pair each factor with its reciprocal.
+  solution: |-
+    The zero-product rule gives \(ab\ne0\). By commutativity and associativity, \((ab)((1/a)(1/b))=(a(1/a))(b(1/b))=1\). The reciprocal of \(ab\) is unique, so it equals \((1/a)(1/b)\).
+
+- number: 6
+  title: Can a rational square equal six?
+  problem: |-
+    Adapt the argument of Theorem 2.1.4 to prove that no \(s\in\mathbb{Q}\) satisfies \(s^2=6\).
+  hint: |-
+    Write \(s=p/q\) in lowest terms. After proving that \(p\) is even, substitute \(p=2k\) and examine the parity of \(3q^2\).
+  solution: |-
+    Suppose \(s=p/q\) with coprime integers \(p,q\) and \(q>0\). Then \(p^2=6q^2\) is even. Since an odd integer has an odd square, \(p=2k\) for some integer \(k\). Substitution gives \(2k^2=3q^2\). As \(3\) is odd, \(q^2\) and hence \(q\) must be even. This contradicts coprimality.
+
+- number: 7
+  title: Can a rational square equal three?
+  problem: |-
+    Adapt the proof of Theorem 2.1.4 to show that no \(t\in\mathbb{Q}\) satisfies \(t^2=3\).
+  hint: |-
+    Consider the possible remainders of an integer and its square upon division by \(3\).
+  solution: |-
+    An integer with remainder \(1\) or \(2\) modulo \(3\) has square with remainder \(1\). Thus \(3\mid n^2\) implies \(3\mid n\). Suppose \(t=p/q\) in lowest terms with \(q>0\). Then \(p^2=3q^2\), so \(p=3k\) for some integer \(k\). Substitution gives \(q^2=3k^2\), so \(3\mid q\) as well. This contradicts the choice of \(p/q\).
+
+- number: 8
+  title: Rational and irrational arithmetic
+  problem: |-
+    (a) Prove that \(x+y\) and \(xy\) belong to \(\mathbb{Q}\) whenever \(x,y\in\mathbb{Q}\).
+    (b) Suppose \(x\) is rational and \(y\) is irrational. Prove that \(x+y\) is irrational and that \(xy\) is irrational if \(x\ne0\).
+  hint: |-
+    In (a), write both numbers as fractions. In (b), solve for \(y\) in terms of \(x\) and the sum or product.
+  solution: |-
+    (a) Write \(x=p/q\) and \(y=r/s\) with integer numerators and nonzero integer denominators. Then \(x+y=(ps+rq)/(qs)\) and \(xy=pr/(qs)\) are rational since \(qs\ne0\).
+    (b) If \(x+y\) were rational, then \(y=(x+y)+(-x)\) would be rational by (a), since the negative of a rational number is rational. If \(x=p/q\ne0\), its reciprocal \(q/p\) is rational. If \(xy\) were rational, this would then make \(y=(1/x)(xy)\) rational by (a). Both conclusions contradict the hypothesis.
+
+- number: 9
+  title: A quadratic field
+  problem: |-
+    Let \(K=\{s+t\sqrt{2}\mid s,t\in\mathbb{Q}\}\).
+    (a) Prove that \(x_1+x_2\) and \(x_1x_2\) belong to \(K\) whenever \(x_1,x_2\in K\).
+    (b) Prove that \(1/x\in K\) for every nonzero \(x\in K\).
+  hint: |-
+    Multiply \(s+t\sqrt{2}\) by \(s-t\sqrt{2}\). Use Theorem 2.1.4 to explain why the resulting rational number cannot vanish when \(x\ne0\).
+  solution: |-
+    (a) Write \(x_i=s_i+t_i\sqrt{2}\) with \(s_i,t_i\in\mathbb{Q}\). Adding and multiplying gives \[\begin{aligned} x_1+x_2&=(s_1+s_2)+(t_1+t_2)\sqrt{2},\\ x_1x_2&=(s_1s_2+2t_1t_2)+(s_1t_2+s_2t_1)\sqrt{2}.\end{aligned}\] All coefficients are rational.
+    (b) Let \(x=s+t\sqrt{2}\ne0\). If \(s^2-2t^2=0\) and \(t\ne0\), then \((s/t)^2=2\), contradicting Theorem 2.1.4. If \(t=0\), the same equality would force \(s=0\), hence \(x=0\). Thus \(d=s^2-2t^2\ne0\), and \[\frac1x=\frac{s-t\sqrt{2}}{d}=\frac{s}{d}-\frac{t}{d}\sqrt{2}\in K.\]
+    Since \(K\) contains \(\mathbb{Q}\) and is closed under negation, these properties make \(K\) a subfield of \(\mathbb{R}\) with the inherited order.
+
+- number: 10
+  title: Combining inequalities
+  problem: |-
+    Prove both statements for real numbers \(a,b,c,d\).
+    (a) If \(a<b\) and \(c\le d\), then \(a+c<b+d\).
+    (b) If \(0<a<b\) and \(0\le c\le d\), then \(0\le ac\le bd\).
+  hint: |-
+    Change one term or factor at a time. In part (b), consider what happens when \(c=0\).
+  solution: |-
+    (a) Adding \(c\) to the first inequality and \(b\) to the second gives \(a+c<b+c\le b+d\).
+    (b) Since \(c\ge0\), multiplication by \(c\) gives \(0\le ac\le bc\), with equality throughout if \(c=0\). Since \(b>0\), we also have \(bc\le bd\). Combining the bounds proves the claim.
+
+- number: 11
+  title: Reciprocals and midpoints
+  problem: |-
+    (a) For \(a>0\), prove that \(1/a>0\) and \(1/(1/a)=a\).
+    (b) For \(a<b\), prove that \(a<\frac{a+b}{2}<b\).
+  hint: |-
+    (a) Examine the sign of the product \(a(1/a)\).
+    (b) Subtract the left endpoint from the midpoint and the midpoint from the right endpoint.
+  solution: |-
+    (a) The product \(a(1/a)=1\) is positive. By Theorem 2.1.10 the factors have the same sign, so \(1/a>0\). Since \((1/a)a=1\), uniqueness of the reciprocal gives \(1/(1/a)=a\).
+    (b) Let \(m=(a+b)/2\). Then \(m-a=b-m=(b-a)/2\). Both differences are positive because \(b-a>0\) and \(1/2>0\) by part (a). Thus \(a<m<b\).
+
+- number: 12
+  title: Comparing negative products
+  problem: |-
+    Under the conditions \(0<a<b\) and \(c<d<0\), give one example with \(ac<bd\) and another with \(bd<ac\).
+  hint: |-
+    Fix \(a=1\), \(b=2\), and \(c=-3\). Vary \(d\) between \(-3\) and \(0\).
+  solution: |-
+    Take \(a=1\), \(b=2\), and \(c=-3\) in both examples. With \(d=-1\), we get \(ac=-3<-2=bd\). With \(d=-2\), we get \(bd=-4<-3=ac\). Both values of \(d\) satisfy \(-3<d<0\).
+
+- number: 13
+  title: A vanishing sum of squares
+  problem: |-
+    For real \(a,b\), prove that \(a^2+b^2=0\) if and only if \(a=b=0\).
+  hint: |-
+    Could either square be positive if their sum were zero?
+  solution: |-
+    Both squares are nonnegative. If either \(a\) or \(b\) were nonzero, its square would be positive by Theorem 2.1.8, making the sum positive. Thus a zero sum forces \(a=b=0\). Conversely, substituting \(a=b=0\) gives \(a^2+b^2=0\).
+
+- number: 14
+  title: When is the inequality strict?
+  problem: |-
+    Suppose \(0\le a<b\). Prove that \(a^2\le ab<b^2\). Give a counterexample to the stronger claim \(a^2<ab<b^2\).
+  hint: |-
+    Multiply \(a<b\) first by \(a\) and then by \(b\). Which multiplier can be zero?
+  solution: |-
+    Since \(a\ge0\), multiplying by \(a\) gives \(a^2\le ab\). Since \(b>0\), multiplying by \(b\) gives \(ab<b^2\). Taking \(a=0\) and \(b=1\) gives \(a^2=ab=0\), so the first inequality need not be strict.
+
+- number: 15
+  title: Geometric means and reciprocals
+  problem: |-
+    Assume \(0<a<b\). Prove both inequalities.
+    (a) \(a<\sqrt{ab}<b\).
+    (b) \(1/b<1/a\).
+  hint: |-
+    (a) Compare \(ab\) with the two squares \(a^2\) and \(b^2\).
+    (b) Divide \(a<b\) by a positive product.
+  solution: |-
+    (a) Multiplying \(a<b\) by each of the positive numbers \(a\) and \(b\) gives \(a^2<ab<b^2\). Taking nonnegative square roots preserves order, so \(a<\sqrt{ab}<b\).
+    (b) Since \(ab>0\), division by \(ab\) preserves the inequality. Hence \(1/b=a/(ab)<b/(ab)=1/a\).
+
+- number: 16
+  title: Solving four inequalities
+  problem: |-
+    Find all real solutions to each inequality.
+    (a) \(x^2>3x+4\).
+    (b) \(1<x^2<4\).
+    (c) \(1/x<x\).
+    (d) \(1/x<x^2\).
+  hint: |-
+    Factor the quadratic in (a). In (b), compare squares on the two sides of zero. In (c) and (d), exclude zero and separate the signs of \(x\) before multiplying by \(x\).
+  solution: |-
+    (a) Factoring gives \((x-4)(x+1)>0\). The factors are both negative for \(x<-1\) and both positive for \(x>4\). The solution is \((-\infty,-1)\cup(4,\infty)\).
+    (b) For \(x\ge0\), the bounds give \(1<x<2\). For \(x<0\), apply the same argument to \(-x\) to get \(1<-x<2\). The solution is \((-2,-1)\cup(1,2)\).
+    (c) If \(x>0\), multiplication by \(x\) gives \(1<x^2\), so \(x>1\). If \(x<0\), the inequality reverses to \(1>x^2\), so \(-1<x<0\). The solution is \((-1,0)\cup(1,\infty)\).
+    (d) Every \(x<0\) satisfies \(1/x<0<x^2\). For \(x>0\), the condition becomes \(x^3>1\). Since \(x^3-1=(x-1)(x^2+x+1)\) and the second factor is positive, this holds exactly when \(x>1\). The solution is \((-\infty,0)\cup(1,\infty)\).
+
+- number: 17
+  title: An epsilon bound with equality
+  problem: |-
+    Prove the following variant of Theorem 2.1.9. If a real number \(a\) satisfies \(0\le a\le\varepsilon\) for every \(\varepsilon>0\), then \(a=0\).
+  hint: |-
+    Given a positive \(\varepsilon\), apply the hypothesis to \(\varepsilon/2\).
+  solution: |-
+    For arbitrary \(\varepsilon>0\), the hypothesis gives \(0\le a\le\varepsilon/2<\varepsilon\). Thus \(a\) satisfies the strict bound of Theorem 2.1.9 for every positive \(\varepsilon\), and \(a=0\).
+
+- number: 18
+  title: Removing an epsilon from a bound
+  problem: |-
+    Let \(a,b\in\mathbb{R}\). If \(a\le b+\varepsilon\) for every \(\varepsilon>0\), prove that \(a\le b\).
+  hint: |-
+    Suppose \(a>b\). Choose a positive \(\varepsilon\) smaller than the gap \(a-b\).
+  solution: |-
+    If \(a>b\), take \(\varepsilon=(a-b)/2>0\). The hypothesis implies \(a-b\le(a-b)/2\), whereas \(a-b>0\) gives \((a-b)/2<a-b\). This contradiction proves \(a\le b\).
+
+- number: 19
+  title: The square of an average
+  problem: |-
+    For \(a,b\in\mathbb{R}\), prove that \(\left(\frac{a+b}{2}\right)^2\le\frac{a^2+b^2}{2}\). Show that equality holds exactly when \(a=b\).
+  hint: |-
+    Subtract the left side from the right side and factor the numerator.
+  solution: |-
+    The difference is \(\frac{2a^2+2b^2-(a+b)^2}{4}=\frac{(a-b)^2}{4}\). This is nonnegative and vanishes precisely when \(a-b=0\), or equivalently \(a=b\).
+
+- number: 20
+  title: Comparing a number with its square
+  problem: |-
+    (a) Prove that \(0<c<1\) implies \(0<c^2<c<1\).
+    (b) Prove that \(c>1\) implies \(1<c<c^2\).
+  hint: |-
+    Multiply the comparison between \(c\) and \(1\) by \(c\). How does the sign of \(c\) affect the inequality?
+  solution: |-
+    (a) Since \(c>0\), multiplying \(0<c<1\) by \(c\) gives \(0<c^2<c\). Combining this with \(c<1\) proves the claim.
+    (b) Multiplying \(1<c\) by the positive number \(c\) gives \(c<c^2\). Thus \(1<c<c^2\).
+
+- number: 21
+  title: Well-ordering and parity
+  problem: |-
+    (a) Use the well-ordering property of \(\mathbb{N}\) to prove that no natural number lies strictly between \(0\) and \(1\).
+    (b) Prove that a natural number cannot be both even and odd.
+  hint: |-
+    (a) If such a least natural number existed, where would its square lie?
+    (b) Equate the even and odd representations and apply part (a) to a positive integer.
+  solution: |-
+    (a) Suppose \(S=\{n\in\mathbb{N}:0<n<1\}\) is nonempty. By well-ordering, \(S\) has a least element \(k\). Exercise 20(a) gives \(0<k^2<k<1\). Since \(k^2\) is a natural number, it belongs to \(S\), contradicting the minimality of \(k\).
+    (b) If a number were both even and odd, then \(2r=2s+1\) for some integers \(r,s\). Hence \(r-s=\frac12\). This would give a positive integer strictly between \(0\) and \(1\), contrary to part (a).
+
+- number: 22
+  title: Comparing powers with their base
+  problem: |-
+    (a) For \(c>1\), prove that \(c^n\ge c\) for every \(n\in\mathbb{N}\), with strict inequality for \(n>1\).
+    (b) For \(0<c<1\), prove that \(c^n\le c\) for every \(n\in\mathbb{N}\), with strict inequality for \(n>1\).
+  hint: |-
+    Start at \(c^1=c\). Compare each power with the next by multiplying the inequality between \(1\) and \(c\) by \(c^k\).
+  solution: |-
+    (a) Every power \(c^k\) is positive. Multiplying \(1<c\) by \(c^k\) gives \(c^k<c^{k+1}\). Thus \(c^1=c\), and each subsequent power is strictly greater than \(c\).
+    (b) Multiplying \(c<1\) by \(c^k>0\) gives \(c^{k+1}<c^k\). Starting from \(c^1=c\), every subsequent power is strictly less than \(c\).
+
+- number: 23
+  title: Order and positive integer powers
+  problem: |-
+    Let \(a,b>0\) and \(n\in\mathbb{N}\). Prove that \(a<b\) if and only if \(a^n<b^n\).
+  hint: |-
+    Use induction for the forward direction. For the converse, consider the other two possibilities in the trichotomy of \(a\) and \(b\).
+  solution: |-
+    Suppose \(a<b\). The claim holds for \(n=1\). If \(a^k<b^k\), then \(a^{k+1}=a^k a<b^k a<b^k b=b^{k+1}\), since \(a\) and \(b^k\) are positive. Induction gives \(a^n<b^n\) for every \(n\in\mathbb{N}\).
+    Conversely, suppose \(a^n<b^n\). Equality of the bases would give equal powers, and \(a>b\) would imply \(a^n>b^n\) by the forward direction. Thus \(a<b\).
+
+- number: 24
+  title: Comparing exponents
+  problem: |-
+    Let \(m,n\in\mathbb{N}\).
+    (a) For \(c>1\), prove that \(c^m>c^n\) if and only if \(m>n\).
+    (b) For \(0<c<1\), prove that \(c^m<c^n\) if and only if \(m>n\).
+  hint: |-
+    Use the comparison of consecutive powers from Exercise 22. Check what happens when \(m=n\) and when \(m<n\).
+  solution: |-
+    (a) For \(c>1\), each step from \(c^k\) to \(c^{k+1}\) strictly increases the value. If \(m>n\), taking \(m-n\) steps gives \(c^m>c^n\). If \(m=n\), the powers are equal. If \(m<n\), interchanging the exponents gives \(c^m<c^n\). This proves both directions.
+    (b) For \(0<c<1\), each step strictly decreases the value. Hence \(m>n\) gives \(c^m<c^n\), \(m=n\) gives equality, and \(m<n\) gives \(c^m>c^n\). Only \(m>n\) yields the required inequality.
+
+- number: 25
+  title: Comparing roots
+  problem: |-
+    Assume that positive roots exist. For \(c>1\) and \(m,n\in\mathbb{N}\), prove that \(c^{1/m}<c^{1/n}\) if and only if \(m>n\).
+  hint: |-
+    Use Exercise 23 to raise both positive roots to the same power \(mn\). Then compare the resulting powers of \(c\).
+  solution: |-
+    Write \(u=c^{1/m}\) and \(v=c^{1/n}\). Both are positive, so Exercise 23 gives \(u<v\) if and only if \(u^{mn}<v^{mn}\). Grouping the factors gives \(u^{mn}=(u^m)^n=c^n\) and \(v^{mn}=(v^n)^m=c^m\). By Exercise 24(a), \(c^n<c^m\) holds exactly when \(m>n\).
+
+- number: 26
+  title: Laws of exponents
+  problem: |-
+    For \(a\in\mathbb{R}\) and \(m,n\in\mathbb{N}\), use mathematical induction to prove both \(a^{m+n}=a^m a^n\) and \((a^m)^n=a^{mn}\).
+  hint: |-
+    Fix \(m\) and induct on \(n\). Establish the addition law first, then use it in the induction step for a power of a power.
+  solution: |-
+    Fix \(a\) and \(m\). For \(n=1\), the first identity is \(a^{m+1}=a^m a\), the definition of the next power. If \(a^{m+k}=a^m a^k\), then \[a^{m+k+1}=a^{m+k}a=(a^m a^k)a=a^m a^{k+1}.\] Thus the first identity holds for all positive integers \(m,n\).
+    For the second identity, \((a^m)^1=a^m\) gives the base case. Assuming \((a^m)^k=a^{mk}\), the first identity gives \[(a^m)^{k+1}=a^{mk}a^m=a^{mk+m}=a^{m(k+1)}.\] This completes the induction.

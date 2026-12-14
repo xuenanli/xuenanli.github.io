@@ -1,0 +1,210 @@
+- number: 1
+  title: Polynomial sign charts
+  problem: |-
+    For each polynomial on \(\mathbb R\), locate the relative extrema and give the intervals of increase and decrease.
+    (a) \(x^2-3x+5\).
+    (b) \(3x-4x^2\).
+    (c) \(x^3-3x-4\).
+    (d) \(x^4+2x^2-4\).
+  hint: |-
+    Factor the derivative and record its sign on either side of each zero.
+  solution: |-
+    (a) \(2x-3\) changes from negative to positive at \(3/2\). The function decreases up to \(3/2\) and increases thereafter, with minimum \(11/4\).
+    (b) \(3-8x\) changes from positive to negative at \(3/8\). The function increases up to \(3/8\) and decreases thereafter, with maximum \(9/16\).
+    (c) \(3(x-1)(x+1)\) gives increase on \((-\infty,-1]\) and \([1,\infty)\) and decrease on \([-1,1]\). The maximum at \(-1\) has value \(-2\) and the minimum at \(1\) has value \(-6\).
+    (d) \(4x(x^2+1)\) has the sign of \(x\). There is decrease up to zero and increase thereafter, with minimum \(-4\) at zero.
+
+- number: 2
+  title: Monotonicity on the given domains
+  problem: |-
+    Find each function’s relative extrema and intervals of increase and decrease.
+    (a) \(x+1/x\) for \(x\ne0\).
+    (b) \(x/(x^2+1)\) on \(\mathbb R\).
+    (c) \(\sqrt x-2\sqrt{x+2}\) for \(x>0\).
+    (d) \(2x+1/x^2\) for \(x\ne0\).
+  hint: |-
+    Separate the components of the domain before using the derivative test. In (c), compare \(\sqrt{x+2}\) with \(2\sqrt x\).
+  solution: |-
+    (a) \(1-1/x^2\) gives increase on \((-\infty,-1]\) and \([1,\infty)\), decrease on \([-1,0)\) and \((0,1]\). There is a maximum of \(-2\) at \(-1\) and a minimum of \(2\) at \(1\).
+    (b) \((1-x^2)/(1+x^2)^2\) gives decrease on \((-\infty,-1]\) and \([1,\infty)\) and increase on \([-1,1]\). The minimum is \(-1/2\) at \(-1\) and the maximum is \(1/2\) at \(1\).
+    (c) The derivative \(1/(2\sqrt x)-1/\sqrt{x+2}\) is positive exactly when \(x+2>4x\). The function increases on \((0,2/3]\) and decreases on \([2/3,\infty)\), with maximum \(-\sqrt6\) at \(2/3\).
+    (d) \(2-2/x^3\) gives increase on \((-\infty,0)\) and \([1,\infty)\) and decrease on \((0,1]\). The only extremum is a minimum of \(3\) at \(1\).
+
+- number: 3
+  title: Extrema on closed intervals
+  problem: |-
+    Locate the relative extrema on the indicated interval, including any one-sided extrema at the endpoints.
+    (a) \(|x^2-1|\) on \([-4,4]\).
+    (b) \(1-(x-1)^{2/3}\) on \([0,2]\).
+    (c) \(x|x^2-12|\) on \([-2,3]\).
+    (d) \(x(x-8)^{1/3}\) on \([0,9]\).
+  hint: |-
+    Check points where the derivative vanishes, points where it fails to exist and the two endpoints. A vertical tangent need not give an extremum.
+  solution: |-
+    (a) The formula is \(1-x^2\) between \(-1\) and \(1\) and \(x^2-1\) outside. Minima occur at \(\pm1\) with value zero. Maxima occur at \(0\) with value \(1\) and at \(\pm4\) with value \(15\).
+    (b) The distance \(|x-1|\) decreases to zero then increases. The maximum is \(1\) at \(1\), and both endpoints give minima of zero.
+    (c) Here \(x^2<12\), so the derivative of \(12x-x^3\) is \(12-3x^2\). Increase up to \(2\) and decrease thereafter give a maximum of \(16\) at \(2\) and minima of \(-16\) and \(9\) at \(-2\) and \(3\) respectively.
+    (d) Off \(8\), the derivative is \(4(x-6)/[3(x-8)^{2/3}]\). The function decreases to \(6\) and increases on both sides of \(8\), continuously through \(8\). Thus the minimum is \(-6\sqrt[3]2\) at \(6\) and the endpoints \(0,9\) give maxima of \(0,9\) respectively.
+
+- number: 4
+  title: Least squares and the mean
+  problem: |-
+    For real numbers \(a_1,\ldots,a_n\), find the unique point of relative minimum of \(F(x)=\sum_{i=1}^n(a_i-x)^2\) on \(\mathbb R\).
+  hint: |-
+    Factor \(2n\) out of \(F'(x)\).
+  solution: |-
+    Write \(\bar a=(a_1+\cdots+a_n)/n\). Then \(F'(x)=2\sum_{i=1}^n(x-a_i)=2n(x-\bar a)\). The derivative is negative before \(\bar a\) and positive after it. Thus \(\bar a\) is the unique minimum point.
+
+- number: 5
+  title: A strict inequality for roots
+  problem: |-
+    For \(a>b>0\) and an integer \(n\ge2\), prove \(a^{1/n}-b^{1/n}<(a-b)^{1/n}\).
+  hint: |-
+    Compare \(F(t)=t^{1/n}-(t-1)^{1/n}\) at \(1\) and at \(a/b\).
+  solution: |-
+    For \(t>1\), \(F'(t)=[t^{1/n-1}-(t-1)^{1/n-1}]/n<0\) because the exponent is negative. Continuity at \(1\) and the Mean Value Theorem give \(F(a/b)<F(1)=1\). Multiplying by \(b^{1/n}\) gives \(a^{1/n}-(a-b)^{1/n}<b^{1/n}\). Rearrange.
+
+- number: 6
+  title: Sine is Lipschitz
+  problem: |-
+    Prove \(|\sin x-\sin y|\le|x-y|\) for all real \(x,y\) using the Mean Value Theorem.
+  hint: |-
+    Bound the derivative at the intermediate point.
+  solution: |-
+    For distinct points the theorem gives \(\sin x-\sin y=(x-y)\cos c\) for a point \(c\) between them. Take absolute values and use \(|\cos c|\le1\). Equal points give equality.
+
+- number: 7
+  title: Two bounds for the logarithm
+  problem: |-
+    For \(x>1\), prove \((x-1)/x<\ln x<x-1\) by the Mean Value Theorem.
+  hint: |-
+    Apply it to the logarithm on \([1,x]\).
+  solution: |-
+    Since \(\ln1=0\), there is \(1<c<x\) with \(\ln x=(x-1)/c\). The strict inequalities \(1/x<1/c<1\) give both bounds after multiplication by \(x-1>0\).
+
+- number: 8
+  title: Recovering an endpoint derivative
+  problem: |-
+    Assume \(f\) is continuous on \([a,b]\) and differentiable on \((a,b)\). If \(\lim_{x\downarrow a}f'(x)=A\) is finite, prove that the right derivative \(f'(a)\) exists and equals \(A\).
+  hint: |-
+    For each \(x>a\) compare the endpoint quotient with a derivative evaluated between \(a\) and \(x\).
+  solution: |-
+    By the Mean Value Theorem on \([a,x]\), \([f(x)-f(a)]/(x-a)=f'(c_x)\) with \(a<c_x<x\). As \(x\downarrow a\), also \(c_x\to a\) from above. Hence the quotient tends to \(A\), exactly the required derivative.
+
+- number: 9
+  title: A minimum without a stable derivative sign
+  problem: |-
+    Put \(f(0)=0\) and \(f(x)=2x^4+x^4\sin(1/x)\) elsewhere. Prove that zero is an absolute minimum point while both signs of \(f'\) occur arbitrarily close to zero.
+  hint: |-
+    Compare \(f(x)\) with \(x^4\). In \(f'\) separate the cosine term from the terms of order \(x^3\).
+  solution: |-
+    We have \(f(x)\ge x^4\) and \(|f(x)/x|\le3|x|^3\) for \(x\ne0\), so the minimum is at zero and \(f'(0)=0\). Elsewhere \(f'(x)=x^2[8x+4x\sin(1/x)-\cos(1/x)]\). At \(x=\pm1/(n\pi)\) the bracket is \(8x-(-1)^n\). For large \(n\) this is negative for even \(n\) and positive for odd \(n\), on each side of zero.
+
+- number: 10
+  title: Positive derivative at just one point
+  problem: |-
+    Take \(g(0)=0\) and \(g(x)=x+2x^2\sin(1/x)\) for \(x\ne0\). Show that \(g'(0)=1\), but every neighborhood of zero contains points with positive derivative and points with negative derivative. Deduce that \(g\) is monotone on no neighborhood of zero.
+  hint: |-
+    Evaluate \(g'\) at \(1/(n\pi)\) after treating zero directly.
+  solution: |-
+    The quotient \(g(x)/x=1+2x\sin(1/x)\) tends to \(1\). Away from zero, \(g'(x)=1+4x\sin(1/x)-2\cos(1/x)\). At \(1/(n\pi)\) this equals \(1-2(-1)^n\), alternating between \(3\) and \(-1\). Either kind of monotonicity on a neighborhood contradicts Theorem 6.2.7.
+
+- number: 11
+  title: Uniform continuity with unbounded derivative
+  problem: |-
+    Find a uniformly continuous function on \([0,1]\) whose derivative exists at every interior point and is unbounded there.
+  hint: |-
+    Use a fractional power with a vertical tangent at zero.
+  solution: |-
+    The function \(f(x)=\sqrt x\) is continuous on the closed bounded interval, hence uniformly continuous. Its derivative \(1/(2\sqrt x)\) exists for \(0<x<1\) and grows without bound as \(x\downarrow0\).
+
+- number: 12
+  title: A jump and two antiderivatives away from zero
+  problem: |-
+    Set \(h(x)=0\) for \(x<0\) and \(h(x)=1\) for \(x\ge0\). Prove that \(h\) cannot be a derivative on all of \(\mathbb R\). Find two functions whose derivatives equal \(h\) off zero and whose difference is nonconstant.
+  hint: |-
+    Darboux’s Theorem handles the jump. Choose different additive constants on the two open half-lines.
+  solution: |-
+    If \(f'=h\) everywhere then \(f'(-1)=0\) and \(f'(1)=1\) force \(f'\) to attain \(1/2\), impossible. Now take \(F(x)=\max\{x,0\}\) and \(G(x)=F(x)+h(x)\). On each open half-line \(h\) is constant, so \(F'=G'=h\) there. Yet \(G-F=h\) is nonconstant.
+
+- number: 13
+  title: Strict increase
+  problem: |-
+    If \(f\) is differentiable on an interval and \(f'>0\) everywhere there, prove that \(f\) is strictly increasing.
+  hint: |-
+    Use the closed interval between two arbitrary domain points.
+  solution: |-
+    For \(u<v\) the Mean Value Theorem yields \(f(v)-f(u)=f'(c)(v-u)>0\) with \(u<c<v\). Thus every pair is strictly ordered.
+
+- number: 14
+  title: A derivative that never vanishes
+  problem: |-
+    Let \(f\) be differentiable on an interval \(I\) with \(f'(x)\ne0\) for all \(x\in I\). Prove that \(f'\) has one strict sign on \(I\).
+  hint: |-
+    Can a derivative pass from negative to positive while missing a value?
+  solution: |-
+    Two values of opposite sign would put zero strictly between them. Darboux’s Theorem on the interval joining the corresponding points would produce a zero of \(f'\). Thus either all values are positive or all are negative.
+
+- number: 15
+  title: Bounded derivative implies a Lipschitz estimate
+  problem: |-
+    Prove that a differentiable function on an interval with bounded derivative is Lipschitz there.
+  hint: |-
+    Use one bound for \(|f'|\) on all subintervals.
+  solution: |-
+    Choose \(M>0\) with \(|f'|\le M\). For distinct \(u,v\), the Mean Value Theorem gives \(|f(u)-f(v)|=|f'(c)||u-v|\le M|u-v|\). The same inequality is automatic for \(u=v\), so \(M\) works throughout the interval.
+
+- number: 16
+  title: Slopes far out on a ray
+  problem: |-
+    Let \(f\) be defined on \([0,\infty)\), differentiable for \(x>0\), and suppose \(f'(x)\to b\) as \(x\to\infty\).
+    (a) For fixed \(h>0\) show \([f(x+h)-f(x)]/h\to b\).
+    (b) Show that \(f(x)\to a\in\mathbb R\) forces \(b=0\).
+    (c) Prove \(f(x)/x\to b\).
+  hint: |-
+    For (c), fix a large \(A\) beyond which \(f'\) stays close to \(b\). Compare the slope on \([A,x]\) with \(b\).
+  solution: |-
+    (a) The quotient equals \(f'(c_x)\) where \(x<c_x<x+h\). Since \(c_x\to\infty\), the result follows.
+    (b) The numerator in (a) tends to \(a-a=0\) and \(h\) is fixed, so \(b=0\).
+    (c) Given \(\varepsilon>0\), choose \(A>0\) with \(|f'(t)-b|<\varepsilon/2\) for \(t>A\). The Mean Value Theorem gives \(|f(x)-f(A)-b(x-A)|<(\varepsilon/2)(x-A)\) for \(x>A\). Hence \(|f(x)/x-b|\le\varepsilon/2+|f(A)-bA|/x<\varepsilon\) for all sufficiently large \(x\).
+
+- number: 17
+  title: Comparing functions through their slopes
+  problem: |-
+    Suppose \(f,g\) are differentiable on \(\mathbb R\), \(f(0)=g(0)\) and \(f'(x)\le g'(x)\) on \([0,\infty)\). Show \(f(x)\le g(x)\) there.
+  hint: |-
+    Study the difference starting at zero.
+  solution: |-
+    Since \((g-f)'=g'-f'\ge0\), Theorem 6.2.7 gives \(g(x)-f(x)\ge g(0)-f(0)=0\) for \(x\ge0\).
+
+- number: 18
+  title: Secants across a point
+  problem: |-
+    Let \(f\) be differentiable at \(c\in[a,b]\). Show that for each \(\varepsilon>0\) some \(\delta>0\) ensures \(|[f(x)-f(y)]/(x-y)-f'(c)|<\varepsilon\) whenever \(a\le x\le c\le y\le b\) and \(0<|x-y|<\delta\).
+  hint: |-
+    Use the Straddle Lemma from §6.1 with a smaller tolerance.
+  solution: |-
+    Apply that lemma with \(\varepsilon/2\) and take its \(\delta\). Since \(c-x\) and \(y-c\) are both at most \(y-x<\delta\), the lemma gives \(|f(y)-f(x)-(y-x)f'(c)|\le(\varepsilon/2)(y-x)\). Dividing by \(y-x>0\) gives an error at most \(\varepsilon/2<\varepsilon\).
+
+- number: 19
+  title: Uniform differentiability
+  problem: |-
+    For differentiable \(f\) on \([a,b]\), assume every \(\varepsilon>0\) admits one \(\delta>0\) such that \(|[f(x)-f(y)]/(x-y)-f'(x)|<\varepsilon\) whenever \(x,y\in[a,b]\) and \(0<|x-y|<\delta\). Prove that \(f'\) is continuous.
+  hint: |-
+    Swap \(x\) and \(y\). The same secant slope approximates both derivatives.
+  solution: |-
+    Choose \(\delta\) for \(\varepsilon/2\). If \(0<|x-y|<\delta\), the slope \(m=[f(x)-f(y)]/(x-y)\) satisfies \(|f'(x)-m|<\varepsilon/2\) and \(|m-f'(y)|<\varepsilon/2\). Therefore \(|f'(x)-f'(y)|<\varepsilon\). Equal points are immediate, proving even uniform continuity.
+
+- number: 20
+  title: Three slopes on two subintervals
+  problem: |-
+    Assume \(f\) is continuous on \([0,2]\), differentiable on \((0,2)\) and takes values \(0,1,1\) at \(0,1,2\) respectively.
+    (a) Find a reason some \(c_1\in(0,1)\) has \(f'(c_1)=1\).
+    (b) Prove \(f'(c_2)=0\) for some \(c_2\in(1,2)\).
+    (c) Prove \(f'(c)=1/3\) for some \(c\in(0,2)\).
+  hint: |-
+    First use the two adjacent chords, then the intermediate value property of derivatives.
+  solution: |-
+    (a) The Mean Value Theorem on \([0,1]\) gives \(f'(c_1)=(1-0)/(1-0)=1\).
+    (b) Rolle’s Theorem on \([1,2]\) gives \(f'(c_2)=0\).
+    (c) Since \(0<1/3<1\), Darboux’s Theorem gives the required point in \((c_1,c_2)\subset(0,2)\).

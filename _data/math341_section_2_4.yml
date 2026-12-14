@@ -1,0 +1,216 @@
+- number: 1
+  title: Approaching one from below
+  problem: |-
+    For \(S=\{1-1/n\mid n\in\mathbb N\}\), prove that \(\sup S=1\).
+  hint: |-
+    How far is \(1-1/n\) from \(1\)? Use Corollary 2.4.5 to make this distance smaller than any prescribed \(\varepsilon>0\).
+  solution: |-
+    Every term is strictly less than \(1\), so \(1\) is an upper bound. Given \(\varepsilon>0\), choose \(n\in\mathbb N\) with \(1/n<\varepsilon\). Then \(1-\varepsilon<1-1/n<1\). By Lemma 2.3.4, \(\sup S=1\), even though \(1\notin S\).
+
+- number: 2
+  title: Differences of reciprocals
+  problem: |-
+    Find the infimum and supremum of \(S=\{1/n-1/m\mid n,m\in\mathbb N\}\).
+  hint: |-
+    First set \(n=1\) and let \(m\) vary. What happens when you exchange the indices?
+  solution: |-
+    Both reciprocals lie in \((0,1]\), so every difference lies strictly between \(-1\) and \(1\).
+    For \(\varepsilon>0\), choose \(k\) with \(1/k<\varepsilon\). Taking \((n,m)=(1,k)\) gives \(1-1/k>1-\varepsilon\). Taking \((n,m)=(k,1)\) gives \(1/k-1<-1+\varepsilon\). Thus \(\sup S=1\) and \(\inf S=-1\).
+
+- number: 3
+  title: Testing bounds with reciprocals
+  problem: |-
+    Let \(S\subseteq\mathbb R\) be nonempty and \(u\in\mathbb R\). Suppose that for every \(n\in\mathbb N\), \(u-1/n\) fails to bound \(S\) above while \(u+1/n\) bounds \(S\) above. Prove \(u=\sup S\), the converse of Exercise 2.3.9.
+  hint: |-
+    If some \(s\in S\) exceeded \(u\), choose \(1/n\) smaller than the gap. Then use the other hypothesis to rule out any upper bound below \(u\).
+  solution: |-
+    If \(s\in S\) and \(s>u\), choose \(n\) with \(1/n<s-u\). Then \(s>u+1/n\), contradicting the upper bound. Hence \(u\) bounds \(S\) above.
+    For any \(v<u\), choose \(m\) with \(1/m<u-v\). Since \(u-1/m\) fails to bound \(S\) above, some \(s\in S\) satisfies \(s>u-1/m>v\). No \(v<u\) is an upper bound, so \(u=\sup S\).
+
+- number: 4
+  title: Scaling a bounded set
+  problem: |-
+    Let \(S\subseteq\mathbb R\) be nonempty and bounded. Write \(cS=\{cs\mid s\in S\}\).
+    (a) For \(a>0\), prove \(\inf(aS)=a\inf S\) and \(\sup(aS)=a\sup S\).
+    (b) For \(b<0\), prove \(\inf(bS)=b\sup S\) and \(\sup(bS)=b\inf S\).
+  hint: |-
+    Divide the inequalities \(L\le cs\) and \(cs\le U\) by \(c\). Track the direction of each inequality.
+  solution: |-
+    Put \(m=\inf S\) and \(M=\sup S\).
+    (a) For every \(s\in S\), \(am\le as\le aM\). If \(L,U\) are any lower and upper bounds of \(aS\), then \(L/a\le s\le U/a\) for all \(s\). Thus \(L/a\le m\) and \(M\le U/a\), giving \(L\le am\) and \(aM\le U\). The bounds \(am,aM\) are optimal.
+    (b) Now \(bM\le bs\le bm\). Bounds \(L\le bs\le U\) for all \(s\) give \(U/b\le s\le L/b\). Hence \(U/b\le m\) and \(M\le L/b\). Multiplying by \(b<0\) gives \(bm\le U\) and \(L\le bM\), as required.
+
+- number: 5
+  title: Squaring a set
+  problem: |-
+    Suppose \(S\subseteq[0,\infty)\) is nonempty and bounded above. Put \(u=\sup S\) and \(T=\{s^2\mid s\in S\}\). Prove \(\sup T=u^2\). Give a counterexample when negative elements are allowed.
+  hint: |-
+    Factor \(u^2-s^2\) and bound \(u+s\) from above. Handle \(u=0\) separately.
+  solution: |-
+    Since \(0\le s\le u\), we have \(s^2\le u^2\). If \(u=0\), then \(S=T=\{0\}\).
+    For \(u>0\) and \(\varepsilon>0\), choose \(s\in S\) with \(u-s<\varepsilon/(2u)\). Then
+    \[u^2-s^2=(u-s)(u+s)\le 2u(u-s)<\varepsilon.\]
+    This proves \(\sup T=u^2\). If \(S=\{-2,1\}\), then \(u=1\) but \(\sup T=4\).
+
+- number: 6
+  title: Translating the range of a function
+  problem: |-
+    Let \(X\ne\varnothing\) and let \(f\colon X\to\mathbb R\) be bounded. For \(a\in\mathbb R\), use Example 2.4.1(a) to prove
+    \[\sup_{x\in X}(a+f(x))=a+\sup_{x\in X}f(x).\]
+    Establish the corresponding identity for the infimum.
+  hint: |-
+    Apply the translation rule to the set \(f(X)\). Which number bounds this range below if \(L\) bounds the translated range below?
+  solution: |-
+    Put \(S=f(X)\). The translated range is \(a+S=\{a+s\mid s\in S\}\). Example 2.4.1(a) gives \(\sup(a+S)=a+\sup S\), exactly the first identity.
+    The number \(a+\inf S\) is a lower bound of \(a+S\). If \(L\) is any lower bound of \(a+S\), then \(L-a\le s\) for every \(s\in S\). Hence \(L-a\le\inf S\), or \(L\le a+\inf S\). Therefore \(\inf(a+S)=a+\inf S\).
+
+- number: 7
+  title: Adding two sets
+  problem: |-
+    For nonempty bounded sets \(A,B\subseteq\mathbb R\), let \(A+B=\{a+b\mid a\in A,\ b\in B\}\). Prove both identities.
+    \[\sup(A+B)=\sup A+\sup B,\]
+    \[\inf(A+B)=\inf A+\inf B.\]
+  hint: |-
+    Fix \(b\) and vary \(a\). Once you have an inequality involving only \(b\) and the bounds of \(A\), vary \(b\).
+  solution: |-
+    Adding the bounds for \(a\) and \(b\) gives
+    \[\inf A+\inf B\le a+b\le\sup A+\sup B.\]
+    Let \(U\) bound \(A+B\) above. For each fixed \(b\in B\), \(U-b\) bounds \(A\) above. Thus \(\sup A\le U-b\), so \(U-\sup A\) bounds \(B\) above. This gives \(\sup A+\sup B\le U\).
+    If \(L\) bounds \(A+B\) below, then \(L-b\le\inf A\) for every \(b\in B\). Thus \(L-\inf A\le\inf B\), giving \(L\le\inf A+\inf B\). Both displayed bounds are optimal.
+
+- number: 8
+  title: Adding functions at the same input
+  problem: |-
+    Let \(f,g\colon X\to\mathbb R\) be bounded, with \(X\ne\varnothing\). Taking all bounds over \(X\), prove
+    \[\sup(f+g)\le\sup f+\sup g,\]
+    \[\inf f+\inf g\le\inf(f+g).\]
+    Give examples with equality and with strict inequality for each bound.
+  hint: |-
+    Compare \(f(x)+g(x)\) with the separate bounds. On a two-point set, try making the two functions largest at different points.
+  solution: |-
+    For every \(x\in X\), adding the separate bounds gives
+    \[\inf f+\inf g\le f(x)+g(x)\le\sup f+\sup g.\]
+    The left side is a lower bound and the right side an upper bound of the range of \(f+g\). The claimed inequalities follow.
+    On \(X=\{0,1\}\), take \(f(x)=g(x)=x\). The sum has infimum \(0\) and supremum \(2\), giving equality in both cases.
+    Instead take \(f(x)=x\) and \(g(x)=1-x\). The sum is constantly \(1\), whereas the separate infima add to \(0\) and the separate suprema add to \(2\). Both inequalities are strict.
+
+- number: 9
+  title: Two orders of taking bounds
+  problem: |-
+    On \(X=Y=(0,1)\), set \(h(x,y)=2x+y\).
+    (a) Find \(f(x)=\sup_{y\in Y}h(x,y)\) and then \(\inf_{x\in X}f(x)\).
+    (b) Find \(g(y)=\inf_{x\in X}h(x,y)\) and then \(\sup_{y\in Y}g(y)\). Compare the two results.
+  hint: |-
+    For fixed \(x\), find the interval traced out by \(2x+y\). Repeat for fixed \(y\).
+  solution: |-
+    (a) With \(x\) fixed, the range is \((2x,2x+1)\), so \(f(x)=2x+1\). As \(x\) varies, \(f(X)=(1,3)\), giving \(\inf f(X)=1\).
+    (b) With \(y\) fixed, the range is \((y,y+2)\), so \(g(y)=y\). Thus \(g(Y)=(0,1)\) and \(\sup g(Y)=1\). Both orders give \(1\).
+
+- number: 10
+  title: Iterated bounds for a step function
+  problem: |-
+    Take \(X=Y=(0,1)\). Define \(h(x,y)=0\) if \(x<y\) and \(h(x,y)=1\) if \(x\ge y\).
+    (a) Compute \(f(x)=\sup_{y\in Y}h(x,y)\) and \(\inf_{x\in X}f(x)\).
+    (b) Compute \(g(y)=\inf_{x\in X}h(x,y)\) and \(\sup_{y\in Y}g(y)\). Compare the results.
+  hint: |-
+    For a fixed \(x\), try \(y=x\). For a fixed \(y\), try \(x=y/2\).
+  solution: |-
+    (a) For every \(x\), \(h(x,x)=1\) and no value exceeds \(1\). Hence \(f(x)=1\) everywhere, giving \(\inf f(X)=1\).
+    (b) For every \(y\), \(h(y/2,y)=0\) and no value is negative. Hence \(g(y)=0\) everywhere, giving \(\sup g(Y)=0\). Thus \(\sup g(Y)<\inf f(X)\).
+
+- number: 11
+  title: The minimax inequality
+  problem: |-
+    Let \(X,Y\) be nonempty and let \(h\colon X\times Y\to\mathbb R\) be bounded. Put \(f(x)=\sup_{y\in Y}h(x,y)\) and \(g(y)=\inf_{x\in X}h(x,y)\). Prove \(\sup g(Y)\le\inf f(X)\), or equivalently
+    \[\sup_y\inf_x h(x,y)\le\inf_x\sup_y h(x,y).\]
+  hint: |-
+    Place \(h(x,y)\) between \(g(y)\) and \(f(x)\). Keep \(x\) fixed while taking the first bound.
+  solution: |-
+    All the ranges are nonempty and lie between the same two bounds as the range of \(h\), so the required suprema and infima exist. For every \(x,y\),
+    \[g(y)\le h(x,y)\le f(x).\]
+    For any fixed \(x\), the number \(f(x)\) bounds the entire range of \(g\) above. Hence \(\sup g(Y)\le f(x)\) for every \(x\). This makes \(\sup g(Y)\) a lower bound of \(f(X)\), so \(\sup g(Y)\le\inf f(X)\).
+
+- number: 12
+  title: The principle of iterated suprema
+  problem: |-
+    Let \(X,Y\) be nonempty and \(h\colon X\times Y\to\mathbb R\) bounded. Define \(F(x)=\sup_{y\in Y}h(x,y)\) and \(G(y)=\sup_{x\in X}h(x,y)\). Show that
+    \[\sup h(X\times Y)=\sup F(X)=\sup G(Y).\]
+  hint: |-
+    Show that a number \(U\) bounds all values of \(h\) above exactly when it bounds every \(F(x)\) above. Then exchange \(x\) and \(y\).
+  solution: |-
+    Each fixed-input range is nonempty and bounded, so \(F(x)\) and \(G(y)\) exist. If \(h(x,y)\le U\) for every pair, then for each \(x\), taking the supremum over \(y\) gives \(F(x)\le U\). Conversely, if \(F(x)\le U\) for every \(x\), then \(h(x,y)\le F(x)\le U\) for every pair.
+    Thus \(h(X\times Y)\) and \(F(X)\) have exactly the same upper bounds. Fixing \(y\) first proves the same for \(G(Y)\). The three nonempty bounded ranges therefore have the same least upper bound.
+
+- number: 13
+  title: Locating a real number between consecutive integers
+  problem: |-
+    For every \(x\in\mathbb R\), prove there is exactly one \(n\in\mathbb Z\) with \(n-1\le x<n\).
+  hint: |-
+    Shift \(x\) to a positive number by adding an integer. Choose the least natural number strictly above the shifted value.
+  solution: |-
+    By the Archimedean property, choose \(k\in\mathbb N\) with \(k>-x\). The natural numbers strictly above \(x+k\) form a nonempty set. Let \(m\) be its least member. Then \(m-1\le x+k\) by minimality if \(m>1\), and by positivity of \(x+k\) if \(m=1\).
+    Subtracting \(k\) gives \(n-1\le x<n\) for \(n=m-k\). If two such integers satisfied \(n<n'\), then \(x<n\le n'-1\le x\), a contradiction.
+
+- number: 14
+  title: Small powers of one half
+  problem: |-
+    Prove that for every \(y>0\) there is an \(n\in\mathbb N\) with \(1/2^n<y\).
+  hint: |-
+    Use induction to compare \(2^n\) with \(n+1\). Then choose \(n\) using the Archimedean property.
+  solution: |-
+    We have \(2^1=2\). If \(2^n\ge n+1\), then \(2^{n+1}\ge 2n+2\ge n+2\). By induction \(2^n\ge n+1\) for all \(n\in\mathbb N\).
+    Choose \(n>1/y\). Then \(2^n\ge n+1>1/y\). Taking reciprocals gives \(1/2^n<y\).
+
+- number: 15
+  title: Constructing the square root of three
+  problem: |-
+    Adapt the supremum argument in Theorem 2.4.7 to prove that some \(y>0\) satisfies \(y^2=3\).
+  hint: |-
+    Take the supremum of the nonnegative numbers whose squares are less than \(3\). Use \(1\le y\le 2\) to bound the change in the square when \(y\) moves by \(h<1\).
+  solution: |-
+    Let \(S=\{s\ge 0\mid s^2<3\}\). Since \(1\in S\) and \(2\) bounds \(S\) above, \(y=\sup S\) exists and \(1\le y\le 2\).
+    If \(y^2<3\), choose \(0<h<\min\{1,(3-y^2)/5\}\). Then \((y+h)^2=y^2+h(2y+h)<y^2+5h<3\). Thus \(y+h\in S\), contradicting the upper bound.
+    If \(y^2>3\), choose \(0<h<\min\{1,(y^2-3)/4\}\). Then \(y-h>0\) and \((y-h)^2>y^2-4h>3\). Every \(s\in S\) must satisfy \(s<y-h\), contradicting the least upper bound. Hence \(y^2=3\).
+
+- number: 16
+  title: A square root for every positive real number
+  problem: |-
+    Given \(a>0\), use the method of Theorem 2.4.7 to prove that there exists \(z>0\) with \(z^2=a\).
+  hint: |-
+    For \(S=\{s\ge 0\mid s^2<a\}\), find a positive member even when \(a<1\). For \(z=\sup S\) and \(0<h<1\), bound the change in the square by \(h(2z+1)\).
+  solution: |-
+    Take \(t=\min\{a,1\}/2\). Then \(0<t<1\) and \(t^2<t<a\), so \(t\in S=\{s\ge 0\mid s^2<a\}\). Since \((a+1)^2>a\), the number \(a+1\) bounds \(S\) above. Thus \(z=\sup S\) exists and \(z\ge t>0\).
+    Suppose \(z^2\ne a\). Choose \(h>0\) smaller than \(1\), \(z\), and \(|a-z^2|/(2z+1)\). For either sign,
+    \[|(z\pm h)^2-z^2|\le h(2z+h)<|a-z^2|.\]
+    If \(z^2<a\), then \((z+h)^2<a\), so \(z+h\in S\), which is impossible. If \(z^2>a\), then \((z-h)^2>a\). Since \(z-h>0\), this makes \(z-h\) a smaller upper bound of \(S\), also impossible. Hence \(z^2=a\).
+
+- number: 17
+  title: Constructing the cube root of two
+  problem: |-
+    Adapt the proof of Theorem 2.4.7 to obtain a positive real number \(u\) satisfying \(u^3=2\).
+  hint: |-
+    Take \(u=\sup\{s\ge 0\mid s^3<2\}\). Factor \(v^3-u^3\) and bound the quadratic factor when \(1\le u\le 2\) and \(0<v<3\).
+  solution: |-
+    The set \(S=\{s\ge 0\mid s^3<2\}\) contains \(1\) and is bounded above by \(2\), so \(1\le u=\sup S\le 2\).
+    If \(u^3\ne 2\), choose \(0<h<\min\{1,|2-u^3|/19\}\). For \(v=u+h\) or \(v=u-h\), we have \(0<v<3\). Thus
+    \[|v^3-u^3|=h(v^2+vu+u^2)<19h<|2-u^3|,\]
+    since \(v^2<9\), \(vu<6\), and \(u^2\le 4\).
+    If \(u^3<2\), taking \(v=u+h\) gives \(v^3<2\), contradicting the upper bound. If \(u^3>2\), taking \(v=u-h\) gives \(v^3>2\). Cubing is strictly increasing on nonnegative numbers, so \(u-h\) bounds \(S\) above, contradicting minimality. Therefore \(u^3=2\).
+
+- number: 18
+  title: Removing the positivity assumption in the density proof
+  problem: |-
+    Suppose the Density Theorem 2.4.8 has been proved for \(0<x<y\). Extend the proof to arbitrary real numbers \(x<y\).
+  hint: |-
+    Translate the entire interval by an integer. Why is it helpful that the translation is rational?
+  solution: |-
+    Choose \(k\in\mathbb N\) with \(k>-x\). Since \(0<x+k<y+k\), the positive case gives a rational \(q\) with \(x+k<q<y+k\). Subtracting \(k\) gives \(x<q-k<y\), and \(q-k\) is rational.
+
+- number: 19
+  title: Density of rational multiples
+  problem: |-
+    Fix a real number \(u>0\). For any \(x<y\) in \(\mathbb R\), show that some \(r\in\mathbb Q\) satisfies \(x<ru<y\). Conclude that \(\{ru\mid r\in\mathbb Q\}\) is dense in \(\mathbb R\).
+  hint: |-
+    Which interval must contain \(r\)? Divide both endpoints by \(u\) before applying the Density Theorem.
+  solution: |-
+    Since \(u>0\), we have \(x/u<y/u\). The Density Theorem gives \(r\in\mathbb Q\) with \(x/u<r<y/u\). Multiplication by \(u\) yields \(x<ru<y\). Every nonempty open interval therefore contains a rational multiple of \(u\), which proves density.

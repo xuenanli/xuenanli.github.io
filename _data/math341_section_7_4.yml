@@ -1,0 +1,139 @@
+- number: 1
+  title: Lower and upper sums for absolute value
+  problem: |-
+    For \(f(x)=|x|\) on \([-1,2]\) compute \(L(f,P)\) and \(U(f,P)\) using (a) \(P=(-1,0,1,2)\) and (b) \(P=(-1,-1/2,0,1/2,1,3/2,2)\).
+  hint: |-
+    The function decreases before zero and increases after it.
+  solution: |-
+    (a) The unit cells have minima \(0,0,1\) and maxima \(1,1,2\). Hence \(L=1\) and \(U=4\).
+    (b) The minima are \(1/2,0,0,1/2,1,3/2\) and the maxima are \(1,1/2,1/2,1,3/2,2\). Multiplication by width \(1/2\) gives \(L=7/4\) and \(U=13/4\).
+
+- number: 2
+  title: Constant heights
+  problem: |-
+    Using Darboux sums, establish \(\int_a^b c\,dx=c(b-a)\) for any constant \(c\).
+  hint: |-
+    Both extremal heights are attained at every point.
+  solution: |-
+    Every cell has \(m_i=M_i=c\). Thus \(L(f,P)=U(f,P)=c\sum_i(x_i-x_{i-1})=c(b-a)\) for every partition. Taking the supremum of lower sums and the infimum of upper sums preserves this common value.
+
+- number: 3
+  title: Order for the two integrals
+  problem: |-
+    For bounded \(f\le g\) on \([a,b]\), prove \(L(f)\le L(g)\) and \(U(f)\le U(g)\).
+  hint: |-
+    Use a common partition first.
+  solution: |-
+    On each cell both the infimum and the supremum for \(f\) are at most their counterparts for \(g\). Summing with positive widths gives \(L(f,P)\le L(g,P)\) and \(U(f,P)\le U(g,P)\) for each \(P\). Take suprema of the first pair and infima of the second.
+
+- number: 4
+  title: Multiplication by a positive constant
+  problem: |-
+    Let \(f\) be bounded on \([a,b]\) and \(k>0\). Prove \(L(kf)=kL(f)\) and \(U(kf)=kU(f)\).
+  hint: |-
+    A positive scalar preserves order and scales both suprema and infima.
+  solution: |-
+    On each cell \(\inf(kf)=k\inf f\) and \(\sup(kf)=k\sup f\). Thus \(L(kf,P)=kL(f,P)\) and \(U(kf,P)=kU(f,P)\). Since \(k>0\), taking the supremum and infimum over partitions again commutes with multiplication by \(k\).
+
+- number: 5
+  title: Two envelopes with the same integral
+  problem: |-
+    Assume \(f\le g\le h\) are bounded on \([a,b]\). If \(f,h\) are Darboux integrable with the same value \(A\), prove \(g\) is also Darboux integrable with integral \(A\).
+  hint: |-
+    Use Exercise 3 on opposite sides of \(g\).
+  solution: |-
+    Order gives \(A=L(f)\le L(g)\le U(g)\le U(h)=A\). Therefore \(L(g)=U(g)=A\), which is the asserted integrability and value.
+
+- number: 6
+  title: One missing height
+  problem: |-
+    On \([0,2]\) let \(f(1)=0\) and \(f(x)=1\) elsewhere. Use Darboux sums to find its integral.
+  hint: |-
+    Isolate the exceptional point in a cell of width \(2r\).
+  solution: |-
+    For \(0<r<1\) choose \(P=(0,1-r,1+r,2)\). Every supremum is \(1\). Only the middle cell has infimum zero, giving \(2-2r=L(f,P)\le L(f)\le U(f)\le U(f,P)=2\). Let \(r\) tend to zero. The integral is \(2\).
+
+- number: 7
+  title: Changing the value at a jump
+  problem: |-
+    (a) Let \(g=0\) on \([0,1/2]\) and \(g=1\) on \((1/2,1]\). Show its Darboux integral is \(1/2\).
+    (b) Does this remain true if \(g(1/2)\) is changed to \(13\)?
+  hint: |-
+    Use one short cell centered at \(1/2\) in both parts.
+  solution: |-
+    For \(0<r<1/2\) partition at \(1/2-r,1/2+r\).
+    (a) The lower sum is \(1/2-r\) and the upper is \(1/2+r\), so both approach \(1/2\).
+    (b) Yes. The lower sum stays \(1/2-r\), while the upper sum is \(1/2-r+13(2r)=1/2+25r\). Both limits still equal \(1/2\). Any fixed finite replacement gives the same integral.
+
+- number: 8
+  title: Vanishing lower integral
+  problem: |-
+    For continuous \(f\ge0\) on \([a,b]\) with \(a<b\), prove \(L(f)=0\) forces \(f=0\) throughout.
+  hint: |-
+    A positive value would give a positive minimum on a short closed interval.
+  solution: |-
+    If \(f(c)>0\), continuity gives \([u,v]\subseteq[a,b]\) with \(v>u\) and \(f\ge f(c)/2\) on it. Include \(u,v\) in a partition as consecutive points. The lower sum is at least \((v-u)f(c)/2>0\) since every other contribution is nonnegative. This contradicts \(L(f)=0\).
+
+- number: 9
+  title: Superadditivity of the lower integral
+  problem: |-
+    For bounded \(f_1,f_2\) on \([a,b]\), prove \(L(f_1)+L(f_2)\le L(f_1+f_2)\).
+  hint: |-
+    Use separate near-optimal partitions, then take a common refinement.
+  solution: |-
+    Choose \(P_j\) giving \(L(f_j,P_j)>L(f_j)-\varepsilon/2\) for \(j=1,2\). Their common refinement \(P\) retains both lower bounds. On each cell \(\inf(f_1+f_2)\ge\inf f_1+\inf f_2\). Thus \(L(f_1+f_2)\ge L(f_1+f_2,P)\ge L(f_1,P)+L(f_2,P)>L(f_1)+L(f_2)-\varepsilon\). Let \(\varepsilon\downarrow0\).
+
+- number: 10
+  title: Strict superadditivity
+  problem: |-
+    Give bounded functions for which Exercise 9 gives a strict inequality.
+  hint: |-
+    Let each function vanish densely while their sum is constant one.
+  solution: |-
+    On \([0,1]\) take \(f_1\) to be the rational indicator and \(f_2=1-f_1\). Each has infimum zero on every cell, so their lower integrals sum to zero. The sum function has lower integral one.
+
+- number: 11
+  title: A finite exceptional set
+  problem: |-
+    Suppose bounded \(f\) on \([a,b]\) is zero except possibly at \(c_1,\ldots,c_n\). Prove \(L(f)=U(f)=0\).
+  hint: |-
+    How many closed cells can contain a single exception?
+  solution: |-
+    Write \(|f|\le M\). At most \(2n\) cells meet the exceptional set. Their total width is at most \(2n\|P\|\) and all other cells contribute zero. Each cell also contains a zero of \(f\). Therefore \(-2nM\|P\|\le L(f,P)\le0\le U(f,P)\le2nM\|P\|\). Take partitions with mesh tending to zero.
+
+- number: 12
+  title: The square function
+  problem: |-
+    For \(f(x)=x^2\) on \([0,1]\) find the lower and upper sums on the equal partition \(P_n\) into \(n\) cells. Prove both integrals equal \(1/3\).
+  hint: |-
+    Use \(\sum_{j=1}^m j^2=m(m+1)(2m+1)/6\).
+  solution: |-
+    Monotonicity puts minima at left endpoints and maxima at right endpoints. Thus \(L(f,P_n)=n^{-3}\sum_{j=0}^{n-1}j^2=(n-1)(2n-1)/(6n^2)\) and \(U(f,P_n)=n^{-3}\sum_{j=1}^n j^2=(n+1)(2n+1)/(6n^2)\). Both approach \(1/3\). Corollary 7.4.9 applies.
+
+- number: 13
+  title: Refining a successful partition
+  problem: |-
+    Suppose \(U(f,P_\varepsilon)-L(f,P_\varepsilon)<\varepsilon\). Verify the same strict inequality for any refinement \(P\).
+  hint: |-
+    Compare lower sums and upper sums separately.
+  solution: |-
+    Lemma 7.4.2 gives \(U(f,P)\le U(f,P_\varepsilon)\) and \(L(f,P)\ge L(f,P_\varepsilon)\). Subtracting yields \(U(f,P)-L(f,P)\le U(f,P_\varepsilon)-L(f,P_\varepsilon)<\varepsilon\).
+
+- number: 14
+  title: Two direct proofs of integrability
+  problem: |-
+    Apply the Darboux criterion on \([a,b]\) for (a) continuous \(f\) and (b) monotone \(f\).
+  hint: |-
+    For (a) use uniform continuity. For (b) bound the widths first and telescope.
+  solution: |-
+    (a) Compactness gives boundedness and uniform continuity. Choose \(\delta>0\) for function-value error \(\varepsilon/(b-a)\). Every partition of mesh below \(\delta\) has cell maxima and minima differing by less than that amount, so their weighted differences sum to less than \(\varepsilon\).
+    (b) A monotone function is bounded by its endpoint values. On \(n\) equal cells the gap is \(\frac{b-a}{n}\sum_i|f(x_i)-f(x_{i-1})|=(b-a)|f(b)-f(a)|/n\), tending to zero. Both conclusions follow from Theorem 7.4.8.
+
+- number: 15
+  title: Lipschitz control of the upper sum
+  problem: |-
+    Assume \(|f(x)-f(y)|\le K|x-y|\) on \([a,b]\). For \(n\) equal cells prove \(0\le U(f,P_n)-\int_a^b f\le K(b-a)^2/n\).
+  hint: |-
+    The integral lies between the two sums. Bound the oscillation on each cell.
+  solution: |-
+    The Lipschitz condition implies continuity and hence integrability. On each cell of width \(w=(b-a)/n\) the maximum and minimum differ by at most \(Kw\). Thus \(0\le U(f,P_n)-\int_a^b f\le U(f,P_n)-L(f,P_n)\le nKw^2=K(b-a)^2/n\).

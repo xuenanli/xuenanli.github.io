@@ -1,0 +1,120 @@
+- number: 1
+  title: Choosing a properly divergent subsequence
+  problem: |-
+    Prove that every unbounded real sequence has a subsequence tending to \(+\infty\) or to \(-\infty\).
+  hint: |-
+    Consider first a sequence unbounded above. Removing any finite initial segment preserves this property.
+  solution: |-
+    If \((x_n)\) is unbounded above, so is every tail. Otherwise a bound for that tail and the finitely many earlier terms would give a bound for the whole sequence.
+    Choose \(n_1\) with \(x_{n_1}>1\). Given \(n_k\), choose \(n_{k+1}>n_k\) with \(x_{n_{k+1}}>k+1\). Then \(x_{n_k}>k\), so \(x_{n_k}\to+\infty\).
+    If the sequence is unbounded below, apply the construction to \((-x_n)\) and change signs. The resulting \(x_{n_k}\) tend to \(-\infty\). At least one of the two cases holds.
+
+- number: 2
+  title: Quotients of properly divergent sequences
+  problem: |-
+    In each part find two properly divergent sequences \((x_n)\) and \((y_n)\) with \(y_n\ne0\) for every \(n\).
+    (a) Require \(x_n/y_n\) to have a real limit.
+    (b) Require \(x_n/y_n\) to diverge properly.
+  hint: |-
+    Use \(y_n=n\) in both parts and vary the power of \(n\) in the numerator.
+  solution: |-
+    (a) Take \(x_n=2n\) and \(y_n=n\). Both tend to \(+\infty\), while \(x_n/y_n=2\) for every \(n\).
+    (b) Take \(x_n=n^2\) and \(y_n=n\). Again both tend to \(+\infty\), and now \(x_n/y_n=n\to+\infty\).
+
+- number: 3
+  title: Reciprocals near zero
+  problem: |-
+    Assume \(x_n>0\) for every \(n\). Prove that \(x_n\to0\) exactly when \(1/x_n\to+\infty\).
+  hint: |-
+    For positive \(a\), translate \(1/x_n>a\) into an upper bound on \(x_n\). Treat \(a\le0\) separately.
+  solution: |-
+    Suppose \(x_n\to0\). If \(a>0\), eventually \(0<x_n<1/a\), hence \(1/x_n>a\). If \(a\le0\), every reciprocal exceeds \(a\). This proves \(1/x_n\to+\infty\).
+    Conversely, suppose \(1/x_n\to+\infty\). Given \(\varepsilon>0\), eventually \(1/x_n>1/\varepsilon\), so \(|x_n|=x_n<\varepsilon\). Thus \(x_n\to0\).
+
+- number: 4
+  title: Square roots and shifts
+  problem: |-
+    Show that each sequence tends to \(+\infty\).
+    (a) \(\sqrt n\).
+    (b) \(\sqrt{n+1}\).
+    (c) \(\sqrt{n-1}\).
+    (d) \(n/\sqrt{n+1}\).
+  hint: |-
+    For the first three parts choose an index using the square of the threshold. For (d), compare \(n+1\) with \(2n\).
+  solution: |-
+    Fix \(a\in\mathbb R\) and write \(A=\max\{a,0\}\).
+    (a) Choose \(K>A^2\). Then \(n\ge K\) gives \(\sqrt n>A\ge a\).
+    (b) The same cutoff works because \(\sqrt{n+1}\ge\sqrt n\).
+    (c) Choose \(K>A^2+1\). For \(n\ge K\), we have \(n-1>A^2\), hence \(\sqrt{n-1}>a\).
+    (d) Since \(n+1\le2n\), we have \(n/\sqrt{n+1}\ge\sqrt{n/2}\). Any \(K>2A^2\) works for this lower bound.
+
+- number: 5
+  title: Oscillation of a growing multiple of sine
+  problem: |-
+    Can \(x_n=n\sin n\) tend to \(+\infty\) or to \(-\infty\)? Angles are measured in radians.
+  hint: |-
+    Choose integers within \(1/2\) of successive maxima and minima of sine. The cosine of the displacement stays positive.
+  solution: |-
+    For each positive integer \(k\), let \(p_k\) and \(q_k\) be integers nearest to \(2k\pi+\pi/2\) and \(2k\pi+3\pi/2\), respectively. Both index sequences increase strictly because consecutive target angles in each family differ by \(2\pi\).
+    Each rounding error has magnitude at most \(1/2\). The angle addition identities give \(\sin p_k\ge\cos(1/2)>0\) and \(\sin q_k\le-\cos(1/2)<0\). Thus \(x_{p_k}\to+\infty\) and \(x_{q_k}\to-\infty\). Every tail contains terms of both signs, ruling out either direction of proper divergence.
+
+- number: 6
+  title: A product with a finite limit
+  problem: |-
+    Suppose \((x_n)\) is properly divergent and \(x_ny_n\to L\in\mathbb R\). Show that \(y_n\to0\).
+  hint: |-
+    Bound \(|x_ny_n|\) by a constant. In both directions of proper divergence, \(|x_n|\) eventually exceeds any prescribed positive threshold.
+  solution: |-
+    Choose \(M>0\) with \(|x_ny_n|\le M\) for all \(n\), using boundedness of convergent sequences. Since \(|x_n|\to+\infty\), given \(\varepsilon>0\) we have \(|x_n|>M/\varepsilon\) eventually. On that tail \(x_n\ne0\), and \(|y_n|\le M/|x_n|<\varepsilon\). This proves \(y_n\to0\).
+
+- number: 7
+  title: A ratio tending to zero
+  problem: |-
+    Let \(x_n,y_n>0\) and suppose \(x_n/y_n\to0\).
+    (a) Prove that \(x_n\to+\infty\) implies \(y_n\to+\infty\).
+    (b) Prove that boundedness of \((y_n)\) implies \(x_n\to0\).
+  hint: |-
+    In (a), compare the ratio with \(1\). In (b), write \(x_n\) as the product of the ratio and \(y_n\).
+  solution: |-
+    (a) Eventually \(x_n/y_n<1\), so \(x_n<y_n\). If \(x_n\to+\infty\), direct comparison gives \(y_n\to+\infty\).
+    (b) Choose \(M>0\) such that \(y_n\le M\). Then \(0<x_n=(x_n/y_n)y_n\le M(x_n/y_n)\to0\). The squeeze theorem gives \(x_n\to0\).
+
+- number: 8
+  title: Four sequences involving radicals
+  problem: |-
+    Classify each sequence. Give its real limit if it converges. Otherwise, decide whether it diverges properly.
+    (a) \(\sqrt{n^2+2}\).
+    (b) \(\dfrac{\sqrt n}{n^2+1}\).
+    (c) \(\dfrac{\sqrt{n^2+1}}{\sqrt n}\).
+    (d) \(\sin\sqrt n\).
+  hint: |-
+    Compare the first three sequences with powers of \(n\). In (d), choose an integer \(n\) near \(t^2\) so that \(\sqrt n\) is close to a selected angle \(t\).
+  solution: |-
+    (a) Since \(\sqrt{n^2+2}\ge n\), the sequence tends to \(+\infty\).
+    (b) The bounds \(0<\sqrt n/(n^2+1)\le n^{-3/2}\) give a limit of zero.
+    (c) We have \(\sqrt{n^2+1}/\sqrt n\ge n/\sqrt n=\sqrt n\), so the sequence tends to \(+\infty\).
+    (d) For \(t>1\), let \(N(t)=\lfloor t^2\rfloor\). Then
+    \[0\le t-\sqrt{N(t)}=\frac{t^2-N(t)}{t+\sqrt{N(t)}}<\frac1t.\]
+    Set \(t_k=2k\pi+\pi/2\) and \(u_k=2k\pi+3\pi/2\). In each family the squares increase by more than one per step, so the respective floors give strictly increasing indices. For large \(k\), each angular error is below \(1/2\). The sine values along \(N(t_k)\) are at least \(\cos(1/2)>0\), while those along \(N(u_k)\) are at most \(-\cos(1/2)\). These separated tails preclude convergence. Boundedness by \(1\) in absolute value precludes proper divergence.
+
+- number: 9
+  title: A ratio tending to positive infinity
+  problem: |-
+    Suppose \(x_n,y_n>0\) and \(x_n/y_n\to+\infty\).
+    (a) Prove that \(y_n\to+\infty\) implies \(x_n\to+\infty\).
+    (b) Prove that boundedness of \((x_n)\) implies \(y_n\to0\).
+  hint: |-
+    Take the reciprocal of the ratio and use Exercises 3 and 7.
+  solution: |-
+    By Exercise 3, \(y_n/x_n\to0\).
+    (a) Eventually \(y_n/x_n<1\), hence \(x_n>y_n\). If \(y_n\to+\infty\), comparison gives \(x_n\to+\infty\).
+    (b) Take \(M>0\) with \(x_n\le M\). Since \(0<y_n=x_n(y_n/x_n)\le M(y_n/x_n)\to0\), we obtain \(y_n\to0\).
+
+- number: 10
+  title: Positive asymptotic slope
+  problem: |-
+    Assume \(a_n/n\to L\) for some \(L>0\). Prove \(a_n\to+\infty\), allowing the first few terms to have either sign.
+  hint: |-
+    Use the tolerance \(L/2\) in the definition of convergence of the ratio.
+  solution: |-
+    There exists \(N\) such that \(a_n/n>L/2\) for \(n\ge N\). Hence \(a_n>(L/2)n\) on this tail. Given \(a\in\mathbb R\), choose \(K\ge N\) with \(K>2a/L\). Every \(n\ge K\) satisfies \(a_n>(L/2)n\ge(L/2)K>a\), proving the claim.

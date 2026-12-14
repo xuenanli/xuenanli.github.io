@@ -225,6 +225,269 @@ blockquote {
   }
 }
 
+.course h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.course dt,
+.course strong {
+  font-weight: 700;
+}
+
+// Match the links in the LaTeX.css lecture notes.
+.course {
+  --course-link-color: hsl(0, 100%, 33%);
+}
+
+html[data-theme='dark'] .course {
+  --course-link-color: hsl(0, 100%, 77%);
+}
+
+.course > p a,
+.course-textbook > p a,
+.course > ul a {
+  color: var(--course-link-color);
+  text-decoration: underline;
+  text-underline-offset: 0.17em;
+}
+
+.course-textbook {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.course-textbook > p {
+  margin: 0;
+}
+
+.course-textbook + #schedule {
+  scroll-margin-top: 10rem;
+}
+
+.course-sections {
+  position: relative;
+  margin-left: auto;
+  font-size: 0.9375rem;
+}
+
+.course-sections summary {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 0.2rem;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.course-sections summary::-webkit-details-marker {
+  display: none;
+}
+
+.course-sections summary::after {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-0.1rem) rotate(45deg);
+}
+
+.course-sections[open] summary::after {
+  transform: translateY(0.1rem) rotate(225deg);
+}
+
+.course-sections nav {
+  position: absolute;
+  box-sizing: border-box;
+  z-index: 5;
+  top: 100%;
+  right: 0;
+  width: calc(100vw - 2rem);
+  max-width: 28rem;
+  max-height: 50vh;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-snap-type: y proximity;
+  padding: 0 0.35rem;
+  border: 1px dashed var(--global-text-color);
+  background: var(--global-bg-color);
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
+}
+
+.course-sections.open-above nav {
+  top: auto;
+  bottom: 100%;
+}
+
+html.transition .course-sections nav {
+  transition-property: color, background-color, border-color !important;
+}
+
+.course-sections a {
+  display: grid;
+  scroll-snap-align: start;
+  grid-template-columns: 2.5rem 1fr;
+  padding: 0.4rem 0.5rem;
+  line-height: 1.4;
+  color: var(--global-text-color);
+}
+
+/* Reserve two lines per section on narrow screens. */
+@media (max-width: 30rem) {
+  .course-sections a {
+    align-items: center;
+    min-height: 3em;
+    padding-block: 0.2em;
+    line-height: 1.3;
+  }
+}
+
+.course-sections[open] summary,
+.course-sections a strong,
+.course-sections a:hover,
+.course-sections a:focus-visible {
+  color: var(--course-link-color);
+}
+
+.course-schedule {
+  width: 100%;
+  min-width: 34rem;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+
+.course-schedule .week-column {
+  width: 3.1rem;
+}
+
+.course-schedule .date-column {
+  width: 3.75rem;
+}
+
+.course-schedule .materials-column {
+  width: 23%;
+}
+
+.course-schedule .assignments-column {
+  width: 19%;
+}
+
+.course-schedule .quizzes-column {
+  width: 12%;
+}
+
+.course-schedule th,
+.course-schedule td {
+  padding: 0.625rem 0.3rem;
+  border-top: 1px solid var(--global-divider-color);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.course-schedule abbr[title] {
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: inherit;
+}
+
+.course .quiz-date,
+.course .exam-date {
+  font-weight: 700;
+}
+
+.course .quiz-date {
+  color: #195bb0;
+}
+
+html[data-theme='dark'] .course .quiz-date {
+  color: #93c5ff;
+}
+
+.course-schedule th[scope="rowgroup"] {
+  vertical-align: middle;
+  font-weight: inherit;
+}
+
+.course-schedule tbody tr:not(:last-child) td {
+  padding-bottom: 0.15rem;
+}
+
+.course-schedule tbody tr + tr td {
+  padding-top: 0.15rem;
+}
+
+.course-schedule tbody tr + tr .materials-cell ~ td {
+  border-top: 0;
+}
+
+.course-schedule ul {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.course-schedule a {
+  color: #b000b0;
+}
+
+html[data-theme='dark'] .course-schedule a {
+  color: #f398ed;
+}
+
+.course-schedule tbody:hover,
+.course-schedule tbody:focus-within {
+  background-color: rgba(170, 0, 160, 0.07);
+}
+
+.course-schedule #spring-break {
+  background-color: #eaf5ec;
+  color: #216334;
+  scroll-margin-top: 5rem;
+}
+
+.course-schedule #spring-break td,
+.course-schedule #final-exam td {
+  text-align: center;
+  font-weight: 700;
+}
+
+html[data-theme='dark'] .course-schedule #spring-break {
+  background-color: #183526;
+  color: #a4deb2;
+}
+
+.course-schedule #final-exam {
+  background-color: #efe5fa;
+}
+
+html[data-theme='dark'] .course-schedule #final-exam {
+  background-color: #392347;
+}
+
+.course-schedule .exam-topic {
+  font-weight: 700;
+}
+
+.course-schedule #final-exam,
+.course .exam-date,
+.course-schedule .exam-topic {
+  color: #542478;
+}
+
+html[data-theme='dark'] .course-schedule #final-exam,
+html[data-theme='dark'] .course .exam-date,
+html[data-theme='dark'] .course-schedule .exam-topic {
+  color: #ebceff;
+}
+
 .publication-section-title {
   font-size: 1.35rem;
   font-weight: 500;

@@ -1,0 +1,237 @@
+- number: 1
+  title: A cycle of derivatives
+  problem: |-
+    If \(f(x)=\cos(ax)\) with \(a\ne0\), find \(f^{(n)}(x)\) for all positive integers \(n\).
+  hint: |-
+    Each differentiation multiplies by \(a\) and shifts the phase by a quarter turn.
+  solution: |-
+    We have \(f^{(n)}(x)=a^n\cos(ax+n\pi/2)\). The formula holds at \(n=0\). Differentiation multiplies by \(a\) and replaces cosine by negative sine. Since \(-\sin u=\cos(u+\pi/2)\), the formula follows by induction.
+
+- number: 2
+  title: A third derivative that fails at the origin
+  problem: |-
+    Let \(g(x)=|x^3|\). Compute \(g'\) and \(g''\) everywhere and \(g'''\) off zero. Prove \(g'''(0)\) does not exist.
+  hint: |-
+    Use \(x^3\) on the positive side and \(-x^3\) on the negative side. Verify the derivatives at zero by limits.
+  solution: |-
+    Off zero, \(g'(x)=3x|x|\) and \(g''(x)=6|x|\). At zero the first quotient \(|h|^3/h\) tends to zero and the next quotient \(3h|h|/h\) also tends to zero. Both formulas therefore hold everywhere. The third derivative is \(6\) for \(x>0\) and \(-6\) for \(x<0\). The two one-sided limits of \(6|h|/h\) differ, ruling out \(g'''(0)\).
+
+- number: 3
+  title: Leibniz’s formula
+  problem: |-
+    Assuming the requisite derivatives exist, use induction to prove \((fg)^{(n)}=\sum_{k=0}^n\binom nk f^{(n-k)}g^{(k)}\).
+  hint: |-
+    Apply the product rule once to each term, keeping its two contributions separate. Shift the index in the terms where \(g\) receives the extra derivative.
+  solution: |-
+    For \(n=1\) this is the product rule. Suppose the formula holds at \(n\). Differentiation contributes \(\binom nk f^{(n+1-k)}g^{(k)}\) and \(\binom nk f^{(n-k)}g^{(k+1)}\) from index \(k\). Replace \(k+1\) by \(j\) in the second sum. For \(1\le j\le n\), the coefficient of \(f^{(n+1-j)}g^{(j)}\) becomes \(\binom nj+\binom n{j-1}=\binom{n+1}j\). The two end terms have coefficient \(1\), completing the induction.
+
+- number: 4
+  title: Bounding a square root
+  problem: |-
+    For \(x>0\) show that \(1+x/2-x^2/8\le\sqrt{1+x}\le1+x/2\).
+  hint: |-
+    Use the first-order Taylor formula at zero and bound the second derivative between two negative numbers.
+  solution: |-
+    For \(f(t)=\sqrt{1+t}\), \(f''(t)=-1/[4(1+t)^{3/2}]\). Taylor’s Theorem gives \(\sqrt{1+x}=1+x/2-x^2/[8(1+c)^{3/2}]\) for \(0<c<x\). The subtracted amount lies strictly between zero and \(x^2/8\), proving both bounds.
+
+- number: 5
+  title: Choosing the center of an error interval
+  problem: |-
+    Use Exercise 4 to approximate \(\sqrt{1.2}\) and \(\sqrt2\). What is the best guaranteed absolute accuracy from those two bounds alone?
+  hint: |-
+    If only an interval is known, its midpoint minimizes the larger distance to the two endpoints.
+  solution: |-
+    At \(x=0.2\) the interval is \([1.095,1.1]\), so \(1.0975\) has error at most \(0.0025\). At \(x=1\) the interval is \([1.375,1.5]\), so \(1.4375\) has error at most \(0.0625\). No estimate can be closer than half the interval width to both endpoints, making these the best guarantees from this information.
+
+- number: 6
+  title: Improving the square root estimates
+  problem: |-
+    Use the order two Taylor formula to improve the approximations of \(\sqrt{1.2}\) and \(\sqrt2\).
+  hint: |-
+    The cubic remainder has a known sign. Use both ends of its range.
+  solution: |-
+    At zero \(P_2(x)=1+x/2-x^2/8\). Since \(f'''(t)=3/[8(1+t)^{5/2}]\), the error is \(x^3/[16(1+c)^{5/2}]\) with \(0<c<x\), strictly between zero and \(x^3/16\).
+    For \(x=0.2\) this gives \(1.095<\sqrt{1.2}<1.0955\), so \(1.09525\) has error below \(0.00025\). For \(x=1\) we get \(1.375<\sqrt2<1.4375\), so \(1.40625\) has error below \(0.03125\).
+
+- number: 7
+  title: A cube root error bound
+  problem: |-
+    For \(x>0\) prove \(|(1+x)^{1/3}-(1+x/3-x^2/9)|\le5x^3/81\). Use it for \(\sqrt[3]{1.2}\) and \(\sqrt[3]2\).
+  hint: |-
+    Identify the sign of the third derivative of \((1+x)^{1/3}\) and its largest value on \([0,x]\).
+  solution: |-
+    The third derivative is \(10/[27(1+t)^{8/3}]\). Taylor’s Theorem gives \(R_2(x)=5x^3/[81(1+c)^{8/3}]\) for \(0<c<x\), so \(0<R_2(x)<5x^3/81\). For \(x=1/5\) the estimate is \(239/225\approx1.062222\) with error below \(1/2025\). At \(x=1\) it is \(11/9\approx1.222222\) with error below \(5/81\).
+
+- number: 8
+  title: Exponential remainders
+  problem: |-
+    For fixed real \(x_0,x\), prove that the order \(n\) Taylor remainder of \(e^x\) centered at \(x_0\) tends to zero as \(n\to\infty\).
+  hint: |-
+    Bound all derivatives on the interval by the same constant. Compare consecutive terms in the resulting bound.
+  solution: |-
+    Put \(d=|x-x_0|\) and \(M=e^{\max\{x,x_0\}}\). Taylor’s Theorem gives \(|R_n(x)|\le M d^{n+1}/(n+1)!\). For \(d=0\) every error is zero. Otherwise each successive bound is the previous one times \(d/(n+2)\), eventually at most \(1/2\). The bounds tend to zero by comparison with a geometric sequence.
+
+- number: 9
+  title: Sine remainders
+  problem: |-
+    For any fixed real \(x_0,x\), show that the Taylor remainders for \(\sin x\) at center \(x_0\) tend to zero.
+  hint: |-
+    What bound applies to every derivative of sine?
+  solution: |-
+    Each derivative equals a signed sine or cosine, so \(|R_n(x)|\le|x-x_0|^{n+1}/(n+1)!\). This is zero at the center. Elsewhere the ratio of successive bounds is \(|x-x_0|/(n+2)\), eventually at most \(1/2\), so the errors tend to zero.
+
+- number: 10
+  title: Every Taylor coefficient vanishes
+  problem: |-
+    Define \(h(0)=0\) and \(h(x)=e^{-1/x^2}\) for \(x\ne0\). Prove \(h^{(n)}(0)=0\) for every positive integer \(n\). Show that for any fixed \(x\ne0\) the remainders about zero do not tend to zero.
+  hint: |-
+    First show \(|x|^{-k}h(x)\to0\) for every integer \(k\ge0\). Off zero, seek derivatives of the form \(P_n(1/x)h(x)\).
+  solution: |-
+    With \(t=1/x^2\to\infty\), we have \(|x|^{-k}h(x)=t^{k/2}e^{-t}\to0\). Indeed choose an integer \(m>k/2\) and use \(e^t\ge t^m/m!\) for \(t>0\) from Taylor’s formula with positive remainder.
+    Start with \(P_0=1\) and \(h(0)=0\). If \(h^{(n)}(0)=0\) and \(h^{(n)}(x)=P_n(1/x)h(x)\) off zero, then its quotient at zero is \(P_n(1/x)h(x)/x\to0\) by the preceding estimate term by term. Thus \(h^{(n+1)}(0)=0\). Off zero the product rule yields the polynomial \(P_{n+1}(u)=-u^2P_n'(u)+2u^3P_n(u)\). This completes induction.
+    Every Taylor polynomial at zero is identically zero. Consequently \(R_n(x)=h(x)>0\) at each fixed nonzero \(x\), independently of \(n\).
+
+- number: 11
+  title: Approximating the logarithm
+  problem: |-
+    For \(S_n(x)=\sum_{j=1}^n(-1)^{j-1}x^j/j\), establish \(|\ln(1+x)-S_n(x)|<x^{n+1}/(n+1)\) on \(0<x\le1\) and check the endpoint \(x=0\). Use the estimate to approximate \(\ln1.5\) with errors below \(0.01\) and \(0.001\).
+  hint: |-
+    Evaluate the derivative of order \(n+1\) between \(0\) and \(x\). At \(x=1/2\) test the first term left out.
+  solution: |-
+    The absolute remainder equals \(x^{n+1}/[(n+1)(1+c)^{n+1}]\) for \(0<c<x\), strictly below the proposed bound. At zero both sides vanish, so the strict inequality in the printed exercise needs equality there.
+    At \(x=1/2\), \(S_4=0.40104166\ldots\) has error below \(1/160=0.00625\). Also \(S_7=0.40580357\ldots\) has error below \(1/2048<0.000489\). Thus \(0.40104\) and \(0.405804\), respectively, meet the two tolerances even allowing for rounding.
+
+- number: 12
+  title: A uniform polynomial approximation to sine
+  problem: |-
+    For \(|x|\le1\), prove \(|\sin x-(x-x^3/6+x^5/120)|<1/5040\) and hence that the error is below \(0.001\).
+  hint: |-
+    Treat the displayed polynomial as the order six Taylor polynomial. To get strict inequality check \(|x|=1\).
+  solution: |-
+    The sixth derivative vanishes at zero, so the order six polynomial is the given one. For \(x\ne0\), the seventh derivative gives error \(|\cos c|\,|x|^7/7!\) for \(c\) strictly between \(0\) and \(x\). Since \(0<|c|<1\), \(|\cos c|<1\). The error is therefore below \(1/5040<0.001\), and at zero it vanishes.
+
+- number: 13
+  title: Seven decimals of Euler’s number
+  problem: |-
+    Compute \(e\) correctly rounded to seven decimal places with a certified error.
+  hint: |-
+    Use the positive remainder and \(e^c<3\) between zero and one. Check that the whole resulting interval rounds to one value.
+  solution: |-
+    The sum \(P_{11}(1)=\sum_{k=0}^{11}1/k!=2.718281826198\ldots\) satisfies \(0<e-P_{11}(1)<3/12!<0.0000000063\). Thus \(2.718281826<e<2.718281833\). Both bounds round to \(2.7182818\).
+
+- number: 14
+  title: Testing zero for a relative extremum
+  problem: |-
+    Classify zero as a relative maximum, a relative minimum or neither.
+    (a) \(x^3+2\).
+    (b) \(\sin x-x\).
+    (c) \(\sin x+x^3/6\).
+    (d) \(\cos x-1+x^2/2\).
+  hint: |-
+    Look at the first nonconstant term that survives cancellation in the expansion at zero.
+  solution: |-
+    (a) The first nonzero derivative of positive order is the third, equal to \(6\). The order is odd, so neither extremum occurs.
+    (b) The first surviving term is \(-x^3/6\), giving neither extremum.
+    (c) The first derivative at zero is \(1\), so Theorem 6.2.1 rules out an extremum.
+    (d) The quadratic terms cancel and the first surviving term is \(x^4/24\). The fourth derivative is positive at zero, giving a strict relative minimum.
+
+- number: 15
+  title: A chord with a third intersection
+  problem: |-
+    Suppose \(f\) is continuous on \([a,b]\) and twice differentiable on \((a,b)\). If the chord joining the endpoint values intersects the graph also at an interior point \(x_0\), prove \(f''(c)=0\) for some \(c\in(a,b)\).
+  hint: |-
+    Subtract the affine function defining the chord. Count its difference function’s zeros.
+  solution: |-
+    Let \(\ell\) be the chord line and \(H=f-\ell\). Then \(H(a)=H(x_0)=H(b)=0\). Rolle’s Theorem gives \(u\in(a,x_0)\) and \(v\in(x_0,b)\) with \(H'(u)=H'(v)=0\). Since \(H'\) is differentiable throughout \((a,b)\), apply Rolle’s Theorem to \(H'\) on \([u,v]\) to get \(0=H''(c)=f''(c)\).
+
+- number: 16
+  title: A symmetric second difference
+  problem: |-
+    Let \(f\) be differentiable on an open interval and suppose \(f''(a)\) exists at an interior point. Prove \([f(a+h)-2f(a)+f(a-h)]/h^2\to f''(a)\) as \(h\to0\). Find a differentiable function for which this limit exists but \(f''(a)\) does not.
+  hint: |-
+    Differentiate numerator and denominator with respect to \(h\). For the converse look at an odd function centered at zero.
+  solution: |-
+    Both numerator and denominator tend to zero. For \(h\ne0\) the derivative ratio is \([f'(a+h)-f'(a-h)]/(2h)\). It equals the average of \([f'(a+h)-f'(a)]/h\) and \([f'(a-h)-f'(a)]/(-h)\), both tending to \(f''(a)\). L’Hospital’s Rule I proves the identity without assuming continuity of \(f''\).
+    Take \(f(x)=x|x|\) at \(a=0\). Oddness makes the symmetric quotient zero, but \(f'(x)=2|x|\) has a corner at zero, so \(f''(0)\) fails to exist.
+
+- number: 17
+  title: A supporting tangent
+  problem: |-
+    Assume \(f''\ge0\) on an open interval \(I\). For any \(c\in I\) prove \(f(x)\ge f(c)+f'(c)(x-c)\) for every \(x\in I\).
+  hint: |-
+    The difference from the tangent is a Taylor remainder.
+  solution: |-
+    Equality holds for \(x=c\). Otherwise the order one Taylor formula gives a point \(u\) strictly between \(c\) and \(x\) such that \(f(x)-f(c)-f'(c)(x-c)=f''(u)(x-c)^2/2\ge0\). The differentiability of \(f'\) gives the continuity needed on the segment.
+
+- number: 18
+  title: A ratio after common vanishing
+  problem: |-
+    Suppose \(f^{(n)}\) and \(g^{(n)}\) exist and are continuous on an interval containing \(c\). Assume \(f^{(k)}(c)=g^{(k)}(c)=0\) for \(0\le k<n\) and \(g^{(n)}(c)\ne0\). Prove \(\lim_{x\to c} f(x)/g(x)=f^{(n)}(c)/g^{(n)}(c)\) within the interval.
+  hint: |-
+    Expand each function through order \(n-1\). The intermediate points in the two remainders may differ.
+  solution: |-
+    For \(x\ne c\), Taylor’s Theorem gives \(f(x)=f^{(n)}(u_x)(x-c)^n/n!\) and \(g(x)=g^{(n)}(v_x)(x-c)^n/n!\), where both intermediate points lie between \(c\) and \(x\). For \(n=1\) these formulas are the Mean Value Theorem. Both points tend to \(c\), so continuity and \(g^{(n)}(c)\ne0\) make \(g(x)\) nonzero near \(c\) off the point itself. Cancel the common factor and pass to the limit.
+
+- number: 19
+  title: A cubic with a quadratic error bound
+  problem: |-
+    For \(f(x)=x^3-2x-5\), locate a zero \(r\) in \([2,2.2]\). With \(x_1=2\), prove Newton’s iterates satisfy \(|x_{n+1}-r|\le0.7|x_n-r|^2\) and verify six-place accuracy for \(x_4\).
+  hint: |-
+    Bound \(f'\) below and \(f''\) above on the interval. Check where the first step lands and use convexity to keep later iterates inside.
+  solution: |-
+    We have \(f(2)=-1\), \(f(2.1)=0.061>0\) and \(f'\ge10\) on \([2,2.2]\). Thus \(2<r<2.1\) uniquely. Also \(0<f''(x)=6x\le13.2\), so Taylor’s estimate gives \(|N(x)-r|\le(13.2/20)|x-r|^2\le0.7|x-r|^2\) for \(N(x)=x-f(x)/f'(x)\). The positive remainder gives \(N(x)\ge r\). Since \(x_2=2.1\) and \(N(x)\le x\) for \(x\ge r\) in the interval, all later iterates stay inside.
+    From \(|x_1-r|<0.2\) the successive bounds are \(0.028\), \(0.0005488\) and less than \(2.11\cdot10^{-7}\). The computed values are \(x_3\approx2.0945681211\) and \(x_4\approx2.0945514817\). Since \(r\le x_4\) and the error is below \(2.11\cdot10^{-7}\), both round to \(2.094551\).
+
+- number: 20
+  title: Two zeros of a quartic
+  problem: |-
+    Approximate all real roots of \(g(x)=x^4-x-3\).
+  hint: |-
+    Count roots from the sign change of \(g'(x)=4x^3-1\). Use separate starting points for the negative and positive roots.
+  solution: |-
+    The derivative changes from negative to positive only at \(4^{-1/3}\). Since \(g(-2)>0\), \(g(0)<0\) and \(g(2)>0\), there are exactly two roots. Use \(N(x)=x-(x^4-x-3)/(4x^3-1)\).
+    From \(-1\) the next values are \(-1.2,-1.165419616,-1.164037269,-1.164035140\) approximately. From \(1.5\) they are \(1.455,1.452633191,1.452626879\) approximately. Direct substitution gives opposite signs at the endpoints of \((-1.16403515,-1.16403514)\) and of \((1.45262687,1.45262688)\). Thus the roots are approximately \(-1.164035\) and \(1.452627\).
+
+- number: 21
+  title: Sensitivity to the starting point
+  problem: |-
+    Approximate all real zeros of \(h(x)=x^3-x-1\). Compare Newton’s Method from (a) \(x_1=2\), (b) \(x_1=0\) and (c) \(x_1=-2\). Explain the observed behavior.
+  hint: |-
+    Evaluate \(h\) at both critical points. Watch what happens when an iterate approaches a zero of \(3x^2-1\). Retain extra precision.
+  solution: |-
+    The local maximum at \(-1/\sqrt3\) has value \(2/(3\sqrt3)-1<0\). The local minimum is also negative. Since \(h(1)<0<h(2)\), there is just one real root. Opposite signs at \(1.32471795\) and \(1.32471796\) locate it near \(1.324717957\). The iteration is \(N(x)=(2x^3+1)/(3x^2-1)\).
+    (a) Starting at \(2\) gives approximately \(1.545455,1.359615,1.325801,1.324719,1.324718\). On \([r,2]\) the function is increasing and convex, so these steps decrease toward the root \(r\).
+    (b) The first steps are \(0,-1,-1/2,-3\). After several changes of direction, \(x_{15}\approx0.74249\) and \(x_{16}\approx2.78130\). By \(x_{22}\) the value is about \(1.324717957\).
+    (c) Starting at \(-2\) gives \(-15/11\) next and \(x_{10}\approx-6.61127\). With extra precision \(x_{62}\approx1.07809\), \(x_{63}\approx1.40985\) and \(x_{67}\approx1.324717957\). Near \(\pm1/\sqrt3\) a small denominator produces large steps and amplifies rounding errors. The long sequence can vary with precision. Once above \(r\), convexity and positive slope keep the iterates between \(r\) and the current point, and the limit solves \(h(x)=0\).
+
+- number: 22
+  title: A logarithmic equation
+  problem: |-
+    Use Newton’s Method to approximate both solutions of \(\ln x=x-2\). What happens from \(x_1=1/2\)?
+  hint: |-
+    For \(F(x)=\ln x-x+2\), check both the sign of \(F'\) and the domain of the next iterate.
+  solution: |-
+    The function increases on \((0,1]\) and decreases on \([1,\infty)\), with \(F(1)=1\) and limit \(-\infty\) at both ends of the positive half-line. Thus it has two roots. The iteration is \(N(x)=x-(\ln x-x+2)/(1/x-1)\).
+    From \(0.1\) we get approximately \(0.144732,0.157864,0.158592,0.15859434\). From \(3\) we get \(3.147918,3.14619344,3.14619322\). Substitution gives sign changes on \((0.1585943,0.1585944)\) and \((3.1461932,3.1461933)\), certifying the approximations \(0.158594\) and \(3.146193\).
+    At \(1/2\) the derivative is \(1\), so \(x_2=\ln2-1<0\). This point lies outside the logarithm’s domain and the real iteration stops.
+
+- number: 23
+  title: Two starts for one cubic
+  problem: |-
+    Use Newton’s Method on \(f(x)=8x^3-8x^2+1\) to approximate the two roots in \([0,1]\). Compare (a) \(x_1=1/8\) and (b) \(x_1=1/4\). Explain why the starting points lead to different results.
+  hint: |-
+    The denominator \(8x(3x-2)\) can be small near \(2/3\). Compute the first steps exactly and factor \(f\) to check the answers.
+  solution: |-
+    The factorization \((2x-1)(4x^2-2x-1)\) gives the two roots \(1/2\) and \((1+\sqrt5)/4\approx0.809016994\). The Newton step is \(x-f(x)/[8x(3x-2)]\).
+    (a) From \(1/8\) we get \(x_2=35/52\), just above \(2/3\). The small positive derivative and negative function value send \(x_3\) to about \(2.458242\). The function is increasing and convex above the larger root, so subsequent iterates decrease toward it. For example \(x_8\approx0.834850\) and \(x_{12}\approx0.809016994\).
+    (b) At \(1/4\) the value is \(5/8\) and the slope is \(-5/2\). Thus \(x_2=1/4+1/4=1/2\), exactly the smaller root.
+
+- number: 24
+  title: The fixed point of cosine
+  problem: |-
+    Solve \(x=\cos x\) to six decimal places.
+  hint: |-
+    All possible roots lie in \([-1,1]\). Once a positive root is located, bound its distance from an estimate using \(1+\sin x\).
+  solution: |-
+    A solution must satisfy \(|x|\le1\) and then \(\cos x>0\), so it lies in \((0,1]\). For \(F(x)=x-\cos x\) we have \(F(0)<0<F(1)\) and \(F'(x)=1+\sin x\ge1\) on \([0,1]\). Thus the solution is unique.
+    Starting at \(1\), the step \(x-(x-\cos x)/(1+\sin x)\) gives \(0.750363868,0.739112891,0.739085133\) approximately. For \(s=0.739085133\), substitution gives \(|F(s)|<10^{-9}\), verifiable by using the order twelve cosine polynomial with error at most \(1/13!\). The Mean Value Theorem gives \(|s-r|\le|F(s)|\) for the root \(r\). Therefore \(r\) rounds to \(0.739085\).

@@ -1,0 +1,285 @@
+- number: 1
+  title: Four quotients
+  problem: |-
+    Decide whether each sequence converges. Prove each conclusion and give the limit when it exists.
+    (a) \(x_n=\dfrac{n}{n+1}\).
+    (b) \(x_n=\dfrac{(-1)^n n}{n+1}\).
+    (c) \(x_n=\dfrac{n^2}{n+1}\).
+    (d) \(x_n=\dfrac{2n^2+3}{n^2+1}\).
+  hint: |-
+    Divide through by the highest power of \(n\) in the denominator. In (b), consider what multiplication by \(1+1/n\) would imply if \(x_n\) converged.
+  solution: |-
+    (a) The quotient \(1/(1+1/n)\) tends to \(1\) since the denominator tends to \(1\).
+    (b) If \(x_n\) converged, so would \(x_n(1+1/n)=(-1)^n\) by the product rule. Example 3.2.8(b) rules this out.
+    (c) Since \(n+1\le2n\), we have \(x_n\ge n/2\). The sequence is unbounded and therefore diverges.
+    (d) Dividing by \(n^2\) gives \((2+3/n^2)/(1+1/n^2)\to 2/1=2\).
+
+- number: 2
+  title: Cancellation of divergent sequences
+  problem: |-
+    Give examples of two divergent real sequences \((x_n)\) and \((y_n)\) for which
+    (a) \(x_n+y_n\) converges,
+    (b) \(x_ny_n\) converges.
+    The two parts may use different pairs.
+  hint: |-
+    Try opposite terms for the sum and two alternating sequences for the product.
+  solution: |-
+    (a) Take \(x_n=n\) and \(y_n=-n\). Both sequences are unbounded, and their sum is constantly \(0\).
+    (b) Take \(x_n=(-1)^n\) and \(y_n=(-1)^{n+1}\). Each alternates between \(-1\) and \(1\), and their product is constantly \(-1\).
+
+- number: 3
+  title: Recovering a summand
+  problem: |-
+    Assume that \(x_n\) and \(x_n+y_n\) both converge. Prove convergence of \(y_n\) and express its limit using the given limits.
+  hint: |-
+    Subtract the known summand from the sum at each index.
+  solution: |-
+    Write \(x_n\to x\) and \(s_n=x_n+y_n\to s\). The identity \(y_n=s_n-x_n\) and the difference rule give \(y_n\to s-x\).
+
+- number: 4
+  title: Recovering a factor
+  problem: |-
+    Suppose \(x_n\to x\ne0\) and the product \(x_ny_n\) converges. Prove that \(y_n\) converges, allowing for the possibility that some initial \(x_n\) vanish.
+  hint: |-
+    Use the tolerance \(|x|/2\) to find a tail on which division by \(x_n\) is valid.
+  solution: |-
+    Put \(p_n=x_ny_n\) and \(p=\lim p_n\). Eventually \(|x_n-x|<|x|/2\), so \(|x_n|\ge |x|-|x_n-x|>|x|/2\). On this tail the quotient rule gives \(y_n=p_n/x_n\to p/x\). The full sequence has the same limit as its tail.
+
+- number: 5
+  title: Divergence by unboundedness
+  problem: |-
+    Prove that neither of these sequences has a finite limit.
+    (a) \(x_n=2^n\).
+    (b) \(y_n=(-1)^n n^2\).
+  hint: |-
+    Compare the absolute values with \(n\). Bernoulli’s inequality gives a linear lower bound for \(2^n\).
+  solution: |-
+    (a) Bernoulli’s inequality gives \(2^n=(1+1)^n\ge1+n\).
+    (b) We have \(|y_n|=n^2\ge n\).
+    In each case the absolute values exceed any proposed bound for sufficiently large \(n\). Theorem 3.2.2 rules out convergence.
+
+- number: 6
+  title: Powers, signs, and roots
+  problem: |-
+    Find the limit of each sequence.
+    (a) \((2+1/n)^2\).
+    (b) \(\dfrac{(-1)^n}{n+2}\).
+    (c) \(\dfrac{\sqrt n-1}{\sqrt n+1}\).
+    (d) \(\dfrac{n+1}{n\sqrt n}\).
+  hint: |-
+    Bound the absolute value in (b). In (c) and (d), use \(1/\sqrt n=\sqrt{1/n}\).
+  solution: |-
+    (a) The base tends to \(2\), so the fixed square tends to \(4\).
+    (b) The absolute value is \(1/(n+2)\le1/n\), so the sequence tends to \(0\).
+    (c) Since \(1/\sqrt n=\sqrt{1/n}\to0\), division by \(\sqrt n\) gives \((1-1/\sqrt n)/(1+1/\sqrt n)\to1\).
+    (d) The expression equals \((1+1/n)/\sqrt n\). The two factors \(1+1/n\) and \(1/\sqrt n\) tend to \(1\) and \(0\), respectively. The limit is \(0\).
+
+- number: 7
+  title: A bounded factor times a vanishing factor
+  problem: |-
+    Suppose \(a_n\to0\) and \((b_n)\) is bounded. Prove \(a_nb_n\to0\). Which hypothesis of the product rule is missing?
+  hint: |-
+    Choose one \(M>0\) with \(|b_n|\le M\) for all \(n\) and estimate \(|a_nb_n|\).
+  solution: |-
+    Boundedness alone allows \(b_n=(-1)^n\), so convergence of the second factor is unknown. For a bound \(M>0\) we have \(0\le |a_nb_n|\le M|a_n|\to0\). The squeeze theorem gives \(|a_nb_n-0|\to0\), as required.
+
+- number: 8
+  title: A varying exponent
+  problem: |-
+    Why does the rule \(x_n^k\to x^k\) for \(x_n\to x\) fail to settle the limit of \((1+1/n)^n\)?
+  hint: |-
+    Compare the number of factors in the product at two different indices.
+  solution: |-
+    The rule assumes a single positive integer \(k\) independent of \(n\). Here the product contains \(n\) factors at index \(n\), so the rule does not apply. In fact, Bernoulli’s inequality gives \((1+1/n)^n\ge1+n(1/n)=2\) for every \(n\). Substituting the limiting base \(1\) would therefore give an impossible answer.
+
+- number: 9
+  title: Scaling a difference of square roots
+  problem: |-
+    Set \(y_n=\sqrt{n+1}-\sqrt n\). Prove that \(\sqrt n\,y_n\) converges and determine its limit.
+  hint: |-
+    Rationalize the difference before dividing by \(\sqrt n\).
+  solution: |-
+    Multiplication by the conjugate gives \(y_n=1/(\sqrt{n+1}+\sqrt n)\). Hence
+    \[\sqrt n\,y_n=\frac1{\sqrt{1+1/n}+1}\longrightarrow\frac1{1+1}=\frac12.\]
+    The square root rule applies because \(1+1/n\) is positive, and the limiting denominator is \(2\).
+
+- number: 10
+  title: Cancellation under a radical
+  problem: |-
+    Evaluate the limits of
+    (a) \(\sqrt{4n^2+n}-2n\),
+    (b) \(\sqrt{n^2+5n}-n\).
+  hint: |-
+    Multiply each difference by its conjugate divided by itself. Then remove a common factor \(n\).
+  solution: |-
+    (a) The difference of squares in the numerator is \(n\). Thus
+    \[\frac{n}{\sqrt{4n^2+n}+2n}=\frac1{\sqrt{4+1/n}+2}\longrightarrow\frac14.\]
+    (b) This time the numerator is \(5n\), so
+    \[\frac{5n}{\sqrt{n^2+5n}+n}=\frac5{\sqrt{1+5/n}+1}\longrightarrow\frac52.\]
+
+- number: 11
+  title: Two exponents tending to zero
+  problem: |-
+    Determine the limits of
+    (a) \((3\sqrt n)^{1/(2n)}\),
+    (b) \((n+1)^{1/\ln(n+1)}\).
+  hint: |-
+    In (a), express the terms using \(3^{1/n}\) and \(n^{1/n}\). In (b), take the natural logarithm of each entire term.
+  solution: |-
+    (a) The expression equals \(\sqrt{3^{1/n}}\sqrt{\sqrt{n^{1/n}}}\). By Examples 3.1.11(c)–(d), both \(3^{1/n}\) and \(n^{1/n}\) tend to \(1\). The square root and product rules give the limit \(1\).
+    (b) The logarithm of every term equals \(\ln(n+1)/\ln(n+1)=1\). Thus each term equals \(e\), and the limit is \(e\).
+
+- number: 12
+  title: Consecutive sums of powers
+  problem: |-
+    For \(0<a<b\), find the limit of \(\dfrac{a^{n+1}+b^{n+1}}{a^n+b^n}\).
+  hint: |-
+    Divide all four terms by \(b^n\) and compare \(a/b\) with \(1\).
+  solution: |-
+    Set \(r=a/b\). Since \(0<r<1\), Example 3.1.11(b) gives \(r^n\to0\). The quotient becomes
+    \[\frac{ar^n+b}{r^n+1}\longrightarrow\frac{0+b}{0+1}=b.\]
+
+- number: 13
+  title: A shifted geometric mean
+  problem: |-
+    Let \(a,b>0\). Prove that \(\sqrt{(n+a)(n+b)}-n\to(a+b)/2\).
+  hint: |-
+    What remains after subtracting \(n^2\) from \((n+a)(n+b)\)?
+  solution: |-
+    The difference of squares equals \(n(a+b)+ab\). Rationalizing and dividing through by \(n\) gives
+    \[\sqrt{(n+a)(n+b)}-n=\frac{a+b+ab/n}{\sqrt{(1+a/n)(1+b/n)}+1}.\]
+    The numerator tends to \(a+b\), and the denominator tends to \(2\) by the product and square root rules. The quotient therefore tends to \((a+b)/2\).
+
+- number: 14
+  title: Roots of order n squared
+  problem: |-
+    Use the squeeze theorem to compute the limits of
+    (a) \(n^{1/n^2}\),
+    (b) \((n!)^{1/n^2}\).
+  hint: |-
+    Both bases lie between \(1\) and \(n^n\). Recall the limit of \(n^{1/n}\).
+  solution: |-
+    (a) From \(1\le n\le n^n\), taking the positive \(n^2\)th root yields \(1\le n^{1/n^2}\le n^{1/n}\).
+    (b) Each of the \(n\) factors in \(n!\) lies between \(1\) and \(n\), so \(1\le n!\le n^n\). It follows that \(1\le(n!)^{1/n^2}\le n^{1/n}\).
+    In both cases the upper bound tends to \(1\) by Example 3.1.11(d). Thus both limits equal \(1\).
+
+- number: 15
+  title: The larger of two bases
+  problem: |-
+    For \(0<a<b\), prove that \((a^n+b^n)^{1/n}\to b\).
+  hint: |-
+    Bound the sum by one and two copies of its larger term.
+  solution: |-
+    We have \(b^n\le a^n+b^n\le2b^n\). Taking positive \(n\)th roots gives
+    \[b\le(a^n+b^n)^{1/n}\le b\,2^{1/n}.\]
+    Since \(2^{1/n}\to1\), the squeeze theorem gives the limit \(b\).
+
+- number: 16
+  title: Comparing successive terms
+  problem: |-
+    Assume \(0<a<1\) and \(b>1\). Compute the successive ratios and apply Theorem 3.2.11 wherever possible. Determine the behavior in every case.
+    (a) \(a^n\).
+    (b) \(b^n/2^n\).
+    (c) \(n/b^n\).
+    (d) \(2^{3n}/3^{2n}\).
+  hint: |-
+    In (b), consider \(1<b<2\), \(b=2\), and \(b>2\) separately.
+  solution: |-
+    (a) The ratio is \(a<1\), so \(a^n\to0\).
+    (b) The ratio is \(b/2\). For \(1<b<2\), the limit is \(0\). For \(b=2\), every term equals \(1\). For \(b>2\), Bernoulli’s inequality gives \((b/2)^n\ge1+n(b/2-1)\), so the sequence is unbounded and diverges.
+    (c) The ratio is \((1+1/n)/b\to1/b<1\), so \(n/b^n\to0\).
+    (d) The sequence is \((8/9)^n\). Its ratio is \(8/9<1\), so it tends to \(0\).
+
+- number: 17
+  title: A ratio limit of one
+  problem: |-
+    Find positive sequences satisfying \(x_{n+1}/x_n\to1\) such that
+    (a) the sequence converges,
+    (b) the sequence diverges.
+  hint: |-
+    Compare \(n\) with its reciprocal.
+  solution: |-
+    (a) The sequence \(x_n=1/n\) tends to \(0\), and \(x_{n+1}/x_n=n/(n+1)\to1\).
+    (b) The sequence \(x_n=n\) is unbounded, and \(x_{n+1}/x_n=1+1/n\to1\). The ratio limit \(1\) is therefore inconclusive.
+
+- number: 18
+  title: A ratio limit above one
+  problem: |-
+    Let \(x_n>0\) and \(x_{n+1}/x_n\to L>1\). Prove that \((x_n)\) is unbounded and deduce divergence.
+  hint: |-
+    Choose a fixed \(r\) strictly between \(1\) and \(L\). Estimate \(x_{K+m}\) in terms of \(x_K\) and \(r\).
+  solution: |-
+    Choose \(1<r<L\). By convergence of the ratios, \(x_{n+1}/x_n>r\) for all \(n\ge K\) for some \(K\). Repeated multiplication gives \(x_{K+m}\ge x_Kr^m\) for every \(m\ge0\). Bernoulli’s inequality yields
+    \[x_{K+m}\ge x_K\bigl(1+m(r-1)\bigr).\]
+    Since \(x_K>0\) and \(r-1>0\), the right side exceeds any prescribed bound for sufficiently large \(m\). Theorem 3.2.2 rules out convergence.
+
+- number: 19
+  title: Exponentials and factorials
+  problem: |-
+    Let \(0<a<1\) and \(b>1\). Classify the following sequences as convergent or divergent and find any finite limits.
+    (a) \(n^2a^n\).
+    (b) \(b^n/n^2\).
+    (c) \(b^n/n!\).
+    (d) \(n!/n^n\).
+  hint: |-
+    For (a)–(c), compute successive ratios. In (d), bound the ratio by \(1/2\) using Bernoulli’s inequality.
+  solution: |-
+    (a) The ratio \(a(1+1/n)^2\) tends to \(a<1\), so the limit is \(0\).
+    (b) The ratio \(b/(1+1/n)^2\) tends to \(b>1\). Exercise 18 gives unboundedness and divergence.
+    (c) The ratio \(b/(n+1)\) tends to \(0\), so the sequence tends to \(0\).
+    (d) Write \(x_n=n!/n^n\). Canceling the extra factor \(n+1\) gives
+    \[\frac{x_{n+1}}{x_n}=\left(\frac n{n+1}\right)^n=\frac1{(1+1/n)^n}\le\frac12,\]
+    since \((1+1/n)^n\ge2\). Iteration gives \(0<x_n\le x_1(1/2)^{n-1}\to0\).
+
+- number: 20
+  title: A root limit below one
+  problem: |-
+    Suppose \(x_n>0\) and \(x_n^{1/n}\to L<1\). Find \(r\in(0,1)\) for which \(0<x_n<r^n\) eventually, and prove \(x_n\to0\).
+  hint: |-
+    Choose \(r\) between \(L\) and \(1\) and apply convergence with tolerance \(r-L\).
+  solution: |-
+    The root sequence is positive, so \(L\ge0\). Set \(r=(1+L)/2\). Then \(0<r<1\), and eventually \(|x_n^{1/n}-L|<r-L\). Thus \(0<x_n^{1/n}<r\). Raising to the \(n\)th power gives \(0<x_n<r^n\). Since \(r^n\to0\), the squeeze theorem on this tail gives \(x_n\to0\).
+
+- number: 21
+  title: A root limit of one
+  problem: |-
+    Give two examples of positive sequences with \(x_n^{1/n}\to1\), one for each outcome.
+    (a) The sequence converges.
+    (b) The sequence diverges.
+  hint: |-
+    Use the limits for roots of a fixed base and roots of \(n\) from Section 3.1.
+  solution: |-
+    (a) Take \(x_n=2\). Then \(x_n\to2\), and \(2^{1/n}\to1\) by Example 3.1.11(c).
+    (b) Take \(x_n=n\). This sequence is unbounded, yet \(n^{1/n}\to1\) by Example 3.1.11(d).
+
+- number: 22
+  title: Sequences whose distance tends to zero
+  problem: |-
+    Suppose \(x_n\to x\). For every \(\varepsilon>0\) there is an index \(M\) such that \(|x_n-y_n|<\varepsilon\) for every \(n\ge M\). Must \((y_n)\) converge? Justify the answer.
+  hint: |-
+    Which sequence does the condition say converges to \(0\)?
+  solution: |-
+    Yes. The given condition is exactly \(x_n-y_n\to0\). By the difference rule, \(y_n=x_n-(x_n-y_n)\to x-0=x\).
+
+- number: 23
+  title: Termwise maxima and minima
+  problem: |-
+    Suppose \(x_n\to x\) and \(y_n\to y\). Prove that \(u_n=\max\{x_n,y_n\}\) and \(v_n=\min\{x_n,y_n\}\) both converge. Identify their limits.
+  hint: |-
+    Express the maximum and minimum in terms of the sum and the absolute difference.
+  solution: |-
+    If \(s\ge t\), then \(|s-t|=s-t\). If \(s<t\), then \(|s-t|=t-s\). In both cases
+    \[\max\{s,t\}=\frac{s+t+|s-t|}{2},\qquad \min\{s,t\}=\frac{s+t-|s-t|}{2}.\]
+    With \(s=x_n\) and \(t=y_n\), we have \(x_n+y_n\to x+y\) and \(|x_n-y_n|\to|x-y|\) by Theorems 3.2.3 and 3.2.9. The formulas give \(u_n\to\max\{x,y\}\) and \(v_n\to\min\{x,y\}\).
+
+- number: 24
+  title: The middle of three values
+  problem: |-
+    Assume \(x_n\to x\), \(y_n\to y\), and \(z_n\to z\). Let \(w_n\) be the middle value when the three terms at index \(n\) are arranged in increasing order, retaining repetitions. Prove convergence of \((w_n)\) and find its limit.
+  hint: |-
+    Subtract the smallest and largest values from the sum. A maximum or minimum of three numbers can be calculated in two steps.
+  solution: |-
+    Set \(M_n=\max\{\max\{x_n,y_n\},z_n\}\) and \(m_n=\min\{\min\{x_n,y_n\},z_n\}\). Applying Exercise 23 twice shows that \(M_n\to\max\{x,y,z\}\) and \(m_n\to\min\{x,y,z\}\).
+    For any ordering, including ties, \(w_n=x_n+y_n+z_n-M_n-m_n\). By the arithmetic rules,
+    \[w_n\to x+y+z-\max\{x,y,z\}-\min\{x,y,z\}.\]
+    The expression on the right is the middle value of \(x,y,z\).

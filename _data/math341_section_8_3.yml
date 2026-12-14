@@ -1,0 +1,155 @@
+- number: 1
+  title: Bounding the exponential tail
+  problem: |-
+    Let \(P_n(x)=\sum_{k=0}^n x^k/k!\). For \(x>0\) and \(n>2x\), prove \(|e^x-P_n(x)|<2x^{n+1}/(n+1)!\). Deduce \(2+\tfrac23<e<2+\tfrac34\) and determine whether \(e\) is an integer.
+  hint: |-
+    Compare successive terms after the first omitted term. Try \(x=1\) and \(n=3\).
+  solution: |-
+    All omitted terms are positive. After \(x^{n+1}/(n+1)!\), each term is at most \(q=x/(n+2)<1/2\) times its predecessor. The tail is therefore bounded by the first omitted term times \(1/(1-q)<2\). Since \(P_3(1)=8/3\), we obtain \(8/3<e<8/3+2/4!=11/4\). Both bounds lie strictly between \(2\) and \(3\), so \(e\) cannot be an integer.
+
+- number: 2
+  title: Five decimal places for Euler’s number
+  problem: |-
+    Compute \(e\) to five decimal places and justify the rounding.
+  hint: |-
+    Find two bounds from Exercise 1 that round to the same value.
+  solution: |-
+    With \(P_8(1)=109601/40320\), the error is positive and less than \(2/9!\). Thus \(2.7182787<P_8(1)<e<P_8(1)+2/9!<2.7182843\). The entire interval rounds to \(2.71828\).
+
+- number: 3
+  title: Two polynomial bounds
+  problem: |-
+    With \(P_m(x)=\sum_{k=0}^m x^k/k!\), prove \(P_n(x)\le e^x\le P_{n-1}(x)+e^a x^n/n!\) for \(0\le x\le a\) and \(n\ge1\).
+  hint: |-
+    Apply Taylor’s theorem with the remainder involving the \(n\)th derivative.
+  solution: |-
+    At \(x=0\) both bounds equal \(1\). For \(x>0\) there is \(c\in(0,x)\) with \(e^x=P_{n-1}(x)+e^c x^n/n!\). Use \(1\le e^c\le e^a\). The lower expression is \(P_{n-1}(x)+x^n/n!=P_n(x)\).
+
+- number: 4
+  title: Irrationality of Euler’s number
+  problem: |-
+    Prove \(0<n!\bigl(e-\sum_{k=0}^n 1/k!\bigr)<e/(n+1)<1\) for \(n\ge2\), and deduce that \(e\) is irrational.
+  hint: |-
+    Use Taylor’s theorem at \(x=1\). If \(e=p/q\), take \(n\ge q\).
+  solution: |-
+    The remainder at \(1\) equals \(e^c/(n+1)!\) for some \(0<c<1\). Multiplication by \(n!\) gives a positive number below \(e/(n+1)\), which is below \(1\) since \(e<3\). If \(e=p/q\) with integers \(p,q\) and \(q>0\), choose \(n\ge\max(2,q)\). Then \(n!e\) and every \(n!/k!\) in the sum are integers. Their difference cannot lie strictly between \(0\) and \(1\).
+
+- number: 5
+  title: An expansion of the logarithm
+  problem: |-
+    For \(x\ge0\) and \(n\ge1\), prove \(1/(1+x)=\sum_{k=0}^{n-1}(-x)^k+(-x)^n/(1+x)\). Integrate to write \(\ln(1+x)=\sum_{k=1}^{n}(-1)^{k-1}x^k/k+R_n(x)\). Find the integral for \(R_n\) and prove \(|R_n(x)|\le x^{n+1}/(n+1)\).
+  hint: |-
+    Multiply by \(1+x\), then integrate the resulting finite expansion of the reciprocal from \(0\) to \(x\).
+  solution: |-
+    The product of \(1+x\) with the finite sum is \(1-(-x)^n\). Adding the contribution \((-x)^n\) gives \(1\). Replace \(x\) by \(t\) and integrate. The reciprocal gives \(\ln(1+x)-\ln1=\ln(1+x)\). Each monomial contributes \((-1)^kx^{k+1}/(k+1)\), leaving \(R_n(x)=\int_0^x(-t)^n/(1+t)\,dt\). Its absolute value is bounded by \(\int_0^x t^n\,dt=x^{n+1}/(n+1)\).
+
+- number: 6
+  title: Logarithms near one
+  problem: |-
+    Use the remainder in Exercise 5 to find \(\ln 1.1\) and \(\ln 1.4\) to four decimal places. For \(\ln 2\), how many terms does the same bound require for error below half a unit in the fourth decimal place?
+  hint: |-
+    Insert \(x=0.1,0.4,1\) into \(x^{n+1}/(n+1)\). Check the rounding interval for each computed value.
+  solution: |-
+    Write \(Q_n(x)=\sum_{k=1}^n(-1)^{k-1}x^k/k\). Then \(Q_5(0.1)=0.09531033\ldots\) with error below \(1.7\cdot10^{-7}\), and \(Q_{12}(0.4)=0.33647186\ldots\) with error below \(5.2\cdot10^{-7}\). The rounded results are \(0.0953\) and \(0.3365\).
+    For \(x=1\), the upper bound is \(1/(n+1)\). To make this bound strictly less than \(0.00005\) requires \(n\ge20000\). If an error bound of at most \(0.00005\) suffices, \(19999\) terms give that bound. To certify a rounded value, the next exercise gives a tighter interval with fewer terms.
+
+- number: 7
+  title: Computing the logarithm of two
+  problem: |-
+    Establish \(\ln(e/2)=1-\ln2\), then exploit this identity to obtain \(\ln2\) to four decimal places.
+  hint: |-
+    The argument \(e/2\) is closer to \(1\) than \(2\) is. Include the error in approximating \(e\).
+  solution: |-
+    The quotient law gives \(\ln(e/2)=\ln e-\ln2=1-\ln2\). By Exercise 1 with \(n=10\), \(2.7182818<e<2.7182820\). Hence \(x=e/2-1\) differs from \(u=0.359141\) by less than \(10^{-7}\). The derivative of \(\ln(1+t)\) is at most \(1\) for \(t\ge0\), so this perturbation changes the logarithm by less than \(10^{-7}\).
+    Summing \(\sum_{k=1}^{13}(-1)^{k-1}u^k/k\) gives \(0.3068529143\ldots\) with remainder below \(u^{14}/14+10^{-10}<4.3\cdot10^{-8}\), including the displayed decimal truncation. Thus \(0.6931469<\ln2<0.6931473\), giving \(0.6931\).
+
+- number: 8
+  title: All solutions of the exponential equation
+  problem: |-
+    Find every differentiable \(f\colon\mathbb R\to\mathbb R\) satisfying \(f'=f\).
+  hint: |-
+    Differentiate \(f(x)e^{-x}\).
+  solution: |-
+    The product has derivative \(e^{-x}(f'(x)-f(x))=0\). It is constant by the mean value theorem and equals \(f(0)\). Hence \(f(x)=Ke^x\), where \(K=f(0)\). Every such function satisfies the equation, including the zero solution.
+
+- number: 9
+  title: The arithmetic and geometric means
+  problem: |-
+    For \(a_1,\ldots,a_n>0\) let \(A=(a_1+\cdots+a_n)/n\). Use \(1+x\le e^x\) at \(x_k=a_k/A-1\) to show \((a_1\cdots a_n)^{1/n}\le A\). Characterize equality.
+  hint: |-
+    The sum of the \(x_k\) is zero. Determine where \(e^x-1-x\) has its minimum.
+  solution: |-
+    The derivative \(e^x-1\) is negative before zero and positive after zero, so \(e^x-1-x\) has its unique minimum \(0\) at \(x=0\). The \(n\) inequalities \(a_k/A\le e^{x_k}\) have positive sides. Multiplication gives \((a_1\cdots a_n)/A^n\le\exp(\sum_k x_k)=1\). Take the positive \(n\)th root. Equality requires each \(x_k=0\), equivalently all \(a_k=A\), and then equality holds.
+
+- number: 10
+  title: A difference quotient at one
+  problem: |-
+    Using the existence of \(L'(1)\), compute it along \(1+1/n\), where \(L=\ln\). Use the limit \((1+1/n)^n\to e\).
+  hint: |-
+    Move the factor \(n\) inside the logarithm as an exponent.
+  solution: |-
+    Along this sequence the difference quotient is \(n[L(1+1/n)-L(1)]=L((1+1/n)^n)\). By continuity it tends to \(L(e)=1\). Since \(L\) is differentiable at \(1\), this limit equals \(L'(1)\).
+
+- number: 11
+  title: Changing the base of a power
+  problem: |-
+    Prove the four assertions of Theorem 8.3.11 for \(x,y>0\) and \(\alpha\in\mathbb R\). Evaluate \(1^\alpha\), show positivity of \(x^\alpha\), and establish the product and quotient laws.
+  hint: |-
+    Use \(x^\alpha=\exp(\alpha\ln x)\), then apply the addition law for the exponential.
+  solution: |-
+    We have \(1^\alpha=\exp(0)=1\), and \(x^\alpha>0\) by positivity of the exponential. Further, \((xy)^\alpha=\exp(\alpha\ln x+\alpha\ln y)=x^\alpha y^\alpha\). The identity \(\ln(x/y)=\ln x-\ln y\) gives \((x/y)^\alpha=\exp(\alpha\ln x)/\exp(\alpha\ln y)=x^\alpha/y^\alpha\).
+
+- number: 12
+  title: Changing the exponent
+  problem: |-
+    For \(x>0\) and real \(\alpha,\beta\), prove \(x^{\alpha+\beta}=x^\alpha x^\beta\), \((x^\alpha)^\beta=x^{\alpha\beta}=(x^\beta)^\alpha\) and \(x^{-\alpha}=1/x^\alpha\). Show also that \(x^\alpha<x^\beta\) when \(x>1\) and \(\alpha<\beta\).
+  hint: |-
+    Express each side using \(v=\ln x\), and determine the sign of \(v\) if \(x>1\).
+  solution: |-
+    The addition law gives \(e^{(\alpha+\beta)v}=e^{\alpha v}e^{\beta v}\). Taking \(\beta=-\alpha\) proves the reciprocal formula. Since \(\ln(x^\alpha)=\alpha v\), raising \(x^\alpha\) to \(\beta\) gives \(e^{\beta\alpha v}\), symmetric in the two exponents. Finally \(x>1\) gives \(v>0\), hence \(e^{\alpha v}<e^{\beta v}\) for \(\alpha<\beta\).
+
+- number: 13
+  title: Monotonicity and limits of real powers
+  problem: |-
+    Determine the strict monotonicity and the limits at \(0^+\) and \(\infty\) of \(x^\alpha\) on \((0,\infty)\) for (a) \(\alpha>0\) and (b) \(\alpha<0\).
+  hint: |-
+    Consider the sign of \(\alpha x^{\alpha-1}\). For the limits use \(\exp(\alpha\ln x)\).
+  solution: |-
+    (a) The derivative is positive, hence the function increases strictly. As \(x\to0^+\) or \(x\to\infty\), respectively, \(\alpha\ln x\) tends to \(-\infty\) or \(+\infty\), giving limits \(0\) and \(+\infty\).
+    (b) The derivative is negative, giving strict decrease. The reciprocal \(1/x^{-\alpha}\) has limits \(+\infty\) and \(0\), respectively, by part (a).
+
+- number: 14
+  title: The inverse in any admissible base
+  problem: |-
+    For \(a>0\), \(a\ne1\), show \(a^{\log_a x}=x\) for \(x>0\) and \(\log_a(a^y)=y\) for \(y\in\mathbb R\). Conclude that the functions are inverses.
+  hint: |-
+    Write \(a^t=e^{t\ln a}\) and \(\log_a x=\ln x/\ln a\).
+  solution: |-
+    Since \(\ln a\ne0\), \(a^{\log_a x}=\exp((\ln x/\ln a)\ln a)=x\). In the opposite order, \(\log_a(a^y)=\ln(e^{y\ln a})/\ln a=y\). Both compositions are the identity on their respective domains.
+
+- number: 15
+  title: Differentiating a logarithm in base a
+  problem: |-
+    For \(a>0\) with \(a\ne1\), show that \(\log_a x\) is differentiable for \(x>0\) and compute its derivative.
+  hint: |-
+    Only the numerator of the change-of-base formula depends on \(x\).
+  solution: |-
+    The function \(\ln x\) is differentiable for \(x>0\) and \(1/\ln a\) is a fixed real number. The constant multiple rule gives \((\log_a x)'=(1/\ln a)(1/x)=1/(x\ln a)\).
+
+- number: 16
+  title: Products inside a logarithm
+  problem: |-
+    For \(x,y>0\), \(a>0\) and \(a\ne1\), establish \(\log_a(xy)=\log_a x+\log_a y\).
+  hint: |-
+    Start with the product identity for the natural logarithm.
+  solution: |-
+    Divide \(\ln(xy)=\ln x+\ln y\) by the nonzero constant \(\ln a\). Each quotient is a logarithm in base \(a\), which gives the asserted equality.
+
+- number: 17
+  title: Changing logarithm bases
+  problem: |-
+    Let \(a,b>0\), neither equal to \(1\). For \(x>0\), prove \(\log_a x=(\ln b/\ln a)\log_b x\). Express \(\log_{10}x\) in terms of \(\ln x\) and \(\log_{10}e\).
+  hint: |-
+    Insert \(1=\ln b/\ln b\) into the defining quotient.
+  solution: |-
+    We obtain \(\log_a x=(\ln x/\ln a)(\ln b/\ln b)=(\ln b/\ln a)\log_b x\). Setting \(a=10\) and \(b=e\) gives \(\log_{10}x=(\ln e/\ln10)\ln x=(\log_{10}e)\ln x\).

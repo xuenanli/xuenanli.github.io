@@ -1,0 +1,179 @@
+- number: 1
+  title: Dropping zero terms
+  problem: |-
+    Delete all zero terms of \(\sum a_n\), preserving the order of the others, to obtain \(\sum b_k\). Show that either series converges to \(A\) if and only if the other does.
+  hint: |-
+    Relate the partial sums at the indices of the nonzero terms. What happens between consecutive such indices?
+  solution: |-
+    If only finitely many terms are nonzero, both totals equal the same finite sum, including the empty sum \(0\). Otherwise let \(n_k\) be the index of the \(k\)th nonzero term. With \(s_n=\sum_{j=1}^n a_j\) and \(t_k=\sum_{j=1}^k b_j\), we have \(t_k=s_{n_k}\). Thus \(s_n\to A\) implies \(t_k\to A\).
+    Conversely, for \(n_k\le n<n_{k+1}\) we have \(s_n=t_k\). If \(|t_k-A|<\varepsilon\) for \(k\ge K\), then \(|s_n-A|<\varepsilon\) for \(n\ge n_K\).
+
+- number: 2
+  title: Altering a finite number of terms
+  problem: |-
+    Suppose \(a_n=b_n\) for every \(n>N\). Show that \(\sum a_n\) and \(\sum b_n\) converge or diverge together. If they converge, how do their sums differ?
+  hint: |-
+    Subtract partial sums with the same upper index \(m\ge N\).
+  solution: |-
+    For all \(m\ge N\), \(\sum_{n=1}^m b_n-\sum_{n=1}^m a_n=\sum_{n=1}^N(b_n-a_n)=C\). One sequence of partial sums is eventually a constant translate of the other. Either limit exists if the other does, and the sum of \(\sum b_n\) is the sum of \(\sum a_n\) plus \(C\).
+
+- number: 3
+  title: Three telescoping sums
+  problem: |-
+    Use partial fractions to evaluate each series.
+    (a) \(\displaystyle\sum_{n=0}^{\infty}\frac1{(n+1)(n+2)}\).
+    (b) \(\displaystyle\sum_{n=0}^{\infty}\frac1{(\alpha+n)(\alpha+n+1)}\) for \(\alpha>0\).
+    (c) \(\displaystyle\sum_{n=1}^{\infty}\frac1{n(n+1)(n+2)}\).
+  hint: |-
+    In (a) and (b) subtract two reciprocals. In (c) subtract two fractions with consecutive pairs of factors in their denominators.
+  solution: |-
+    (a) The term is \(1/(n+1)-1/(n+2)\). Summing through \(N\) gives \(1-1/(N+2)\to1\).
+    (b) The difference \(1/(\alpha+n)-1/(\alpha+n+1)\) gives the partial sum \(1/\alpha-1/(\alpha+N+1)\to1/\alpha\).
+    (c) The term equals \(\frac12[1/(n(n+1))-1/((n+1)(n+2))]\). Thus the partial sum is \(1/4-1/[2(N+1)(N+2)]\to1/4\).
+
+- number: 4
+  title: Addition of series
+  problem: |-
+    Prove that if \(\sum x_n=X\) and \(\sum y_n=Y\) are convergent, then \(\sum(x_n+y_n)\) converges. Identify its sum.
+  hint: |-
+    Start with a finite sum and apply the addition law for limits.
+  solution: |-
+    Write \(s_N=\sum_{n=1}^N x_n\) and \(t_N=\sum_{n=1}^N y_n\). The \(N\)th partial sum for the new series is \(s_N+t_N\), which tends to \(X+Y\).
+
+- number: 5
+  title: Can a convergent series cancel divergence?
+  problem: |-
+    Suppose \(\sum x_n\) converges and \(\sum y_n\) diverges. Can \(\sum(x_n+y_n)\) converge? Give a proof or an example.
+  hint: |-
+    Recover \(y_n\) by subtraction.
+  solution: |-
+    No. If the new series converged, subtracting the convergent partial sums of \(\sum x_n\) from its partial sums would give a convergent sequence of partial sums for \(\sum y_n\), a contradiction.
+
+- number: 6
+  title: Geometric sums with different starting indices
+  problem: |-
+    Evaluate (a) \(\displaystyle\sum_{n=2}^{\infty}(2/7)^n\) and (b) \(\displaystyle\sum_{n=1}^{\infty}(1/3)^{2n}\).
+  hint: |-
+    In each case divide the first term by one minus the common ratio.
+  solution: |-
+    (a) The first term is \(4/49\), so the sum is \((4/49)/(1-2/7)=4/35\).
+    (b) Both the first term and common ratio are \(1/9\), giving \((1/9)/(1-1/9)=1/8\).
+
+- number: 7
+  title: Even powers
+  problem: |-
+    For a real number \(r\) with \(|r|<1\), find \(\sum_{n=1}^{\infty}r^{2n}\).
+  hint: |-
+    Use \(r^{2n}=(r^2)^n\) and check where the summation starts.
+  solution: |-
+    Since \(0\le r^2<1\), the geometric series beginning at \(n=0\) sums to \(1/(1-r^2)\). Removing its initial \(1\) leaves \(r^2/(1-r^2)\).
+
+- number: 8
+  title: Covering the rationals by short intervals
+  problem: |-
+    Enumerate \(\mathbb Q\cap[0,1]\) as \(r_1,r_2,\ldots\). For \(\varepsilon>0\), center an interval of length \(\varepsilon^n\) at \(r_n\). Find the sum of the lengths, including the cases \(\varepsilon=0.1\) and \(\varepsilon=0.01\).
+  hint: |-
+    Sum the individual lengths even when intervals overlap. Check the size of \(\varepsilon\) before applying the geometric formula.
+  solution: |-
+    Take \(I_n=(r_n-\varepsilon^n/2,r_n+\varepsilon^n/2)\). For \(0<\varepsilon<1\), the total is \(\sum_{n=1}^\infty\varepsilon^n=\varepsilon/(1-\varepsilon)\). It equals \(1/9\) for \(0.1\) and \(1/99\) for \(0.01\). For \(\varepsilon\ge1\) the lengths fail to tend to zero and their sum diverges.
+
+- number: 9
+  title: Cosines with and without a weight
+  problem: |-
+    Show that (a) \(\sum_{n=1}^{\infty}\cos n\) diverges and (b) \(\sum_{n=1}^{\infty}(\cos n)/n^2\) converges.
+  hint: |-
+    In (a) compare \(\cos(2n)\) with \(2\cos^2 n-1\). In (b) estimate the absolute value of a finite tail.
+  solution: |-
+    (a) Convergence would imply \(\cos n\to0\), so its even subsequence would also tend to zero. But \(\cos(2n)=2\cos^2 n-1\to-1\), a contradiction.
+    (b) For \(m>n\), \(\left|\sum_{k=n+1}^m (\cos k)/k^2\right|\le\sum_{k=n+1}^m 1/k^2\). The right side becomes uniformly small by the Cauchy criterion for the convergent series \(\sum 1/k^2\). Apply the criterion again to the weighted cosines.
+
+- number: 10
+  title: Alternating reciprocal square roots
+  problem: |-
+    Prove convergence of \(\sum_{n=1}^\infty(-1)^n/\sqrt n\) by considering even and odd partial sums as in Example 3.7.6(f).
+  hint: |-
+    Determine the signs of \(s_{2n+2}-s_{2n}\) and \(s_{2n+3}-s_{2n+1}\). The first term is negative.
+  solution: |-
+    Set \(a_n=1/\sqrt n\). Since \(a_n\) decreases, \(s_{2n+2}-s_{2n}=-a_{2n+1}+a_{2n+2}<0\), while \(s_{2n+3}-s_{2n+1}=a_{2n+2}-a_{2n+3}>0\). Also \(-1=s_1\le s_{2n+1}<s_{2n}\le s_0=0\). Both subsequences converge by monotonicity. Their gap \(a_{2n+1}\to0\), so their limits agree and the whole sequence converges.
+
+- number: 11
+  title: Squaring positive terms
+  problem: |-
+    Assume \(a_n>0\) and \(\sum a_n\) converges. Does \(\sum a_n^2\) necessarily converge? Justify the answer.
+  hint: |-
+    Compare \(a_n^2\) with \(a_n\) once the terms fall below \(1\).
+  solution: |-
+    Yes. The term test gives \(a_n\to0\), so eventually \(0<a_n<1\). Hence \(0<a_n^2\le a_n\) on a tail. The comparison test proves convergence.
+
+- number: 12
+  title: Taking square roots of positive terms
+  problem: |-
+    If \(a_n>0\) and \(\sum a_n\) converges, must \(\sum\sqrt{a_n}\) converge? Prove the assertion or give a counterexample.
+  hint: |-
+    Look for a convergent \(p\)-series whose square roots give the harmonic series.
+  solution: |-
+    No. Choose \(a_n=1/n^2\). The original series converges, while \(\sum\sqrt{a_n}=\sum1/n\) diverges.
+
+- number: 13
+  title: Geometric means of neighbors
+  problem: |-
+    Suppose \(a_n>0\) and \(\sum a_n\) converges. Determine whether \(\sum\sqrt{a_na_{n+1}}\) always converges.
+  hint: |-
+    Expand \((\sqrt{a_n}-\sqrt{a_{n+1}})^2\ge0\).
+  solution: |-
+    Yes. The inequality gives \(0<\sqrt{a_na_{n+1}}\le(a_n+a_{n+1})/2\). The series of upper bounds converges by addition, since \(\sum a_{n+1}\) is a tail of the original series. Comparison finishes the proof.
+
+- number: 14
+  title: Averages of positive terms
+  problem: |-
+    Let \(\sum a_n\) converge with \(a_n>0\), and let \(b_n=(a_1+\cdots+a_n)/n\). Show that \(\sum b_n\) diverges.
+  hint: |-
+    Retain just the first summand in the numerator.
+  solution: |-
+    For every \(n\), \(b_n\ge a_1/n\). Since \(a_1>0\), the series of lower bounds is a positive multiple of the divergent harmonic series. Comparison proves divergence. In fact, this argument uses only positivity.
+
+- number: 15
+  title: Cauchy’s condensation test
+  problem: |-
+    Suppose \(a(k)>0\) decreases, \(s(m)=\sum_{k=1}^m a(k)\), and \(C_n=\sum_{j=0}^n2^j a(2^j)\). Prove by two groupings that \(\frac12 C_n\le s(2^n)\le C_{n-1}+a(2^n)\) for \(n\ge1\). Deduce that \(\sum_{k=1}^\infty a(k)\) converges exactly when \(\sum_{j=1}^\infty 2^j a(2^j)\) converges.
+  hint: |-
+    For an upper bound start each block at a power of two. For a lower bound end each block at a power of two.
+  solution: |-
+    Each block \(2^j,\ldots,2^{j+1}-1\) has \(2^j\) terms bounded above by \(a(2^j)\). Summing for \(j=0,\ldots,n-1\) and adding the last term yields \(s(2^n)\le C_{n-1}+a(2^n)\).
+    Each block \(2^{j-1}+1,\ldots,2^j\) has \(2^{j-1}\) terms bounded below by \(a(2^j)\). Summing for \(j=1,\ldots,n\) and including \(a(1)\) gives \(s(2^n)\ge a(1)+\frac12(C_n-a(1))\ge C_n/2\).
+    Both partial-sum sequences increase. Every \(s(m)\) is at most some \(s(2^n)\), and \(a(2^n)\le a(1)\). The inequalities thus give equivalent boundedness, hence equivalent convergence. Omitting \(j=0\) changes only one term.
+
+- number: 16
+  title: Condensing a sum of reciprocal powers
+  problem: |-
+    Apply Exercise 15 to decide for which \(p>0\) the series \(\sum_{n=1}^\infty 1/n^p\) converges.
+  hint: |-
+    Calculate \(2^j(2^j)^{-p}\) and identify the ratio of the resulting geometric series.
+  solution: |-
+    The positive terms \(n^{-p}\) decrease for \(p>0\). The condensed series has terms \(2^{j(1-p)}\), so it converges exactly when \(2^{1-p}<1\). Hence the original series converges for \(p>1\) and diverges for \(0<p\le1\).
+
+- number: 17
+  title: Iterated logarithms at the divergence threshold
+  problem: |-
+    Use condensation to prove divergence of the following series. Begin each sum at a sufficiently large integer so that every logarithm appearing is defined and positive.
+    (a) \(\displaystyle\sum\frac1{n\ln n}\).
+    (b) \(\displaystyle\sum\frac1{n\ln n\ln\ln n}\).
+    (c) \(\displaystyle\sum\frac1{n\ln n\ln\ln n\ln\ln\ln n}\).
+  hint: |-
+    Put \(c=\ln2\). After one condensation, compare \(\ln(cj)\) with \(\ln j\) by taking their ratio.
+  solution: |-
+    All denominators eventually have positive increasing factors, so the tails meet the hypotheses of Exercise 15. Finitely many initial terms have no effect. Write \(c=\ln2>0\).
+    (a) The condensed term is \(1/(cj)\), giving a divergent harmonic multiple.
+    (b) The condensed term is \(1/[cj\ln(cj)]\). Since \(\ln(cj)=\ln j+\ln c\), its ratio to \(1/(j\ln j)\) tends to \(1/c\). Apply (a) and limit comparison.
+    (c) The condensed term is \(1/[cj\ln(cj)\ln\ln(cj)]\). We have \(\ln\ln(cj)-\ln\ln j=\ln(\ln(cj)/\ln j)\to0\), hence \(\ln\ln(cj)/\ln\ln j\to1\). The ratio to the term in (b) tends to \(1/c>0\). The condensed series and therefore the original series diverge.
+
+- number: 18
+  title: Logarithmic powers above the threshold
+  problem: |-
+    For \(c>1\), prove convergence of (a) \(\displaystyle\sum\frac1{n(\ln n)^c}\) and (b) \(\displaystyle\sum\frac1{n\ln n\,(\ln\ln n)^c}\). Start where all logarithms in the expressions are positive.
+  hint: |-
+    Condense each series once. In (b), use the result of (a) as the comparison series.
+  solution: |-
+    Both sequences of terms are positive and decreasing on the specified tails. Write \(d=\ln2\).
+    (a) Condensation gives \(1/(dj)^c=d^{-c}j^{-c}\), a constant multiple of a convergent \(p\)-series.
+    (b) Condensation gives \(1/[dj(\ln(dj))^c]\). Dividing by \(1/[j(\ln j)^c]\) gives \(d^{-1}(\ln j/\ln(dj))^c\to1/d\), since \(\ln(dj)=\ln j+\ln d\). Part (a) and limit comparison give convergence of the condensed series, hence also of the original.

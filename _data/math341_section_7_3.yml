@@ -1,0 +1,229 @@
+- number: 1
+  title: Finitely many exceptional points
+  problem: |-
+    Extend the first form of the Fundamental Theorem from the case of possible endpoint exceptions to any finite exceptional set \(E\).
+  hint: |-
+    Make every interior point of \(E\) a division point.
+  solution: |-
+    List the distinct points of \(E\cup\{a,b\}\) in increasing order as \(c_0,\ldots,c_m\). On each closed cell \(F\) is continuous, \(f\) is integrable by restriction, and \(F'=f\) throughout its interior. The endpoint case gives \(\int_{c_{i-1}}^{c_i}f=F(c_i)-F(c_{i-1})\). Add the equations and cancel all interior endpoint terms.
+
+- number: 2
+  title: The power rule for integrals
+  problem: |-
+    For \(n\in\mathbb N\) use \(H_n(x)=x^{n+1}/(n+1)\) to evaluate \(\int_a^b x^n\,dx\) by Theorem 7.3.1. Identify the exception set.
+  hint: |-
+    Differentiate the polynomial everywhere.
+  solution: |-
+    Since \(H_n'=x^n\) is continuous on \([a,b]\), integrability follows and \(E=\varnothing\) works. The integral is \(H_n(b)-H_n(a)=(b^{n+1}-a^{n+1})/(n+1)\).
+
+- number: 3
+  title: Two corners
+  problem: |-
+    Put \(g(x)=x\) for \(|x|\ge1\) and \(g(x)=-x\) for \(|x|<1\). For \(G(x)=|x^2-1|/2\), prove \(\int_{-2}^3 g=G(3)-G(-2)=5/2\).
+  hint: |-
+    Determine the sign of \(x^2-1\) on the three open pieces.
+  solution: |-
+    The continuous \(G\) has derivative \(x\) outside \([-1,1]\) and \(-x\) inside \((-1,1)\). The bounded integrand has just two discontinuities, hence is integrable. Apply Theorem 7.3.1 with \(E=\{-1,1\}\) to get \(8/2-3/2=5/2\).
+
+- number: 4
+  title: An antiderivative of absolute value
+  problem: |-
+    Let \(B(x)=-x^2/2\) for \(x<0\) and \(B(x)=x^2/2\) otherwise. Prove \(\int_a^b |x|\,dx=B(b)-B(a)\).
+  hint: |-
+    Check the derivative at zero directly.
+  solution: |-
+    For \(x<0\) the derivative is \(-x\), and for \(x>0\) it is \(x\). At zero \(B(h)/h=|h|/2\to0\). Thus \(B'=|x|\) everywhere. This derivative is continuous, so Theorem 7.3.1 gives the formula.
+
+- number: 5
+  title: The constant of integration
+  problem: |-
+    (a) If \(\Phi\) is an antiderivative of \(f\) on \([a,b]\), show \(\Phi+C\) is also one for each real \(C\).
+    (b) Prove any two antiderivatives of \(f\) on that interval differ by a constant.
+  hint: |-
+    Apply the Mean Value Theorem to the difference in (b).
+  solution: |-
+    (a) \((\Phi+C)'=\Phi'+0=f\).
+    (b) Put \(D=\Phi_1-\Phi_2\). For \(u<v\) in the interval the Mean Value Theorem gives \(D(v)-D(u)=D'(\xi)(v-u)=0\) since \(D'=f-f=0\). Thus \(D\) is constant.
+
+- number: 6
+  title: Changing the basepoint
+  problem: |-
+    For \(f\in\mathcal R[a,b]\) and \(c\in[a,b]\) relate \(F_c(z)=\int_c^z f\) to \(F_a(z)\).
+  hint: |-
+    Split the integral starting at \(a\) at the point \(c\).
+  solution: |-
+    Oriented additivity gives \(F_a(z)=F_a(c)+F_c(z)\) even for \(z<c\). Hence \(F_c(z)=F_a(z)-F_a(c)\), a constant shift.
+
+- number: 7
+  title: Thomae’s function and the first form
+  problem: |-
+    Can Theorem 7.3.1 establish the zero integral of Thomae’s function \(h\) from Example 7.1.7? Explain.
+  hint: |-
+    If a candidate \(F\) existed, apply the theorem to each subinterval using the already known integral of \(h\).
+  solution: |-
+    No. The theorem first requires integrability. Moreover every subinterval has integral zero by nonnegativity, additivity and the zero total. A continuous \(F\) with \(F'=h\) off a finite set would therefore satisfy \(F(v)-F(u)=0\) on every subinterval. A constant has zero derivative, contradicting \(h>0\) at infinitely many rational points outside the exceptions.
+
+- number: 8
+  title: Accumulating the floor function
+  problem: |-
+    For \(n\ge1\) set \(F(x)=(n-1)x-(n-1)n/2\) on \([n-1,n)\). Prove continuity on \([0,\infty)\), determine the derivative where it exists, and compute \(\int_a^b\lfloor x\rfloor\,dx\) for \(0\le a<b\).
+  hint: |-
+    At the integer \(n\) compare the two adjacent affine formulas.
+  solution: |-
+    At \(n\ge1\) the left limit and the new value both equal \(n(n-1)/2\). Each piece is continuous. At nonintegers \(F'(x)=\lfloor x\rfloor\) and \(F'_+(0)=0\). At a positive integer the slopes \(n-1\) and \(n\) differ. On \([a,b]\) the floor function is a step function and only finitely many integers occur. With \(p=\lfloor a\rfloor\), \(q=\lfloor b\rfloor\), the first form gives \(F(b)-F(a)=qb-q(q+1)/2-pa+p(p+1)/2\).
+
+- number: 9
+  title: Several choices of endpoints
+  problem: |-
+    For \(f\in\mathcal R[a,b]\) put \(F(x)=\int_a^x f\). Express in terms of \(F\) the integrals (a) \(\int_c^x f\), (b) \(\int_x^b f\), (c) \(\int_x^{\sin x} f\), whenever both limits belong to the domain.
+  hint: |-
+    Oriented additivity works for either order of the limits.
+  solution: |-
+    Since \(\int_a^v f=\int_a^u f+\int_u^v f\), each answer is \(F(v)-F(u)\).
+    (a) \(F(x)-F(c)\).
+    (b) \(F(b)-F(x)\).
+    (c) \(F(\sin x)-F(x)\).
+
+- number: 10
+  title: A differentiable upper endpoint
+  problem: |-
+    Let \(f\) be continuous on \([a,b]\) and let differentiable \(v\) on \([c,d]\) have image in \([a,b]\). For \(G(x)=\int_a^{v(x)} f\) prove \(G'(x)=f(v(x))v'(x)\).
+  hint: |-
+    Write \(G\) as a composition.
+  solution: |-
+    Set \(A(u)=\int_a^u f\). By the second form \(A'=f\). Differentiate \(G=A\circ v\) by the chain rule to obtain \(G'=(f\circ v)v'\). At interval endpoints use the corresponding one-sided derivatives.
+
+- number: 11
+  title: Differentiating moving limits
+  problem: |-
+    Compute \(F'\) on \([0,1]\) in each case.
+    (a) \(F(x)=\int_0^{x^2}(1+t^3)^{-1}\,dt\).
+    (b) \(F(x)=\int_{x^2}^x\sqrt{1+t^2}\,dt\).
+  hint: |-
+    In (b) subtract two integrals based at zero.
+  solution: |-
+    Both integrands are continuous on \([0,1]\).
+    (a) Substituting \(x^2\) into the integrand and multiplying by \(2x\) gives \(2x/(1+x^6)\).
+    (b) The upper endpoint gives \(\sqrt{1+x^2}\), and the subtracted lower endpoint contributes \(-2x\sqrt{1+x^4}\). Add the two terms.
+
+- number: 12
+  title: A ramp, a plateau and a jump
+  problem: |-
+    On \([0,3]\) let \(f(x)=x\) on \([0,1)\) and \([2,3]\), and \(f(x)=1\) on \([1,2)\). Find \(F(x)=\int_0^x f\), sketch both graphs and determine \(F'\) wherever it exists.
+  hint: |-
+    Use \(F(1)\) and \(F(2)\) as starting values for the later pieces.
+  solution: |-
+    Up to \(1\) we get \(F(x)=x^2/2\). From \(1\) to \(2\) we get \(F(x)=1/2+(x-1)=x-1/2\). From \(2\) to \(3\) we get \(F(x)=3/2+(x^2-4)/2=(x^2-1)/2\). The graph of \(f\) follows the diagonal, runs horizontally, then jumps back to the diagonal at \(2\). The graph of \(F\) joins a parabola, a line and a parabola, as in the left sketch in the notes. We have \(F'=f\) except at \(2\), where the slopes \(1\) and \(2\) differ. Endpoint derivatives are one-sided.
+
+- number: 13
+  title: A sign change
+  problem: |-
+    Take \(g=-1\) on \([0,2)\) and \(g=1\) on \([2,3]\). Compute \(G(x)=\int_0^x g\), sketch both graphs, and decide whether \(G'=g\) everywhere.
+  hint: |-
+    Starting at zero, follow a slope of \(-1\) until the jump.
+  solution: |-
+    We get \(G(x)=-x\) through \(2\) and \(G(x)=-2+(x-2)=x-4\) thereafter. The graph of \(g\) is two horizontal segments with an upward jump at \(2\). Connect \((0,0),(2,-2),(3,-1)\) by straight lines for \(G\), as in the right sketch in the notes. At \(2\) the slopes \(-1,1\) disagree, so \(G'\) fails to exist there. Elsewhere \(G'=g\), using one-sided derivatives at the endpoints.
+
+- number: 14
+  title: Can the endpoint change be achieved?
+  problem: |-
+    Use the Fundamental Theorem to rule out a continuously differentiable \(f\) on \([0,2]\) with \(f(0)=-1\), \(f(2)=4\) and \(f'\le2\).
+  hint: |-
+    Integrate the derivative bound over the full interval.
+  solution: |-
+    Continuity of \(f'\) permits the first form. We obtain \(5=f(2)-f(0)=\int_0^2 f'\le\int_0^2 2=4\), a contradiction.
+
+- number: 15
+  title: A sliding interval
+  problem: |-
+    Let \(f\) be continuous on \(\mathbb R\) and \(c>0\). Prove \(g(x)=\int_{x-c}^{x+c} f(t)\,dt\) is differentiable everywhere and determine \(g'\).
+  hint: |-
+    Both endpoints move with speed one.
+  solution: |-
+    Set \(A(u)=\int_0^u f\). Theorem 7.3.6 on each bounded interval gives \(A'=f\). Since \(g(x)=A(x+c)-A(x-c)\), the chain rule gives \(g'(x)=f(x+c)-f(x-c)\).
+
+- number: 16
+  title: Equal amounts on both sides of every point
+  problem: |-
+    For continuous \(f\) on \([0,1]\) suppose \(\int_0^x f=\int_x^1 f\) for every \(x\). Prove \(f=0\).
+  hint: |-
+    Express the right integral using the full integral.
+  solution: |-
+    With \(F(x)=\int_0^x f\), the equality says \(2F(x)=F(1)\). Thus \(F\) is constant and \(f=F'=0\) by the second form, including one-sided derivatives at the endpoints.
+
+- number: 17
+  title: Proving substitution by composition
+  problem: |-
+    Under the assumptions of Theorem 7.3.8 set \(F(u)=\int_{\varphi(\alpha)}^u f(x)\,dx\) and \(H(t)=F(\varphi(t))\). Determine \(H'\) and derive the change of variables formula from \(H(\beta)\).
+  hint: |-
+    Compute \(H(\alpha)\) before applying the first form.
+  solution: |-
+    The second form and chain rule give \(H'(t)=f(\varphi(t))\varphi'(t)\). This is continuous, so the first form gives \(\int_\alpha^\beta f(\varphi(t))\varphi'(t)\,dt=H(\beta)-H(\alpha)\). Since \(H(\alpha)=0\), this equals \(F(\varphi(\beta))=\int_{\varphi(\alpha)}^{\varphi(\beta)}f(x)\,dx\).
+
+- number: 18
+  title: Four substitutions
+  problem: |-
+    Evaluate by substitution.
+    (a) \(\int_0^1 t\sqrt{1+t^2}\,dt\).
+    (b) \(\int_0^2 t^2(1+t^3)^{-1/2}\,dt\).
+    (c) \(\int_1^4 \frac{\sqrt{1+\sqrt t}}{\sqrt t}\,dt\).
+    (d) \(\int_1^4 \frac{\cos\sqrt t}{\sqrt t}\,dt\).
+  hint: |-
+    Use \(1+t^2\), \(1+t^3\), then \(\sqrt t\) in both remaining integrals.
+  solution: |-
+    (a) \(u=1+t^2\) gives \(\frac12\int_1^2\sqrt u\,du=(2\sqrt2-1)/3\).
+    (b) \(u=1+t^3\) gives \(\frac13\int_1^9 u^{-1/2}\,du=4/3\).
+    (c) \(u=\sqrt t\) gives \(2\int_1^2\sqrt{1+u}\,du=\frac43(3\sqrt3-2\sqrt2)\).
+    (d) The same substitution gives \(2\int_1^2\cos u\,du=2(\sin2-\sin1)\).
+
+- number: 19
+  title: Testing proposed substitutions
+  problem: |-
+    Explain why Theorem 7.3.8 and its proof cannot be applied directly with the specified \(\varphi\).
+    (a) \(\int_0^4\frac{\sqrt t}{1+\sqrt t}\,dt\), \(\varphi(t)=\sqrt t\).
+    (b) \(\int_0^4\frac{\cos\sqrt t}{\sqrt t}\,dt\), \(\varphi(t)=\sqrt t\).
+    (c) \(\int_{-1}^1\sqrt{1+2|t|}\,dt\), \(\varphi(t)=|t|\).
+    (d) \(\int_0^1\frac{dt}{\sqrt{1-t^2}}\), \(\varphi(t)=\arcsin t\).
+  hint: |-
+    Check endpoints, corners and whether the original integrands are bounded.
+  solution: |-
+    (a) Although the integrand is continuous, \(\sqrt t\) has no finite right derivative at zero. The chain rule step at zero needs separate justification.
+    (b) The same derivative problem occurs. Moreover \(\cos\sqrt t\to1\), so the integrand is unbounded at zero and has no proper Riemann integral.
+    (c) The absolute value has no derivative at zero. Its slopes have opposite signs on the two pieces, so a single substitution with identical end values would lose the positive area. Split at zero first.
+    (d) The derivative of \(\arcsin t\) is unbounded as \(t\to1-\) and no finite derivative exists at \(1\). The integrand itself is unbounded, so this integral also requires an improper interpretation.
+
+- number: 20
+  title: Combining null sets
+  problem: |-
+    (a) Prove that the union of two null sets is null.
+    (b) Extend this to a sequence \((Z_n)\) of null sets.
+  hint: |-
+    Allocate a summable sequence of lengths to the covers.
+  solution: |-
+    (a) For \(\varepsilon>0\) take open interval covers of each set with length sums below \(\varepsilon/2\). Together they give a countable cover of length sum below \(\varepsilon\).
+    (b) For \(n\ge1\) cover \(Z_n\) with length sum below \(\varepsilon/2^{n+1}\). The union of the covers is countable since the intervals can be indexed by pairs of natural numbers. Its total length is at most \(\varepsilon/2\).
+
+- number: 21
+  title: The integral Cauchy–Schwarz inequality
+  problem: |-
+    Let \(f,g\in\mathcal R[a,b]\) and write \(A=\int_a^b f^2\), \(B=\int_a^b g^2\), \(C=\int_a^b fg\).
+    (a) For real \(t\) prove \(\int_a^b(tf\pm g)^2\ge0\).
+    (b) For \(t>0\) deduce \(2|C|\le tA+B/t\).
+    (c) Show \(A=0\) implies \(C=0\).
+    (d) Prove \(|C|^2\le(\int_a^b|fg|)^2\le AB\).
+  hint: |-
+    In (d) use (b) on \(|f|,|g|\). Choose \(t\) to make the two terms equal when \(A,B>0\).
+  solution: |-
+    (a) The squares are integrable by the product theorem and nonnegative pointwise.
+    (b) Expand to get \(0\le t^2A\pm2tC+B\). The two signs yield \(2t|C|\le t^2A+B\). Divide by \(t\).
+    (c) If \(A=0\) then \(2|C|\le B/t\) for every \(t>0\). Let \(t\to\infty\).
+    (d) The absolute integral inequality gives the first bound. Applying (b) to \(|f|,|g|\) with \(t=\sqrt{B/A}\) gives \(2\int_a^b |fg|\le2\sqrt{AB}\) if \(A,B>0\). If either vanishes, (c) applied to the absolute values, interchanged if necessary, gives \(\int_a^b|fg|=0\). Square the inequalities.
+
+- number: 22
+  title: A discontinuous outer function
+  problem: |-
+    Let \(h\) denote Thomae’s function on \([0,1]\). Prove \(\operatorname{sgn}\circ h\) is not Riemann integrable.
+  hint: |-
+    Where is \(h\) positive?
+  solution: |-
+    It is positive precisely on the rationals and zero on the irrationals. Thus \(\operatorname{sgn}(h(x))\) is Dirichlet’s rational indicator. Rational and irrational tags give sums differing by \(1\) at every mesh, violating the Cauchy criterion.

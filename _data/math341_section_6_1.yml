@@ -1,0 +1,182 @@
+- number: 1
+  title: Four derivatives from the definition
+  problem: |-
+    Use difference quotients to differentiate the following functions.
+    (a) \(x^3\) on \(\mathbb R\).
+    (b) \(1/x\) at nonzero points.
+    (c) \(\sqrt x\) for \(x>0\).
+    (d) \(1/\sqrt x\) for \(x>0\).
+  hint: |-
+    At the base point \(c\), factor the difference of cubes in (a) and rationalize the difference of roots in (c) and (d).
+  solution: |-
+    (a) \((x^3-c^3)/(x-c)=x^2+cx+c^2\to3c^2\).
+    (b) \((1/x-1/c)/(x-c)=-1/(xc)\to-1/c^2\).
+    (c) \((\sqrt x-\sqrt c)/(x-c)=1/(\sqrt x+\sqrt c)\to1/(2\sqrt c)\).
+    (d) The quotient equals the negative of the quotient in (c) divided by \(\sqrt x\sqrt c\). Its limit is \(-1/(2c^{3/2})\).
+
+- number: 2
+  title: The cube root at zero
+  problem: |-
+    Why does \(x\mapsto\sqrt[3]x\) fail to have a finite derivative at zero?
+  hint: |-
+    Consider the difference quotient for positive increments alone.
+  solution: |-
+    For \(h>0\) the quotient is \(h^{1/3}/h=h^{-2/3}\). This tends to \(+\infty\) as \(h\downarrow0\), which precludes a real derivative.
+
+- number: 3
+  title: Linearity
+  problem: |-
+    Prove (a) the constant multiple rule and (b) the sum rule of Theorem 6.1.3 at a point \(c\) where \(f\) and \(g\) are differentiable.
+  hint: |-
+    Expand the numerator of each quotient.
+  solution: |-
+    (a) \([af(x)-af(c)]/(x-c)=a[f(x)-f(c)]/(x-c)\to af'(c)\).
+    (b) The quotient of \(f+g\) is \([f(x)-f(c)]/(x-c)+[g(x)-g(c)]/(x-c)\). Both limits exist, so the sum tends to \(f'(c)+g'(c)\).
+
+- number: 4
+  title: A function that distinguishes rational inputs
+  problem: |-
+    Set \(f(x)=x^2\) for rational \(x\) and \(f(x)=0\) otherwise. Prove differentiability at zero and compute the derivative.
+  hint: |-
+    Look for one estimate valid on both sets of inputs.
+  solution: |-
+    Since \(f(0)=0\) and \(0\le f(x)\le x^2\), we have \(|[f(x)-f(0)]/x|\le|x|\) for \(x\ne0\). The squeeze theorem gives \(f'(0)=0\).
+
+- number: 5
+  title: Applying differentiation rules
+  problem: |-
+    Differentiate each function and simplify.
+    (a) \(x/(1+x^2)\).
+    (b) \(\sqrt{5-2x+x^2}\).
+    (c) \((\sin(x^k))^m\) for positive integers \(k,m\).
+    (d) \(\tan(x^2)\) for \(|x|<\sqrt{\pi/2}\).
+  hint: |-
+    For (c), identify the power, sine and inner power in order from outside to inside.
+  solution: |-
+    (a) The quotient rule gives \((1+x^2-2x^2)/(1+x^2)^2=(1-x^2)/(1+x^2)^2\).
+    (b) The radicand equals \((x-1)^2+4>0\). Its derivative is \(2(x-1)\), giving \((x-1)/\sqrt{5-2x+x^2}\).
+    (c) Multiplying the three derivatives gives \(mkx^{k-1}(\sin(x^k))^{m-1}\cos(x^k)\). A factor with exponent zero is understood as \(1\).
+    (d) The outer derivative is \(\sec^2(x^2)\), so the result is \(2x\sec^2(x^2)\).
+
+- number: 6
+  title: Smoothness where two formulas meet
+  problem: |-
+    For \(n\in\mathbb N\) use \(f(x)=x^n\) when \(x\ge0\) and \(f(x)=0\) when \(x<0\). For which \(n\) is \(f'\) continuous at zero? For which is \(f'\) differentiable there?
+  hint: |-
+    At each stage the left quotient vanishes. Compute the right quotient first for \(f\) and then for \(f'\).
+  solution: |-
+    The right quotient for \(f\) is \(h^{n-1}\), so \(n=1\) fails and \(f'(0)=0\) for \(n\ge2\). For those \(n\), \(f'\) equals zero on the negative half-line and \(nx^{n-1}\) on the positive one. Both sides tend to zero. Thus \(f'\) is continuous at zero exactly for \(n\ge2\).
+    The right quotient for \(f'\) is \(nh^{n-2}\). It tends to \(2\) for \(n=2\) and zero for \(n\ge3\). Only \(n\ge3\) give differentiability of \(f'\) at zero.
+
+- number: 7
+  title: Absolute value at a zero
+  problem: |-
+    A function \(f\) on \(\mathbb R\) is differentiable at \(c\) and \(f(c)=0\). Show that \(|f|\) has a derivative at \(c\) precisely when \(f'(c)=0\).
+  hint: |-
+    Compare the quotient for \(|f|\) on each side with the absolute value of the quotient for \(f\).
+  solution: |-
+    For \(h>0\) the quotient for \(|f|\) is \(|f(c+h)/h|\), tending to \(|f'(c)|\). For \(h<0\) it is \(-|f(c+h)/h|\), tending to \(-|f'(c)|\). The limits agree exactly when \(f'(c)=0\), and then the common limit is zero.
+
+- number: 8
+  title: Locating corners
+  problem: |-
+    Find all differentiability points and the derivative there for each real function.
+    (a) \(|x|+|x+1|\).
+    (b) \(2x+|x|\).
+    (c) \(x|x|\).
+    (d) \(|\sin x|\).
+  hint: |-
+    Split at the zeros inside each absolute value. Test the joining points separately.
+  solution: |-
+    (a) The slopes on \((-\infty,-1),(-1,0),(0,\infty)\) are \(-2,0,2\) respectively. Unequal adjacent slopes rule out both joining points.
+    (b) The slopes are \(1\) for \(x<0\) and \(3\) for \(x>0\). There is no derivative at zero.
+    (c) Differentiating \(-x^2\) on the left and \(x^2\) on the right gives \(2|x|\). At zero the quotient is \(|h|\to0\), so this formula holds everywhere.
+    (d) The derivative is \(\operatorname{sgn}(\sin x)\cos x\) off \(\pi\mathbb Z\). At \(k\pi\), sine has a zero with slope \((-1)^k\ne0\). Exercise 7 rules out differentiability there.
+
+- number: 9
+  title: Parity of derivatives
+  problem: |-
+    For differentiable functions on \(\mathbb R\), prove that the derivative of an even function is odd and the derivative of an odd function is even.
+  hint: |-
+    The derivative of the inner function \(-x\) contributes a minus sign.
+  solution: |-
+    If \(f(-x)=f(x)\), differentiation gives \(-f'(-x)=f'(x)\), which says \(f'\) is odd. If \(g(-x)=-g(x)\), the same calculation gives \(-g'(-x)=-g'(x)\), so \(g'\) is even.
+
+- number: 10
+  title: A derivative unbounded near zero
+  problem: |-
+    Define \(g(0)=0\) and \(g(x)=x^2\sin(1/x^2)\) elsewhere. Prove that \(g\) is differentiable everywhere and \(g'\) is unbounded on \([-1,1]\).
+  hint: |-
+    Choose points with \(1/x^2\) an integer multiple of \(2\pi\).
+  solution: |-
+    At zero the quotient is \(x\sin(1/x^2)\to0\). For \(x\ne0\), the product and chain rules give \(g'(x)=2x\sin(1/x^2)-(2/x)\cos(1/x^2)\). At \(x_n=(2\pi n)^{-1/2}\in(0,1)\) we obtain \(g'(x_n)=-2/x_n\to-\infty\).
+
+- number: 11
+  title: Working from a prescribed derivative
+  problem: |-
+    Assume \(L'(x)=1/x\) for \(x>0\). Differentiate each expression on \(x>0\), observing the extra restrictions.
+    (a) \(L(2x+3)\).
+    (b) \((L(x^2))^3\).
+    (c) \(L(ax)\) for a constant \(a>0\).
+    (d) \(L(L(x))\) where \(L(x)>0\).
+  hint: |-
+    Every occurrence of \(L(u)\) contributes a factor \(u'/u\).
+  solution: |-
+    (a) The result is \(2/(2x+3)\).
+    (b) The derivative is \(3(L(x^2))^2(2x/x^2)=6(L(x^2))^2/x\).
+    (c) The factor \(a\) cancels, giving \(a/(ax)=1/x\).
+    (d) The inner derivative is \(1/x\), so the answer is \(1/[xL(x)]\).
+
+- number: 12
+  title: A power damping an oscillation
+  problem: |-
+    For positive rational \(r\), set \(f(0)=0\) and \(f(x)=x^r\sin(1/x)\) for nonzero \(x\) where the power is real. Determine when \(f'(0)\) exists. If the reduced denominator of \(r\) is even, use the right derivative or use \(|x|^r\) for a real extension.
+  hint: |-
+    Compare \(|f(x)/x|\) with \(|x|^{r-1}\) and choose positive sequences on which the sine is zero or one.
+  solution: |-
+    If \(r>1\), the bound \(|f(x)/x|\le|x|^{r-1}\) gives derivative zero. At \(x_n=1/(n\pi)\) the quotient vanishes, while at \(y_n=1/(2\pi n+\pi/2)\) it equals \(y_n^{r-1}\). This is \(1\) for \(r=1\) and tends to infinity for \(0<r<1\). Thus exactly \(r>1\) works. With an even reduced denominator, the original expression has no real values on the negative half-line, so the domain convention matters.
+
+- number: 13
+  title: Sampling one sequence of increments
+  problem: |-
+    For \(f\) differentiable at \(c\in\mathbb R\), show that \(n[f(c+1/n)-f(c)]\to f'(c)\). Supply a counterexample to the converse.
+  hint: |-
+    Which side of \(c\) is sampled?
+  solution: |-
+    The displayed expression is the difference quotient at \(h=1/n\). Since \(h\to0\), the derivative limit gives the assertion. For \(f(x)=|x|\) and \(c=0\) the sampled quotient is always \(1\), but negative increments give \(-1\). The derivative fails to exist.
+
+- number: 14
+  title: Three inverse slopes
+  problem: |-
+    Let \(h(x)=x^3+2x+1\) have its inverse on \(\mathbb R\). Evaluate \((h^{-1})'(y)\) at the outputs corresponding to \(x=0,1,-1\).
+  hint: |-
+    Evaluate \(h(x)\) and \(h'(x)\) together before taking reciprocals.
+  solution: |-
+    The three outputs are \(1,4,-2\). The corresponding values of \(h'(x)=3x^2+2\) are \(2,5,5\). The inverse derivative theorem yields \((h^{-1})'(1)=1/2\), \((h^{-1})'(4)=1/5\) and \((h^{-1})'(-2)=1/5\).
+
+- number: 15
+  title: Inverse cosine
+  problem: |-
+    Use the strict decrease of cosine from \(1\) to \(-1\) on \([0,\pi]\) to prove \(D\arccos y=-1/\sqrt{1-y^2}\) on \((-1,1)\). Address both endpoints.
+  hint: |-
+    Check the sign of \(\sin x\) for \(0<x<\pi\).
+  solution: |-
+    For \(x=\arccos y\) and \(|y|<1\), we have \(\sin x=\sqrt{1-y^2}>0\). The reciprocal of \(-\sin x\) gives the stated derivative. At both \(x=0\) and \(x=\pi\) the cosine derivative vanishes. A finite inverse derivative at the corresponding endpoint would give derivative zero for \(\arccos(\cos x)=x\) there, contradicting the one-sided slope \(1\).
+
+- number: 16
+  title: Inverse tangent
+  problem: |-
+    Tangent increases strictly from \((-\pi/2,\pi/2)\) onto \(\mathbb R\). Prove its inverse is differentiable everywhere and \(D\arctan y=(1+y^2)^{-1}\).
+  hint: |-
+    Express the slope of tangent using tangent alone.
+  solution: |-
+    On the specified interval \(D\tan x=\sec^2 x=1+\tan^2 x>0\). Thus the inverse is differentiable on the whole image. At \(x=\arctan y\) the reciprocal slope is \(1/(1+\tan^2 x)=1/(1+y^2)\).
+
+- number: 17
+  title: The Straddle Lemma
+  problem: |-
+    Suppose \(f\) is differentiable at \(c\) in an interval \(I\). Given \(\varepsilon>0\), prove that some \(\delta>0\) makes \(|f(v)-f(u)-(v-u)f'(c)|\le\varepsilon(v-u)\) whenever \(u,v\in I\) and \(c-\delta<u\le c\le v<c+\delta\).
+  hint: |-
+    Subtract the linear approximation at \(c\) from each endpoint value. Why is the position of \(c\) useful?
+  solution: |-
+    Let \(R(t)=f(t)-f(c)-f'(c)(t-c)\). By the derivative definition, for \(|t-c|<\delta\) small enough we have \(|R(t)|\le\varepsilon|t-c|\), including \(t=c\) since \(R(c)=0\). The quantity to bound is \(|R(v)-R(u)|\le\varepsilon(|v-c|+|u-c|)\). Because \(u\le c\le v\), the sum of distances is \(v-u\), proving the claim.

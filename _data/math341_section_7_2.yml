@@ -1,0 +1,183 @@
+- number: 1
+  title: Negating the Cauchy criterion
+  problem: |-
+    Show \(f\notin\mathcal R[a,b]\) exactly when there is an \(\varepsilon_0>0\) such that for each \(n\ge1\) there are tagged partitions \(P_n,Q_n\) of mesh below \(1/n\) with \(|S(f,P_n)-S(f,Q_n)|\ge\varepsilon_0\).
+  hint: |-
+    First negate the criterion with an arbitrary mesh bound \(\eta\).
+  solution: |-
+    Failure means some fixed \(\varepsilon_0>0\) works against every \(\eta>0\). Taking \(\eta=1/n\) gives the required partitions. Conversely, for any proposed \(\eta\), choose \(n\) with \(1/n<\eta\). The corresponding pair violates the criterion for that \(\varepsilon_0\).
+
+- number: 2
+  title: Varying rational heights
+  problem: |-
+    On \([0,1]\) set \(h(x)=x+1\) at rational points and zero at irrational points. Prove failure of Riemann integrability.
+  hint: |-
+    Compare tags of each type on the same cells.
+  solution: |-
+    On arbitrarily fine partitions, all irrational tags give sum zero. All rational tags give heights at least \(1\), hence a sum at least \(1\). The criterion fails with \(\varepsilon_0=1\).
+
+- number: 3
+  title: Tall spikes near zero
+  problem: |-
+    On \([0,1]\) take \(H(1/k)=k\) for \(k\ge1\) and \(H=0\) elsewhere. Prove nonintegrability using the Cauchy criterion.
+  hint: |-
+    Keep all but the first tag irrational.
+  solution: |-
+    Take \(m>n\) equal cells so \(1/m<1/n\). All irrational tags give sum zero. Change only the first tag to \(1/m\). Its height is \(m\), so the new sum is \(m/m=1\). Apply Exercise 1.
+
+- number: 4
+  title: Fixed bounds
+  problem: |-
+    Does \(-x\le f(x)\le x\) on \([0,1]\) suffice for integrability by the squeeze theorem?
+  hint: |-
+    Check the integral gap and try the rational indicator multiplied by \(x\).
+  solution: |-
+    The gap \(\int_0^1 2x\,dx=1\) does not shrink. Indeed take \(f(x)=x\) at rationals and zero elsewhere. With \(n\) equal cells irrational tags give zero and rational right endpoints give \(\sum_{i=1}^n i/n^2=(n+1)/(2n)\). The limiting sums disagree.
+
+- number: 5
+  title: Building a step function from indicators
+  problem: |-
+    For each subinterval \(J\subseteq[a,b]\) let \(\varphi_J\) equal \(1\) on \(J\) and zero elsewhere. Represent every step function as a finite linear combination of these functions.
+  hint: |-
+    Use singleton intervals to specify the values at division points.
+  solution: |-
+    If \(f=k_i\) on \((x_{i-1},x_i)\), write \(f=\sum_{i=1}^m k_i\varphi_{(x_{i-1},x_i)}+\sum_{j=0}^m f(x_j)\varphi_{\{x_j\}}\). Each point belongs to exactly one indicated set, so the formula holds everywhere.
+
+- number: 6
+  title: A finite range
+  problem: |-
+    Must a function on \([a,b]\), \(a<b\), taking finitely many values be a step function?
+  hint: |-
+    A step function is constant somewhere on an open interval of positive length.
+  solution: |-
+    No. The rational indicator takes only \(0,1\). Every nonempty open cell contains points of both types by density. No finite partition can make this function constant on all its open cells.
+
+- number: 7
+  title: Realizing a sum as an integral
+  problem: |-
+    Given a Riemann sum \(S(f,P)\) on \([a,b]\), construct a step function \(\varphi\) whose integral is precisely that sum.
+  hint: |-
+    Use the sampled heights on the open cells.
+  solution: |-
+    Set \(\varphi(x)=f(t_i)\) on \((x_{i-1},x_i)\) and zero at all partition points. By Theorem 7.2.5, \(\int_a^b\varphi=\sum_i f(t_i)(x_i-x_{i-1})=S(f,P)\).
+
+- number: 8
+  title: Nonnegative continuous functions
+  problem: |-
+    Suppose \(f\) is continuous and nonnegative on \([a,b]\), \(a<b\), with \(\int_a^b f=0\). Prove \(f\) vanishes everywhere.
+  hint: |-
+    If \(f(c)>0\), bound it below on a neighborhood within the domain.
+  solution: |-
+    Continuity would give a closed subinterval \(J\) of positive length on which \(f\ge f(c)/2>0\), using a one-sided interval at an endpoint. Then \(f\ge(f(c)/2)\mathbf1_J\) everywhere. Its integral is at least \(f(c)|J|/2>0\), a contradiction.
+
+- number: 9
+  title: A single exception
+  problem: |-
+    Show by example that Exercise 8 can fail without continuity.
+  hint: |-
+    Change one value of the zero function.
+  solution: |-
+    For any \(c\in[a,b]\), the singleton indicator \(\mathbf1_{\{c\}}\) is nonnegative, takes the value \(1\) at \(c\), and has integral zero by Theorem 7.1.3. It is discontinuous at \(c\).
+
+- number: 10
+  title: Equal integrals and a common value
+  problem: |-
+    Suppose \(f,g\) are continuous on \([a,b]\), \(a<b\), and their integrals agree. Prove there is \(c\) with \(f(c)=g(c)\).
+  hint: |-
+    What signs could \(f-g\) have if it never vanished?
+  solution: |-
+    By the intermediate value theorem, a continuous difference with no zero has one strict sign. Either \(f-g\) or \(g-f\) would be strictly positive with integral zero, contradicting Exercise 8.
+
+- number: 11
+  title: Filling in the left endpoint
+  problem: |-
+    Suppose \(|f|\le M\) on \([a,b]\) and \(f\) is integrable on \([c,b]\) for every \(a<c<b\). Prove integrability on \([a,b]\) and \(\lim_{c\to a+}\int_c^b f=\int_a^b f\).
+  hint: |-
+    Keep \(f\) on \([c,b]\) and bound the omitted portion by the constants \(\pm M\).
+  solution: |-
+    The lower and upper extensions equal \(-M\) and \(M\) on \([a,c)\) and both equal \(f\) on \([c,b]\). They are integrable by finite changes and additivity. Their integral gap \(2M(c-a)\) can be made arbitrarily small. Squeezing proves integrability. Now \(|\int_a^b f-\int_c^b f|=|\int_a^c f|\le M(c-a)\to0\).
+
+- number: 12
+  title: An oscillating endpoint
+  problem: |-
+    Set \(g(0)=0\) and \(g(x)=\sin(1/x)\) for \(0<x\le1\). Prove integrability on \([0,1]\).
+  hint: |-
+    Use the preceding exercise on each interval bounded away from zero.
+  solution: |-
+    For every \(c>0\) with \(c<1\), the composition is continuous on \([c,1]\), hence integrable. Since \(|g|\le1\) everywhere, Exercise 11 applies.
+
+- number: 13
+  title: Why the bound matters
+  problem: |-
+    Construct \(f\) on \([a,b]\) integrable on every \([c,b]\), \(a<c<b\), but not on \([a,b]\).
+  hint: |-
+    Let the heights grow without bound near \(a\).
+  solution: |-
+    Take \(f(a)=0\) and \(f(x)=1/(x-a)\) for \(x>a\). Continuity gives integrability on every indicated shorter interval. Unboundedness on \([a,b]\) contradicts Theorem 7.1.6 for an integrable function.
+
+- number: 14
+  title: Reassembling finitely many integrals
+  problem: |-
+    Let \(a=c_0<\cdots<c_m=b\). Assume \(f\) is integrable on each \([c_{i-1},c_i]\). Show it is integrable on \([a,b]\) and its integral is the sum of the cell integrals.
+  hint: |-
+    Use the converse part of the additivity theorem repeatedly.
+  solution: |-
+    For \(m=1\) the assertion is the hypothesis. If the conclusion holds through \(c_{m-1}\), combine that integral with the given one on \([c_{m-1},c_m]\) by Theorem 7.2.9. This proves integrability through \(c_m\) and adds exactly the final term to the sum.
+
+- number: 15
+  title: Finitely many discontinuities
+  problem: |-
+    Suppose \(f\) is bounded on \([a,b]\) and continuous outside a finite set \(E\). Prove integrability.
+  hint: |-
+    Enclose the exceptions in short intervals, controlling the height there by a uniform bound.
+  solution: |-
+    Write \(|f|\le M\). Cover \(E\) by finitely many open intervals of total length less than \(\varepsilon/[2(M+1)]\). Cut \([a,b]\) at their endpoints in the domain. On the open cells inside the cover use bounds \(\pm M\). On the other open cells use \(f\), continuous on their closures since no point of \(E\) lies there. At cut points use \(f\) for both bounds. Finite changes and Exercise 14 give integrable bounds. The gap is at most \(2M\) times the cover length, below \(\varepsilon\). Apply squeezing.
+
+- number: 16
+  title: Mean value theorem for integrals
+  problem: |-
+    For continuous \(f\) on \([a,b]\), \(a<b\), find \(c\in[a,b]\) satisfying \(\int_a^b f=f(c)(b-a)\).
+  hint: |-
+    Compare the average with the minimum and maximum.
+  solution: |-
+    Let \(m=\min f\) and \(M=\max f\), attained by continuity. Integrating \(m\le f\le M\) and dividing by \(b-a\) gives \(m\le(\int_a^b f)/(b-a)\le M\). The intermediate value theorem gives a point attaining this average.
+
+- number: 17
+  title: A weighted mean
+  problem: |-
+    Suppose \(f,g\) are continuous on \([a,b]\), \(a<b\), with \(g>0\). Prove \(\int_a^b fg=f(c)\int_a^b g\) for some \(c\). Show the conclusion can fail without the sign restriction.
+  hint: |-
+    Multiply the bounds on \(f\) by \(g\). For the counterexample arrange \(\int g=0\).
+  solution: |-
+    Since \(m=\min f\le f\le M=\max f\), we have \(mg\le fg\le Mg\). Also \(\int g\ge(b-a)\min g>0\), so \(\int fg/\int g\) lies in \([m,M]\) and is attained by \(f\). On \([-1,1]\) take \(f(x)=g(x)=x\). The integral of \(g\) is zero by cancellation of reflected sums, while \(\int fg>0\) by Exercise 8. No \(c\) works. Nonnegative weights alone still give the result, since integral zero would force \(g=0\).
+
+- number: 18
+  title: Recovering a maximum from powers
+  problem: |-
+    For continuous \(f\ge0\) on \([a,b]\), \(a<b\), prove \(M_n=(\int_a^b f^n)^{1/n}\to\sup_{[a,b]} f\).
+  hint: |-
+    Near a maximizer, \(f\) remains within any prescribed positive tolerance of its maximum on an interval of fixed positive length.
+  solution: |-
+    Let \(M=\max f\). If \(M=0\) all terms vanish. For \(0<\varepsilon<M\), continuity gives a subinterval of length \(\ell>0\) where \(f\ge M-\varepsilon\). Thus \(\ell(M-\varepsilon)^n\le\int_a^b f^n\le(b-a)M^n\). Taking roots yields \(\ell^{1/n}(M-\varepsilon)\le M_n\le(b-a)^{1/n}M\). The lower and upper limits lie between \(M-\varepsilon\) and \(M\). Let \(\varepsilon\downarrow0\).
+
+- number: 19
+  title: Reflection about zero
+  problem: |-
+    Let \(a>0\) and \(f\in\mathcal R[-a,a]\).
+    (a) If \(f\) is even, prove \(\int_{-a}^a f=2\int_0^a f\).
+    (b) If \(f\) is odd, prove \(\int_{-a}^a f=0\).
+  hint: |-
+    Reflect cells and tags on \([0,a]\) across the origin and reverse their order.
+  solution: |-
+    Reflection preserves widths and mesh and changes each \(f(t_i)\) to \(f(-t_i)\). Take a sequence of partitions with mesh tending to zero. Their reflected sums converge to \(\int_{-a}^0 f\).
+    (a) Evenness leaves each sum unchanged, so both halves have equal integrals. Add them.
+    (b) Oddness negates each sum, so the two halves cancel.
+
+- number: 20
+  title: Composing with the square
+  problem: |-
+    For \(a>0\) and continuous \(f\), prove \(\int_{-a}^a f(x^2)\,dx=2\int_0^a f(x^2)\,dx\). What domain must be available if \(f\) is initially given only on \([-a,a]\)?
+  hint: |-
+    Determine the range of \(x^2\) before applying Exercise 19.
+  solution: |-
+    The range is \([0,a^2]\). Provided \(f\) is defined and continuous there, \(h(x)=f(x^2)\) is continuous and \(h(-x)=h(x)\). Apply Exercise 19(a). If only \([-a,a]\) is given, this covers the required range for \(0<a\le1\). For \(a>1\) the statement needs \(f\) defined continuously through \(a^2\).

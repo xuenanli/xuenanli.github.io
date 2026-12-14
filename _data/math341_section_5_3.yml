@@ -1,0 +1,173 @@
+- number: 1
+  title: A positive lower bound
+  problem: |-
+    A continuous \(f\) on \([a,b]\) takes only positive values. Show there is an \(\alpha>0\) with \(f(x)\ge\alpha\) throughout the interval.
+  hint: |-
+    Why must the infimum be a value of the function?
+  solution: |-
+    The Maximum-Minimum Theorem gives a point \(u\) of minimum. Take \(\alpha=f(u)>0\). Then every \(f(x)\ge\alpha\).
+
+- number: 2
+  title: The coincidence set
+  problem: |-
+    Continuous functions \(f,g\) on \([a,b]\) agree on \(E=\{x\in[a,b]\mid f(x)=g(x)\}\). Show that \(x_n\in E\) and \(x_n\to x_0\) imply \(x_0\in E\).
+  hint: |-
+    First locate the limit of the inputs.
+  solution: |-
+    From \(a\le x_n\le b\) we get \(x_0\in[a,b]\). Then continuity gives \(f(x_0)=\lim f(x_n)=\lim g(x_n)=g(x_0)\).
+
+- number: 3
+  title: Halving the output magnitude
+  problem: |-
+    Suppose \(f\) is continuous on \(I=[a,b]\), and for every \(x\in I\) there is \(y\in I\) satisfying \(|f(y)|\le |f(x)|/2\). Prove that \(f\) has a zero.
+  hint: |-
+    Use the assumption at a minimum of \(|f|\).
+  solution: |-
+    Since \(|f|\) is continuous, take \(c\) with \(m=|f(c)|=\min_{x\in I}|f(x)|\), where the minimum is over the output magnitudes. For the corresponding \(y\) we have \(0\le m\le |f(y)|\le m/2\), so \(m=0\).
+
+- number: 4
+  title: Odd degree polynomials
+  problem: |-
+    Show every real polynomial of odd degree has a real zero.
+  hint: |-
+    Compare its sign with that of its leading term for large positive and negative inputs.
+  solution: |-
+    For degree \(d\) and leading coefficient \(a_d\ne0\), \(p(x)/x^d\to a_d\) as \(x\to\pm\infty\), since the remaining terms have negative powers of \(x\). For large \(R\) these ratios at \(\pm R\) have the same sign, while \((\pm R)^d\) have opposite signs. Apply the root theorem to \(p\) on \([-R,R]\).
+
+- number: 5
+  title: Two roots of a quartic
+  problem: |-
+    Prove \(p(x)=x^4+7x^3-9\) has at least two real zeros and locate them to two decimal places.
+  hint: |-
+    Try points on either side of \(-7\) and near \(1\). Refine sign changes by bisection.
+  solution: |-
+    We have \(p(-8)>0\), \(p(-7)=-9\), \(p(1)=-1\) and \(p(2)>0\). The two disjoint intervals therefore contain roots. Refining and checking signs gives \(p(-7.026)>0>p(-7.025)\) and \(p(1.038)<0<p(1.039)\). These roots round to \(-7.03\) and \(1.04\).
+
+- number: 6
+  title: Opposite points with equal values
+  problem: |-
+    Let \(f\) be continuous on \([0,1]\) with \(f(0)=f(1)\). Prove \(f(c)=f(c+1/2)\) for some \(c\in[0,1/2]\). Apply this to simultaneous temperatures at antipodal points of the equator.
+  hint: |-
+    What are the endpoint values of the difference on the half interval?
+  solution: |-
+    The continuous function \(g(t)=f(t)-f(t+1/2)\) has \(g(1/2)=-g(0)\). If either is zero we are done. Otherwise the root theorem gives a zero between them. Parametrize the equator by the fraction of a full turn from a fixed point. At a fixed time, assuming temperature varies continuously with position, the endpoints represent the same location and a half turn gives antipodal points. The result supplies a pair with equal temperatures.
+
+- number: 7
+  title: A fixed point of cosine
+  problem: |-
+    Establish a solution of \(x=\cos x\) in \([0,\pi/2]\). Use bisection to estimate it with error below \(10^{-3}\).
+  hint: |-
+    Apply bisection to \(x-\cos x\) and use the midpoint error bound.
+  solution: |-
+    The continuous difference has endpoint values \(-1\) and \(\pi/2\). Its midpoint signs for the first ten tests are \(+,-,-,-,-,+,+,+,+,-\). The remaining bracket is approximately \([0.73784476,0.73937874]\). Its midpoint \(p_{11}\approx0.738612\) has error at most \((\pi/2)/2^{11}<0.000768\) before rounding, so the stated decimal is within \(10^{-3}\).
+
+- number: 8
+  title: A logarithm and a square root
+  problem: |-
+    Show \(2\ln x+\sqrt x-2=0\) has a solution in \([1,2]\). Estimate it by bisection with error below \(10^{-2}\).
+  hint: |-
+    Seven midpoint steps suffice. Track the signs at each midpoint.
+  solution: |-
+    The continuous expression equals \(-1\) at \(1\) and approximately \(0.8005\) at \(2\). The first six midpoint signs are \(+,-,-,-,-,+\), leaving \([1.46875,1.484375]\). The midpoint \(1.4765625\) has error at most \(1/128<0.01\).
+
+- number: 9
+  title: Which root will bisection select?
+  problem: |-
+    Run bisection from \([0,7]\) for (a) \(\prod_{j=1}^5(x-j)\) and (b) \(\prod_{j=2}^6(x-j)\). Identify the root reached in each case.
+  hint: |-
+    Stop once only one root remains inside the retained bracket.
+  solution: |-
+    Both polynomials are negative at \(0\) and positive at \(7\).
+    (a) The signs at \(3.5\) and \(1.75\) are both positive. The interval \([0,1.75]\) contains only the root \(1\).
+    (b) The signs at \(3.5\) and \(5.25\) are both negative. The interval \([5.25,7]\) contains only the root \(6\).
+
+- number: 10
+  title: Counting bisection steps
+  problem: |-
+    Starting from an interval of length \(1\), what is the least midpoint index \(n\) guaranteeing \(|p_n-c|<10^{-5}\)?
+  hint: |-
+    The first midpoint has error bound \(1/2\).
+  solution: |-
+    The bound is \(2^{-n}\). Since \(2^{16}=65536<100000<131072=2^{17}\), the first sufficient index is \(17\). At step \(16\) the root can be arbitrarily close to an endpoint of the retained interval, for example for a linear function with a zero very near the initial left endpoint.
+
+- number: 11
+  title: A supremum proof of the root theorem
+  problem: |-
+    Assume \(f\) continuous on \([a,b]\) with \(f(a)<0<f(b)\). Put \(W=\{x\in[a,b]\mid f(x)<0\}\) and \(w=\sup W\). Prove \(f(w)=0\).
+  hint: |-
+    Use a sequence in \(W\) to rule out one sign and continuity near \(w\) to rule out the other.
+  solution: |-
+    The set is nonempty and bounded above by \(b\). Choose \(w_n\in W\) with \(w-1/n<w_n\le w\). Continuity gives \(f(w)=\lim f(w_n)\le0\), so \(w<b\). If \(f(w)<0\), continuity keeps \(f\) negative slightly to the right of \(w\), contrary to the upper bound. Therefore \(f(w)=0\).
+
+- number: 12
+  title: Minimizing the larger of two values
+  problem: |-
+    On \([0,\pi/2]\) let \(f(x)=\max\{x^2,\cos x\}\). Show it has a minimum point \(x_0\) and prove \(\cos x_0=x_0^2\).
+  hint: |-
+    The two curves move in opposite directions. Examine the larger value on either side of their crossing.
+  solution: |-
+    The maximum is continuous by the absolute value formula, so a minimum exists. The continuous difference \(x^2-\cos x\) changes from negative to positive and increases strictly, hence has exactly one zero \(r\). To the left of \(r\) the maximum is \(\cos x>\cos r\). To the right it is \(x^2>r^2\). Thus \(x_0=r\).
+
+- number: 13
+  title: Vanishing at both ends of the line
+  problem: |-
+    Suppose a continuous \(f\) on \(\mathbb R\) tends to \(0\) at both \(+\infty\) and \(-\infty\). Show it is bounded and attains a maximum or a minimum. Give an example where only one is attained.
+  hint: |-
+    Choose a nonzero value and make both tails smaller in magnitude.
+  solution: |-
+    If \(f\) is identically zero both extrema occur. Otherwise choose \(t\) with \(d=|f(t)|>0\). For some \(R>|t|\) we have \(|f(x)|<d/2\) whenever \(|x|>R\). On \([-R,R]\) both extrema exist, hence the entire function is bounded. If \(f(t)>0\) the interval maximum dominates both tails. If \(f(t)<0\) the interval minimum lies below both tails. For \(1/(1+x^2)\) the maximum is \(1\) but the infimum \(0\) is never reached.
+
+- number: 14
+  title: Staying below a threshold
+  problem: |-
+    If \(f\) is continuous on \(\mathbb R\) and \(f(x_0)<\beta\), prove that \(f(x)<\beta\) throughout some neighborhood of \(x_0\).
+  hint: |-
+    The positive gap to the threshold is an admissible error.
+  solution: |-
+    Choose \(\varepsilon=\beta-f(x_0)>0\). Within the continuity radius \(|f(x)-f(x_0)|<\varepsilon\), so \(f(x)<f(x_0)+\varepsilon=\beta\).
+
+- number: 15
+  title: Squaring an interval
+  problem: |-
+    Classify the open intervals whose images under \(x\mapsto x^2\) are open intervals, and the closed intervals whose images are closed intervals.
+  hint: |-
+    Check whether the minimum at zero is attained and consider unbounded intervals too.
+  solution: |-
+    An open interval avoiding \(0\) lies entirely on one side, where squaring is strictly monotone and the limiting endpoints are excluded. Its image is open. If it contains \(0\) the image contains its minimum \(0\), so it is not open. Every closed bounded interval has a closed image by Theorem 5.3.9. Each closed ray and the entire line map onto \([m,\infty)\), where \(m\) is the square of the point nearest zero. Thus all closed intervals have closed images.
+
+- number: 16
+  title: Two more interval maps
+  problem: |-
+    Determine how open and closed intervals map under \(g(x)=1/(1+x^2)\) and \(h(x)=x^3\). In particular, when do the images retain openness or closedness?
+  hint: |-
+    Write \(g\) as squaring followed by a decreasing transformation. Consider limits on infinite tails.
+  solution: |-
+    For \(g\), an open interval avoiding zero maps to an open interval by strict monotonicity, with limiting endpoint \(0\) if unbounded. An open interval containing zero has image \((m,1]\), where \(m\) is the smaller endpoint limit. Closed bounded intervals have closed images. On a closed unbounded interval the image is \((0,M]\) with \(M\) attained nearest zero, so it is not closed.
+    For \(h\), strict increase and continuity give endpoint values in the same order, with finite endpoints included exactly when the inputs are included. Infinite endpoints remain infinite. All open intervals map to open intervals and all closed intervals to closed intervals.
+
+- number: 17
+  title: A range contained in one dense set
+  problem: |-
+    Must a continuous function on \([0,1]\) taking only rational values be constant? What if it takes only irrational values?
+  hint: |-
+    A nondegenerate image interval contains both kinds of numbers.
+  solution: |-
+    Yes in both cases. Two distinct outputs force every intermediate real number to occur. By density there are both rational and irrational numbers strictly between those outputs, contradicting either restriction.
+
+- number: 18
+  title: From local bounds to a global bound
+  problem: |-
+    A function on \(I=[a,b]\) is bounded in some relative neighborhood of each point. Without assuming continuity, prove that it is bounded on \(I\).
+  hint: |-
+    If the outputs become arbitrarily large, extract a convergent subsequence of their inputs.
+  solution: |-
+    Otherwise take \(x_n\in I\) with \(|f(x_n)|>n\). A subsequence \(x_{n_k}\) tends to some \(c\in I\) by Bolzano–Weierstrass and closedness. Eventually these inputs lie in a neighborhood of \(c\) where \(|f|\) has a finite bound, contradicting \(|f(x_{n_k})|>n_k\).
+
+- number: 19
+  title: Local bounds on an open interval
+  problem: |-
+    Give a continuous function on \((a,b)\) bounded near every point but unbounded on the whole interval.
+  hint: |-
+    Allow a denominator to approach zero at an excluded endpoint.
+  solution: |-
+    Take \(g(x)=1/(x-a)\). This is continuous and satisfies \(0<g(x)\le2/(c-a)\) for domain points with \(|x-c|<(c-a)/2\). Yet \(x_n=a+(b-a)/(n+1)\) gives \(g(x_n)=(n+1)/(b-a)\to\infty\).

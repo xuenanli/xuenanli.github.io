@@ -1,0 +1,159 @@
+- number: 1
+  title: Four alternating series
+  problem: |-
+    Classify each series \(\sum_{n=1}^{\infty}(-1)^{n+1}u_n\) as absolutely convergent, conditionally convergent or divergent.
+    (a) \(u_n=1/(n^2+1)\).
+    (b) \(u_n=1/(n+1)\).
+    (c) \(u_n=n/(n+2)\).
+    (d) \(u_n=(\ln n)/n\).
+  hint: |-
+    First test whether \(u_n\to0\). For (d), differentiate \((\ln x)/x\) to check eventual monotonicity.
+  solution: |-
+    (a) Absolute convergence follows from \(0<u_n\le 1/n^2\).
+    (b) The magnitudes decrease to zero, but their sum is a tail of the harmonic series. Convergence is conditional.
+    (c) The magnitudes tend to \(1\). The series diverges by the term test.
+    (d) The derivative \((1-\ln x)/x^2\) is negative for \(x>e\), and \((\ln n)/n\to0\). The alternating series converges on discarding its first two terms. Absolute convergence fails since \(u_n\ge1/n\) for \(n\ge3\), so convergence is conditional.
+
+- number: 2
+  title: Error after a partial sum
+  problem: |-
+    Let \(z_n>0\) decrease to zero. Write \(s_n=\sum_{k=1}^n(-1)^{k+1}z_k\) and \(s=\lim s_n\). Prove that \(|s-s_n|\le z_{n+1}\).
+  hint: |-
+    Compare two partial sums with indices differing by two.
+  solution: |-
+    The differences \(s_{2j+2}-s_{2j}=z_{2j+1}-z_{2j+2}\ge0\) and \(s_{2j+1}-s_{2j-1}=-z_{2j}+z_{2j+1}\le0\) show that the even sums increase to \(s\) and the odd sums decrease to \(s\). Thus \(s\) is between \(s_n\) and \(s_{n+1}\) in either parity. The length of this interval is \(|s_{n+1}-s_n|=z_{n+1}\).
+
+- number: 3
+  title: Alternation without decreasing magnitudes
+  problem: |-
+    Find a positive sequence \(z_n\to0\) for which the magnitudes fail to decrease and \(\sum(-1)^{n+1}z_n\) diverges.
+  hint: |-
+    Arrange for the sum of the two terms in pair \(k\) to equal \(1/k\).
+  solution: |-
+    Put \(z_{2k-1}=2/k\) and \(z_{2k}=1/k\). Both subsequences tend to zero, while \(z_{2k+1}>z_{2k}\) for \(k>1\). The even partial sum through pair \(m\) is \(\sum_{k=1}^m(2/k-1/k)=\sum_{k=1}^m1/k\), which is unbounded.
+
+- number: 4
+  title: The alternating test from Dirichlet’s test
+  problem: |-
+    Deduce Theorem 9.3.2 from Theorem 9.3.4.
+  hint: |-
+    Separate the sign from the magnitude of each summand.
+  solution: |-
+    Write \(x_n=z_n\) and \(y_n=(-1)^{n+1}\). The partial sums of the \(y_n\) are \(1\) at odd indices and \(0\) at even indices. Since \(x_n\) decreases to zero, Dirichlet’s test gives convergence of \(\sum x_n y_n\).
+
+- number: 5
+  title: Pairs of equal signs
+  problem: |-
+    The signs of the harmonic series repeat in the order \(+,-,-,+\). Does \(1-\tfrac12-\tfrac13+\tfrac14+\tfrac15-\tfrac16-\tfrac17+\cdots\) converge?
+  hint: |-
+    Compute the partial sums of the signs over one period.
+  solution: |-
+    Let \(y_n\) be the sign at position \(n\). The partial sums of \(\sum y_n\) repeat \(1,0,-1,0\), since a period sums to zero. Apply Dirichlet’s test with \(x_n=1/n\). The convergence is conditional because the absolute values sum to the harmonic series.
+
+- number: 6
+  title: Increasing the denominator exponent
+  problem: |-
+    Suppose \(p<q\) are real and \(\sum a_n/n^p\) converges. Show that \(\sum a_n/n^q\) converges.
+  hint: |-
+    Keep the given summands as one factor and use a decreasing weight.
+  solution: |-
+    The partial sums of \(y_n=a_n/n^p\) are bounded. The weights \(x_n=n^{p-q}\) decrease to zero since \(p-q<0\). By Dirichlet’s test \(\sum x_n y_n=\sum a_n/n^q\) converges.
+
+- number: 7
+  title: Powers of a logarithm
+  problem: |-
+    For \(p,q>0\), prove convergence of \(\sum_{n=1}^{\infty}(-1)^n(\ln n)^p/n^q\).
+  hint: |-
+    Take \(t=\ln x\) to study the magnitudes as \(x\to\infty\).
+  solution: |-
+    For \(t>0\), the magnitude is \(g(t)=t^p e^{-qt}\) with derivative \(t^{p-1}e^{-qt}(p-qt)\), so it decreases for \(t>p/q\). Choose an integer \(m>p\). Since \(e^{qt}\ge(qt)^m/m!\), we have \(0\le g(t)\le m!t^{p-m}/q^m\to0\). The alternating series test now applies to the tail.
+
+- number: 8
+  title: Neighboring powers
+  problem: |-
+    Determine the convergence of the series with the following terms, starting at \(n=1\).
+    (a) \((-1)^n n^n/(n+1)^{n+1}\).
+    (b) \(n^n/(n+1)^{n+1}\).
+    (c) \((-1)^n(n+1)^n/n^n\).
+    (d) \((n+1)^n/n^{n+1}\).
+  hint: |-
+    Use \((1+1/n)^n\to e\). For (a), study the logarithm of \(x^x/(x+1)^{x+1}\).
+  solution: |-
+    (a) and (b) Put \(u_n=n^n/(n+1)^{n+1}\). The function \(x\ln x-(x+1)\ln(x+1)\) has derivative \(\ln(x/(x+1))<0\), so \(u_n\) decreases. Since \(nu_n=(1+1/n)^{-n-1}\to e^{-1}\), we have \(u_n\to0\) but \(\sum u_n\) diverges by limit comparison with \(1/n\). Thus (a) is conditionally convergent and (b) diverges.
+    (c) The magnitudes tend to \(e\), so the terms fail to tend to zero. The series diverges.
+    (d) Multiplying the positive term by \(n\) gives \((1+1/n)^n\to e\). Limit comparison with the harmonic series proves divergence.
+
+- number: 9
+  title: An exponential weight
+  problem: |-
+    Assume that the partial sums of \(\sum a_n\) are bounded. Prove that \(\sum_{n=1}^{\infty} a_ne^{-nt}\) converges for each \(t>0\).
+  hint: |-
+    For fixed \(t>0\), compare successive weights or bound \(a_n\) by a difference of partial sums.
+  solution: |-
+    If \(|s_n|\le B\) and \(s_0=0\), then \(|a_n|=|s_n-s_{n-1}|\le2B\). Hence \(\sum |a_n|e^{-nt}\le 2B\sum(e^{-t})^n<\infty\) since \(0<e^{-t}<1\). This gives absolute convergence.
+
+- number: 10
+  title: A series expressed through partial sums
+  problem: |-
+    Write \(s_n=\sum_{k=1}^n a_k\) and suppose \((s_n)\) is bounded. Prove that \(\sum_{n=1}^{\infty}a_n/n=\sum_{n=1}^{\infty}s_n/[n(n+1)]\).
+  hint: |-
+    In Abel’s lemma use \(x_k=1/k\) and \(y_k=a_k\).
+  solution: |-
+    Through index \(m\), summation by parts gives \(\sum_{k=1}^m a_k/k=s_m/m+\sum_{k=1}^{m-1}s_k(1/k-1/(k+1))\). The first term tends to zero. The other sum converges absolutely as \(m\to\infty\), since its terms are bounded in magnitude by \(B/[k(k+1)]\) with \(B=\sup|s_k|\). The difference of reciprocals is \(1/[k(k+1)]\), giving the identity.
+
+- number: 11
+  title: Increasing blocks of signs
+  problem: |-
+    Consider the series with terms \(\sigma_n/n\), where the signs are one plus, two minuses, three pluses, four minuses, and so on. Can Dirichlet’s test be applied directly to the signs and the weights \(1/n\)? Prove convergence.
+  hint: |-
+    Block \(j\) ends at \(T_j=j(j+1)/2\). Bound the partial sum of the signs inside a block using its two endpoints.
+  solution: |-
+    With \(S_n=\sum_{k=1}^n\sigma_k\), we have \(S_{T_{2m}}=-m\) and \(S_{T_{2m-1}}=m\). Thus the signs have unbounded partial sums, ruling out this direct application of Dirichlet’s test.
+    In block \(j\) the sums vary monotonically between their endpoint values, so \(|S_n|\le j\). Since \(n>T_{j-1}\), we have \(j<1+\sqrt{2n}\). Abel’s lemma gives \(\sum_{k=1}^m\sigma_k/k=S_m/m+\sum_{k=1}^{m-1}S_k/[k(k+1)]\). The first term vanishes in the limit and the series on the right converges absolutely by comparison with \(\sum k^{-3/2}\). Hence the given series converges.
+
+- number: 12
+  title: A finite variation criterion
+  problem: |-
+    In Dirichlet’s test keep \(x_n\to0\) and bounded partial sums of \(\sum y_n\). Replace monotonicity of \(x_n\) by \(\sum|x_n-x_{n+1}|<\infty\). Prove that \(\sum x_ny_n\) still converges.
+  hint: |-
+    Use Abel’s lemma starting at index one and estimate the series of weighted differences.
+  solution: |-
+    If \(s_n=\sum_{k=1}^n y_k\) and \(|s_n|\le B\), then \(\sum_{k=1}^m x_ky_k=x_ms_m+\sum_{k=1}^{m-1}(x_k-x_{k+1})s_k\). The product \(x_ms_m\) tends to zero and the second term has an absolutely convergent limit by comparison with \(B\sum|x_k-x_{k+1}|\).
+
+- number: 13
+  title: Variation of a sum
+  problem: |-
+    Let \((a_n)\) be bounded and decreasing and \((b_n)\) bounded and increasing. For \(x_n=a_n+b_n\), prove that \(\sum |x_n-x_{n+1}|\) converges.
+  hint: |-
+    Bound each difference by the sum of the changes of the two monotone sequences.
+  solution: |-
+    Monotonicity gives \(|x_n-x_{n+1}|\le(a_n-a_{n+1})+(b_{n+1}-b_n)\). Summing to \(m\) gives the upper bound \(a_1-a_{m+1}+b_{m+1}-b_1\), which is bounded independently of \(m\). The partial sums of the series are increasing and bounded above.
+
+- number: 14
+  title: Sublinear partial sums
+  problem: |-
+    Suppose \(|s_n|\le Mn^r\), where \(s_n=\sum_{k=1}^n a_k\) and \(r<1\). Prove convergence of \(\sum a_n/n\).
+  hint: |-
+    The finite identity in Exercise 10 holds even if \(s_n\) is unbounded.
+  solution: |-
+    Summation by parts gives \(\sum_{k=1}^m a_k/k=s_m/m+\sum_{k=1}^{m-1}s_k/[k(k+1)]\). We have \(|s_m|/m\le Mm^{r-1}\to0\). Moreover \(|s_k|/[k(k+1)]\le M/k^{2-r}\), with \(2-r>1\). Absolute convergence of the latter sum proves the claim.
+
+- number: 15
+  title: Transformations preserving convergence
+  problem: |-
+    Given a convergent series \(\sum a_n\), decide whether each choice of \(b_n\) always yields a convergent \(\sum b_n\). Prove each assertion or supply a counterexample.
+    (a) \(a_n/n\).
+    (b) \(\sqrt{a_n}/n\), assuming \(a_n\ge0\).
+    (c) \(a_n\sin n\).
+    (d) \(\sqrt{a_n/n}\), assuming \(a_n\ge0\).
+    (e) \(n^{1/n}a_n\).
+    (f) \(a_n/(1+|a_n|)\).
+  hint: |-
+    For (a) and (e) use monotone weights on a tail. In (b) use Cauchy–Schwarz. For (c) try \(a_n=\sin n/n\), for (d) try a logarithmic correction to \(1/n\), and for (f) try blocks \(t,t,-2t\).
+  solution: |-
+    (a) Yes. The weight \(1/n\) decreases to zero, so Abel’s test applies.
+    (b) Yes. By Cauchy–Schwarz the nonnegative partial sums are bounded by \((\sum a_n)^{1/2}(\sum 1/n^2)^{1/2}\).
+    (c) No. With \(a_n=\sin n/n\), Example 9.3.6 gives convergence. But \(b_n=(1-\cos(2n))/(2n)\). The cosine series with weights \(1/(2n)\) converges by the same example, while the harmonic part diverges.
+    (d) No. Put \(a_1=0\) and \(a_n=1/[n(\ln n)^2]\) for \(n\ge2\). The integral test after \(u=\ln x\) gives convergence of \(\sum a_n\) and divergence of \(\sum b_n=\sum_{n\ge2}1/(n\ln n)\).
+    (e) Yes. Since \((\ln x)/x\) decreases to zero for \(x>e\), \(n^{1/n}\) decreases to \(1\) from \(n=3\) onward. Abel’s test applies to the tail.
+    (f) No. For block \(k\), put \(t=1/\sqrt{k}\) and use the three terms \(t,t,-2t\). Each block sums to zero and intermediate sums are at most \(2t\) in magnitude, so \(\sum a_n=0\). A transformed block has sum \(2t/(1+t)-2t/(1+2t)=2t^2/[(1+t)(1+2t)]\ge1/(3k)\). The partial sums at block endpoints are unbounded.

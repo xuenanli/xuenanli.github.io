@@ -1,0 +1,145 @@
+- number: 1
+  title: Finitely many negative terms
+  problem: |-
+    Suppose \(\sum a_n\) converges and only finitely many terms are negative. Prove absolute convergence.
+  hint: |-
+    Find an index after which the two series agree term by term.
+  solution: |-
+    Choose \(N\) beyond all negative terms. For \(n\ge N\), \(|a_n|=a_n\), so the series of absolute values has a convergent tail. Its first \(N-1\) terms add a finite amount.
+
+- number: 2
+  title: Separating the signs
+  problem: |-
+    Suppose \(\sum a_n\) converges conditionally. Show that its positive terms sum to \(+\infty\) and its negative terms sum to \(-\infty\).
+  hint: |-
+    Express the positive and negative parts in terms of \(a_n\) and \(|a_n|\).
+  solution: |-
+    Set \(S_n=\sum_{k=1}^n a_k\) and \(T_n=\sum_{k=1}^n|a_k|\). Then \(S_n\) has a finite limit while \(T_n\) increases to infinity. The positive terms through \(n\) sum to \((T_n+S_n)/2\to+\infty\). The negative terms sum to \((S_n-T_n)/2\to-\infty\).
+
+- number: 3
+  title: Rearranging toward infinity
+  problem: |-
+    Rearrange any conditionally convergent real series so that its partial sums tend to \(+\infty\).
+  hint: |-
+    At stage \(k\), allow for the size of the next negative term before inserting it.
+  solution: |-
+    List the negative terms in order as \(-b_k\), with \(b_k>0\). At stage \(k\), append at least one unused positive term, continuing in order until the sum exceeds \(k+b_k\). Append \(-b_k\) and one unused zero if available. Exercise 2 ensures each stage is finite. Every list is exhausted, and the sum ends stage \(k\) above \(k\). During stage \(k+1\) it stays above \(k\), so all partial sums tend to \(+\infty\).
+
+- number: 4
+  title: The absolute tail in Theorem 9.1.5
+  problem: |-
+    Identify the precise step in the rearrangement proof that uses absolute convergence.
+  hint: |-
+    Which sums can contain gaps in the original order?
+  solution: |-
+    After the first \(N\) indices have been included, the missing indices in a finite partial sum may form an arbitrary subset of the tail. Their total contribution in absolute value is bounded by \(\sum_{n>N}|x_n|\), which can be made arbitrarily small. Ordinary convergence controls consecutive tails and does not supply this subset estimate.
+
+- number: 5
+  title: Absolute convergence after a permutation
+  problem: |-
+    If \(\sum a_n\) converges absolutely and \(\sigma\) permutes the positive integers, must \(\sum a_{\sigma(n)}\) also converge absolutely?
+  hint: |-
+    Apply Theorem 9.1.5 to the nonnegative terms.
+  solution: |-
+    Yes. The series \(\sum |a_n|\) is itself absolutely convergent. Theorem 9.1.5 gives \(\sum |a_{\sigma(n)}|=\sum |a_n|<\infty\).
+
+- number: 6
+  title: A telescoping product
+  problem: |-
+    Compute \(\sum_{k=2}^n\ln(1-1/k^2)\), take its limit and determine whether the series converges absolutely.
+  hint: |-
+    Split \(1-1/k^2\) into \((k-1)/k\) and \((k+1)/k\).
+  solution: |-
+    The product of the first factors is \(1/n\) and that of the second factors is \((n+1)/2\). Thus the sum is \(\ln((n+1)/(2n))\to-\ln 2\). All the logarithms are negative, so the sum of the absolute values is \(\ln 2\).
+
+- number: 7
+  title: Bounded multipliers
+  problem: |-
+    Let \((b_n)\) be bounded. (a) Prove that absolute convergence of \(\sum a_n\) implies absolute convergence of \(\sum a_nb_n\). (b) Find a conditionally convergent \(\sum a_n\) for which a bounded multiplier gives a divergent series.
+  hint: |-
+    For (b), choose the multipliers to remove the signs.
+  solution: |-
+    (a) If \(|b_n|\le M\), then \(|a_nb_n|\le M|a_n|\), so comparison proves the assertion.
+    (b) Take \(a_n=(-1)^{n+1}/n\) and \(b_n=(-1)^{n+1}\). The first series converges conditionally, but the product terms form the harmonic series.
+
+- number: 8
+  title: Squaring the terms
+  problem: |-
+    Give a convergent real series whose squared terms have a divergent sum.
+  hint: |-
+    Choose the magnitudes so that squaring gives \(1/n\).
+  solution: |-
+    Take \(a_n=(-1)^{n+1}/\sqrt n\). The magnitudes decrease to zero, so the alternating series converges. The squared terms sum to \(\sum 1/n\), which diverges.
+
+- number: 9
+  title: A necessary decay estimate
+  problem: |-
+    Suppose \(a_n>0\) decreases and \(\sum a_n\) converges. Show that \(na_n\to0\).
+  hint: |-
+    Compare \(a_n\) with all the terms from \(\lfloor n/2\rfloor+1\) through \(n\).
+  solution: |-
+    Let \(m=\lfloor n/2\rfloor\) and \(s_j=\sum_{k=1}^j a_k\). Then \(0\le na_n/2\le(n-m)a_n\le s_n-s_m\). Both partial sums tend to the same limit, so squeezing gives \(na_n\to0\).
+
+- number: 10
+  title: The converse decay estimate
+  problem: |-
+    Find a positive decreasing sequence with \(na_n\to0\) whose series diverges.
+  hint: |-
+    Try a harmonic term divided by a slowly growing logarithm.
+  solution: |-
+    For \(n\ge2\) put \(a_n=1/(n\ln n)\) and set \(a_1=1\). The terms decrease and \(na_n=1/\ln n\to0\). For \(2^k\le n<2^{k+1}\) the block of \(2^k\) terms has sum at least \(1/(2(k+1)\ln 2)\). Summing these bounds gives a divergent harmonic tail.
+
+- number: 11
+  title: A quadratic scale
+  problem: |-
+    Assume \(n^2a_n\) has a finite real limit. Prove absolute convergence of \(\sum a_n\).
+  hint: |-
+    A convergent sequence is bounded.
+  solution: |-
+    There is \(M\) such that \(|n^2a_n|\le M\) for all \(n\). Hence \(|a_n|\le M/n^2\), and comparison with the convergent series of reciprocal squares proves the claim.
+
+- number: 12
+  title: A parameter in the denominator
+  problem: |-
+    For \(a>0\), determine exactly when \(\sum_{n=1}^\infty(1+a^n)^{-1}\) converges.
+  hint: |-
+    Compare \(a^n\) with \(1\) in one range and use a geometric series in the other.
+  solution: |-
+    If \(0<a\le1\), each term is at least \(1/2\), so the series diverges. If \(a>1\), the terms are bounded above by \(a^{-n}\). This geometric majorant converges.
+
+- number: 13
+  title: Two square-root differences
+  problem: |-
+    Let \(d_n=\sqrt{n+1}-\sqrt n\). Determine whether the series with terms (a) \(d_n/\sqrt n\) and (b) \(d_n/n\) converge.
+  hint: |-
+    Multiply numerator and denominator by the conjugate.
+  solution: |-
+    We have \(\sqrt n\,d_n=1/(\sqrt{1+1/n}+1)\to1/2\). Thus (a) has limit ratio \(1/2\) to \(1/n\) and diverges. In (b) the limit ratio to \(1/n^{3/2}\) is \(1/2\), so the series converges.
+
+- number: 14
+  title: Convergence of every subseries
+  problem: |-
+    For strictly increasing indices \(n_k\), call \(\sum a_{n_k}\) a subseries. Show that every subseries converges exactly when the full series converges absolutely.
+  hint: |-
+    For the reverse direction, take all indices first and then restrict to the positive terms.
+  solution: |-
+    Under absolute convergence, every partial sum of \(\sum|a_{n_k}|\) is bounded by \(\sum|a_n|\). Thus each subseries converges absolutely. Conversely, taking \(n_k=k\) gives convergence of the entire series. If it were conditional, Exercise 2 would give a divergent positive subseries.
+
+- number: 15
+  title: Nonnegative double sums
+  problem: |-
+    Let \(a_{ij}\ge0\) for \(i,j\ge1\). List the entries as \(c_k\), using each index pair exactly once. Prove that \(\sum_i\sum_j a_{ij}\) is finite if and only if \(\sum_k c_k\) is finite and that the two sums then agree.
+  hint: |-
+    Compare each order of summation with the supremum of finite rectangular sums.
+  solution: |-
+    Put \(B=\sup_{m,n}\sum_{i=1}^m\sum_{j=1}^n a_{ij}\), allowing infinity. Every finite initial segment of the enumeration lies in some rectangle, and every rectangle lies in a sufficiently long initial segment. Nonnegativity therefore gives \(\sum_k c_k=B\).
+    For fixed \(m\), letting \(n\) increase gives \(\sum_{i=1}^m\sum_{j=1}^\infty a_{ij}\), since there are only \(m\) rows. Taking the supremum over \(m\) gives \(B\) again. If \(B\) is finite every row sum is finite, and both summation procedures converge to \(B\).
+
+- number: 16
+  title: Order matters for signed double sums
+  problem: |-
+    Let \(a_{ij}=1\) for \(i-j=1\), \(a_{ij}=-1\) for \(i-j=-1\), and \(a_{ij}=0\) otherwise, with \(i,j\ge1\). Evaluate the two iterated sums.
+  hint: |-
+    Write down the first row and first column separately.
+  solution: |-
+    The first row sums to \(-1\), and every later row contains a cancelling pair. Hence \(\sum_i\sum_j a_{ij}=-1\). The first column sums to \(1\), and every later column sums to zero. Thus \(\sum_j\sum_i a_{ij}=1\).

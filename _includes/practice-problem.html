@@ -1,0 +1,20 @@
+{% capture label %}Exercise{% if include.number %} {{ include.number }}{% endif %}.{% if include.title %} {{ include.title | escape }}{% endif %}{% endcapture %}
+<section class="exercise" id="{% if include.id %}{{ include.id }}{% else %}exercise-{{ include.number }}{% endif %}">
+  <h3>{{ label }}</h3>
+  <p>{{ include.problem | escape | newline_to_br }}</p>
+  {% if include.hint %}
+    <details>
+      <summary><span>Show</span><span>Hide</span> hint<span class="proof-label"> for {{ label }}</span></summary>
+      <p>{{ include.hint | escape | newline_to_br }}</p>
+    </details>
+  {% endif %}
+  {% if include.solution %}
+    <details>
+      <summary><span>Show</span><span>Hide</span> solution<span class="proof-label"> for {{ label }}</span></summary>
+      <p>{{ include.solution | escape | newline_to_br }}</p>
+      {% if include.solution_figure %}
+        {% include {{ include.solution_figure }} number=include.number %}
+      {% endif %}
+    </details>
+  {% endif %}
+</section>

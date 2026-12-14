@@ -1,0 +1,233 @@
+- number: 1
+  title: Reading a formula for a sequence
+  problem: |-
+    Write out the first five terms of each sequence, starting at \(n=1\).
+    (a) \(x_n=1+(-1)^n\).
+    (b) \(x_n=\dfrac{(-1)^n}{n}\).
+    (c) \(x_n=\dfrac{1}{n(n+1)}\).
+    (d) \(x_n=\dfrac{1}{n^2+2}\).
+  hint: |-
+    Substitute \(n=1,2,3,4,5\). For the first two sequences, check the sign of \((-1)^n\) for odd and even indices.
+  solution: |-
+    (a) Adding \(1\) to the alternating values \(-1,1\) gives \(0,2,0,2,0\).
+    (b) Dividing each sign by its index gives \(-1,\frac12,-\frac13,\frac14,-\frac15\).
+    (c) The products of consecutive integers give the denominators, so the terms are \(\frac12,\frac16,\frac1{12},\frac1{20},\frac1{30}\).
+    (d) Adding \(2\) to each square gives the denominators, so the terms are \(\frac13,\frac16,\frac1{11},\frac1{18},\frac1{27}\).
+
+- number: 2
+  title: Finding a possible formula
+  problem: |-
+    For each list, suggest a formula for \(x_n\) that produces the four given terms when \(n=1,2,3,4\).
+    (a) \(5,7,9,11,\ldots\)
+    (b) \(\frac12,-\frac14,\frac18,-\frac1{16},\ldots\)
+    (c) \(\frac12,\frac23,\frac34,\frac45,\ldots\)
+    (d) \(1,4,9,16,\ldots\)
+  hint: |-
+    Compare successive differences in (a) and successive ratios in (b). In (c) and (d), look for the index \(n\) in the term.
+  solution: |-
+    (a) Starting at \(5\) and adding \(2\) at each step gives \(x_n=5+2(n-1)=2n+3\).
+    (b) Each step multiplies the preceding term by \(-\frac12\), giving \(x_n=\frac12(-\frac12)^{n-1}\).
+    (c) The denominator exceeds the numerator by \(1\), giving \(x_n=n/(n+1)\).
+    (d) The terms are consecutive squares, so \(x_n=n^2\).
+    These are possible continuations. Four terms alone do not determine a unique sequence.
+
+- number: 3
+  title: Computing terms from a recurrence
+  problem: |-
+    Compute the first five terms of each sequence, including the given initial terms.
+    (a) \(x_1=1,\quad x_{n+1}=3x_n+1\).
+    (b) \(y_1=2,\quad y_{n+1}=\frac12\left(y_n+\frac2{y_n}\right)\).
+    (c) \(z_1=1,\ z_2=2,\quad z_{n+2}=\dfrac{z_{n+1}+z_n}{z_{n+1}-z_n}\).
+    (d) \(s_1=3,\ s_2=5,\quad s_{n+2}=s_n+s_{n+1}\).
+  hint: |-
+    Keep exact fractions in (b). Each step in (c) and (d) uses the two most recent terms.
+  solution: |-
+    (a) Multiplying by \(3\) and adding \(1\) gives \(1,4,13,40,121\).
+    (b) If \(y_n=p/q\), then \(y_{n+1}=(p^2+2q^2)/(2pq)\). Starting with \(p=2,\ q=1\) gives
+    \[2,\quad \frac32,\quad \frac{17}{12},\quad \frac{577}{408},\quad \frac{665857}{470832}.\]
+    (c) We get \(z_3=3/1=3,\ z_4=5/1=5,\ z_5=8/2=4\). The list is \(1,2,3,5,4\).
+    (d) Adding the preceding two terms gives \(3,5,8,13,21\).
+
+- number: 4
+  title: A constant divided by the index
+  problem: |-
+    For any fixed \(b\in\mathbb R\), use the definition of convergence to prove that \(b/n\to0\).
+  hint: |-
+    Solve \(|b|/n<\varepsilon\) for \(n\).
+  solution: |-
+    Given \(\varepsilon>0\), the Archimedean property gives \(K\in\mathbb N\) with \(K>|b|/\varepsilon\). For every \(n\ge K\),
+    \[\left|\frac bn-0\right|=\frac{|b|}{n}\le\frac{|b|}{K}<\varepsilon.\]
+    This proves the claim for every real \(b\), including \(b=0\).
+
+- number: 5
+  title: Limits of rational expressions
+  problem: |-
+    Prove each limit directly from the definition of convergence.
+    (a) \(\dfrac{n}{n^2+1}\to0\).
+    (b) \(\dfrac{2n}{n+1}\to2\).
+    (c) \(\dfrac{3n+1}{2n+5}\to\dfrac32\).
+    (d) \(\dfrac{n^2-1}{2n^2+3}\to\dfrac12\).
+  hint: |-
+    Subtract the proposed limit and combine the fractions. Bound the absolute error by a constant times \(1/n\) or \(1/n^2\).
+  solution: |-
+    Fix \(\varepsilon>0\). In each part choose a natural number \(K\) as indicated. The estimates hold for all \(n\ge K\).
+    (a) Choose \(K>1/\varepsilon\). Then
+    \[\left|\frac{n}{n^2+1}-0\right|<\frac1n\le\frac1K<\varepsilon.\]
+    (b) Choose \(K>2/\varepsilon\). Then
+    \[\left|\frac{2n}{n+1}-2\right|=\frac2{n+1}<\frac2K<\varepsilon.\]
+    (c) Choose \(K>13/(4\varepsilon)\). Then
+    \[\left|\frac{3n+1}{2n+5}-\frac32\right|=\frac{13}{4n+10}<\frac{13}{4K}<\varepsilon.\]
+    (d) Choose \(K>\sqrt{5/(4\varepsilon)}\). Then
+    \[\left|\frac{n^2-1}{2n^2+3}-\frac12\right|=\frac5{4n^2+6}<\frac5{4K^2}<\varepsilon.\]
+
+- number: 6
+  title: Estimating the absolute error
+  problem: |-
+    For each sequence, prove the indicated limit by finding a suitable \(K(\varepsilon)\).
+    (a) \(\dfrac{1}{\sqrt{n+7}}\to0\).
+    (b) \(\dfrac{2n}{n+2}\to2\).
+    (c) \(\dfrac{\sqrt n}{n+1}\to0\).
+    (d) \(\dfrac{(-1)^n n}{n^2+1}\to0\).
+  hint: |-
+    Compare (a) and (c) with \(1/\sqrt n\). In (b), subtract \(2\) first. In (d), what happens to the alternating sign inside an absolute value?
+  solution: |-
+    Fix \(\varepsilon>0\). In each case take \(K\in\mathbb N\) as indicated and let \(n\ge K\).
+    (a) For \(K>1/\varepsilon^2\),
+    \[0<\frac1{\sqrt{n+7}}<\frac1{\sqrt n}\le\frac1{\sqrt K}<\varepsilon.\]
+    (b) For \(K>4/\varepsilon\),
+    \[\left|\frac{2n}{n+2}-2\right|=\frac4{n+2}<\frac4K<\varepsilon.\]
+    (c) For \(K>1/\varepsilon^2\),
+    \[0<\frac{\sqrt n}{n+1}<\frac{\sqrt n}{n}=\frac1{\sqrt n}\le\frac1{\sqrt K}<\varepsilon.\]
+    (d) For \(K>1/\varepsilon\),
+    \[\left|\frac{(-1)^n n}{n^2+1}\right|=\frac n{n^2+1}<\frac1n\le\frac1K<\varepsilon.\]
+
+- number: 7
+  title: A logarithmic sequence
+  problem: |-
+    Let \(x_n=1/\ln(n+1)\).
+    (a) Use the definition of convergence to show that \(x_n\to0\).
+    (b) Find an integer \(K(\varepsilon)\) that guarantees \(|x_n|<\varepsilon\) for all \(n\ge K(\varepsilon)\) when (i) \(\varepsilon=1/2\) and (ii) \(\varepsilon=1/10\).
+  hint: |-
+    Since \(\ln(n+1)>0\), the desired inequality is equivalent to \(\ln(n+1)>1/\varepsilon\). Exponentiate both sides.
+  solution: |-
+    (a) Fix \(\varepsilon>0\). We need \(n+1>e^{1/\varepsilon}\). Take \(K=\lfloor e^{1/\varepsilon}\rfloor\), the greatest integer at most \(e^{1/\varepsilon}\). For \(n\ge K\), we have \(n+1\ge K+1>e^{1/\varepsilon}\). Thus \(\ln(n+1)>1/\varepsilon\), giving \(|x_n-0|<\varepsilon\).
+    (b) (i) Since \(7<e^2<8\), take \(K=7\).
+    (ii) Since \(22{,}026<e^{10}<22{,}027\), take \(K=22{,}026\).
+
+- number: 8
+  title: Convergence and absolute values
+  problem: |-
+    Prove that \(x_n\to0\) if and only if \(|x_n|\to0\). Give an example in which \((|x_n|)\) converges while \((x_n)\) diverges.
+  hint: |-
+    Compare the two distances from zero. For the example, try alternating between two numbers with the same absolute value.
+  solution: |-
+    For every \(n\), \(\bigl||x_n|-0\bigr|=|x_n|=|x_n-0|\). Thus for each \(\varepsilon>0\), any \(K\) that works for either sequence also works for the other.
+    Take \(x_n=(-1)^n\). Then \(|x_n|=1\) for all \(n\), so \(|x_n|\to1\). If \(x_n\to x\), choosing \(\varepsilon=1\) would give a \(K\) with both \(|x_K-x|<1\) and \(|x_{K+1}-x|<1\). This contradicts
+    \[2=|x_{K+1}-x_K|\le |x_{K+1}-x|+|x_K-x|<2.\]
+
+- number: 9
+  title: Square roots near zero
+  problem: |-
+    Suppose \(x_n\ge0\) for every \(n\) and \(x_n\to0\). Prove that \(\sqrt{x_n}\to0\).
+  hint: |-
+    How small must \(x_n\) be to make \(\sqrt{x_n}<\varepsilon\)?
+  solution: |-
+    Given \(\varepsilon>0\), apply \(x_n\to0\) with tolerance \(\varepsilon^2\). There is \(K\in\mathbb N\) such that \(n\ge K\) implies \(0\le x_n=|x_n-0|<\varepsilon^2\). Taking square roots gives \(|\sqrt{x_n}-0|=\sqrt{x_n}<\varepsilon\), as required.
+
+- number: 10
+  title: Eventual positivity
+  problem: |-
+    Let \(x_n\to x\) with \(x>0\). Prove that there is an \(M\in\mathbb N\) such that \(x_n>0\) for every \(n\ge M\).
+  hint: |-
+    Choose a neighborhood of \(x\) whose left endpoint is zero.
+  solution: |-
+    Because \(x>0\), we may use \(\varepsilon=x\) in the definition of convergence. Choose \(M\) so that \(|x_n-x|<x\) whenever \(n\ge M\). Then \(-x<x_n-x<x\), or \(0<x_n<2x\). In particular, \(x_n>0\) for all \(n\ge M\).
+
+- number: 11
+  title: Differences of consecutive reciprocals
+  problem: |-
+    Prove that \(\dfrac1n-\dfrac1{n+1}\to0\).
+  hint: |-
+    Combine the two fractions and compare the result with \(1/n^2\).
+  solution: |-
+    Given \(\varepsilon>0\), take \(K\in\mathbb N\) with \(K>1/\sqrt\varepsilon\). For \(n\ge K\),
+    \[\left|\frac1n-\frac1{n+1}\right|=\frac1{n(n+1)}<\frac1{n^2}\le\frac1{K^2}<\varepsilon.\]
+    This proves convergence to zero.
+
+- number: 12
+  title: A difference involving a square root
+  problem: |-
+    Show that \(\sqrt{n^2+1}-n\to0\).
+  hint: |-
+    Multiply and divide by \(\sqrt{n^2+1}+n\). What remains in the numerator?
+  solution: |-
+    Since \(\sqrt{n^2+1}>n\), rationalizing the difference gives
+    \[0<\sqrt{n^2+1}-n=\frac{(n^2+1)-n^2}{\sqrt{n^2+1}+n}<\frac1{2n}.\]
+    Given \(\varepsilon>0\), choose \(K\in\mathbb N\) with \(K>1/(2\varepsilon)\). For \(n\ge K\) the absolute error is less than \(1/(2n)\le1/(2K)<\varepsilon\).
+
+- number: 13
+  title: Reciprocals of powers of three
+  problem: |-
+    Prove that \(1/3^n\to0\).
+  hint: |-
+    Use Bernoulli's inequality to obtain a lower bound for \((1+2)^n\).
+  solution: |-
+    Bernoulli's inequality gives \(3^n=(1+2)^n\ge1+2n\). Given \(\varepsilon>0\), choose \(K\in\mathbb N\) with \(K>1/(2\varepsilon)\). For \(n\ge K\),
+    \[0<\frac1{3^n}\le\frac1{1+2n}<\frac1{2K}<\varepsilon.\]
+
+- number: 14
+  title: A geometric term multiplied by its index
+  problem: |-
+    Fix \(b\) with \(0<b<1\). Show that \(nb^n\to0\).
+  hint: |-
+    Write \(1/b=1+a\) with \(a>0\). In the binomial expansion of \((1+a)^n\), look for a term that grows quadratically in \(n\).
+  solution: |-
+    Set \(a=1/b-1>0\). For \(n\ge2\) all terms of the binomial expansion are positive, so
+    \[b^{-n}=(1+a)^n\ge\frac{n(n-1)}2a^2.\]
+    Taking reciprocals and multiplying by \(n\) gives \(0<nb^n\le 2/((n-1)a^2)\). For any \(\varepsilon>0\), choose \(K\in\mathbb N\) with \(K>1+2/(a^2\varepsilon)\). Then \(n\ge K\) implies \(0<nb^n\le2/((K-1)a^2)<\varepsilon\).
+
+- number: 15
+  title: The nth root of twice the index
+  problem: |-
+    Prove that \((2n)^{1/n}\to1\).
+  hint: |-
+    Write \((2n)^{1/n}=1+t_n\). Raise both sides to the \(n\)th power and keep the term involving \(t_n^2\).
+  solution: |-
+    Let \(t_n=(2n)^{1/n}-1>0\). For \(n\ge2\) the binomial theorem gives
+    \[2n=(1+t_n)^n\ge\frac{n(n-1)}2t_n^2.\]
+    Hence \(t_n^2\le4/(n-1)\). Given \(\varepsilon>0\), choose \(K\in\mathbb N\) with \(K>1+4/\varepsilon^2\). Whenever \(n\ge K\),
+    \[\left|(2n)^{1/n}-1\right|=t_n\le\frac2{\sqrt{n-1}}\le\frac2{\sqrt{K-1}}<\varepsilon.\]
+
+- number: 16
+  title: A square divided by a factorial
+  problem: |-
+    Show that \(n^2/n!\to0\).
+  hint: |-
+    Expand the first three factors of \(n!\). After canceling one \(n\), bound \(n/(n-1)\) by a constant.
+  solution: |-
+    For \(n\ge3\), we have \(n/(n-1)\le2\) and \((n-3)!\ge1\). Thus
+    \[0<\frac{n^2}{n!}=\frac n{n-1}\cdot\frac1{n-2}\cdot\frac1{(n-3)!}\le\frac2{n-2}.\]
+    Given \(\varepsilon>0\), choose \(K\in\mathbb N\) with \(K>2+2/\varepsilon\). For \(n\ge K\), the upper bound is at most \(2/(K-2)<\varepsilon\).
+
+- number: 17
+  title: A power of two divided by a factorial
+  problem: |-
+    Show that \(2^n/n!\to0\).
+  hint: |-
+    Express the quotient as a product of factors \(2/k\). For \(k\ge3\), each factor is at most \(2/3\).
+  solution: |-
+    For \(n\ge3\), the first two factors have product \(2\), so
+    \[0<\frac{2^n}{n!}=2\prod_{k=3}^n\frac2k\le2\left(\frac23\right)^{n-2}.\]
+    Bernoulli's inequality gives \((3/2)^{n-2}\ge1+(n-2)/2=n/2\). Taking reciprocals yields \(2(2/3)^{n-2}\le4/n\).
+    For any \(\varepsilon>0\), choose \(K\in\mathbb N\) with \(K>\max\{2,4/\varepsilon\}\). Then \(n\ge K\) implies \(0<2^n/n!\le4/K<\varepsilon\).
+
+- number: 18
+  title: Bounds near a positive limit
+  problem: |-
+    Suppose \(x_n\to x\) and \(x>0\). Find a \(K\in\mathbb N\) such that \(x/2<x_n<2x\) whenever \(n\ge K\).
+  hint: |-
+    Compare the distances from \(x\) to the two endpoints of \((x/2,2x)\). Use the smaller distance as the tolerance.
+  solution: |-
+    Since \(x>0\), take \(\varepsilon=x/2\) and let \(K=K(x/2)\) be the index supplied by convergence. For \(n\ge K\), we have \(|x_n-x|<x/2\), so
+    \[\frac x2<x_n<\frac{3x}2<2x.\]
+    Thus the same \(K\) gives both required bounds.

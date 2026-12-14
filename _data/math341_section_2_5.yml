@@ -1,0 +1,165 @@
+- number: 1
+  title: Comparing closed intervals
+  problem: |-
+    Let \(I=[a,b]\) and \(I'=[a',b']\) be nonempty closed intervals. Prove that \(I\subseteq I'\) if and only if \(a'\le a\) and \(b\le b'\).
+  hint: |-
+    If the entire interval \(I\) lies in \(I'\), where must its two endpoints lie?
+  solution: |-
+    If \(I\subseteq I'\), then both \(a\) and \(b\) belong to \(I'\). In particular, \(a'\le a\) and \(b\le b'\).
+    Conversely, under these inequalities, any \(x\in I\) satisfies \(a'\le a\le x\le b\le b'\). Thus \(x\in I'\), proving the inclusion.
+
+- number: 2
+  title: An interval containing a bounded set
+  problem: |-
+    Prove that a nonempty set \(S\subseteq\mathbb R\) is bounded exactly when some closed bounded interval contains \(S\).
+  hint: |-
+    Use a lower bound and an upper bound as endpoints. Why are they in the correct order?
+  solution: |-
+    If \(S\) is bounded, take a lower bound \(a\) and an upper bound \(b\). Choosing \(s_0\in S\) gives \(a\le s_0\le b\), so \(a\le b\). Each \(s\in S\) satisfies \(a\le s\le b\), hence \(S\subseteq[a,b]\).
+    Conversely, if \(S\subseteq[a,b]\), then \(a\) bounds \(S\) below and \(b\) bounds it above. This is precisely boundedness.
+
+- number: 3
+  title: The smallest closed interval containing a set
+  problem: |-
+    For a nonempty bounded set \(S\subseteq\mathbb R\), put \(I_S=[\inf S,\sup S]\). Show that \(S\subseteq I_S\) and that \(I_S\subseteq J\) for every closed bounded interval \(J\) containing \(S\).
+  hint: |-
+    Write \(J=[a,b]\). Compare \(a\) with the greatest lower bound of \(S\), and \(b\) with the least upper bound.
+  solution: |-
+    Completeness gives both endpoints. Every \(s\in S\) satisfies \(\inf S\le s\le\sup S\), proving \(S\subseteq I_S\).
+    If \(S\subseteq[a,b]\), then \(a\) is a lower bound and \(b\) is an upper bound. Thus \(a\le\inf S\) and \(\sup S\le b\). Exercise 1 now gives \(I_S\subseteq[a,b]\).
+
+- number: 4
+  title: Finding points on both sides in Case (ii)
+  problem: |-
+    In Case (ii) of Theorem 2.5.1, \(S\) is bounded above and unbounded below. Let \(b=\sup S\). Given \(z<b\), explain why there are \(x,y\in S\) with \(x<z<y\).
+  hint: |-
+    Could \(z\) be a lower bound of \(S\)? Could it be an upper bound?
+  solution: |-
+    Since \(S\) is unbounded below, \(z\) fails to be a lower bound. Hence some \(x\in S\) satisfies \(x<z\). Since \(z<b=\sup S\), it also fails to be an upper bound. Hence some \(y\in S\) satisfies \(z<y\). The interval property then gives \(z\in[x,y]\subseteq S\).
+
+- number: 5
+  title: Proving Case (iv) of the characterization theorem
+  problem: |-
+    Suppose \(S\subseteq\mathbb R\) is unbounded both above and below. Whenever \(x,y\in S\) with \(x<y\), assume \([x,y]\subseteq S\). Complete Case (iv) of Theorem 2.5.1 by identifying \(S\).
+  hint: |-
+    Start with an arbitrary real number \(z\). Find two members of \(S\) that enclose it.
+  solution: |-
+    Fix \(z\in\mathbb R\). The absence of a lower bound gives some \(x\in S\) with \(x<z\). The absence of an upper bound gives some \(y\in S\) with \(z<y\). The hypothesis yields \(z\in[x,y]\subseteq S\). Since \(z\) was arbitrary, \(\mathbb R\subseteq S\), so \(S=\mathbb R\).
+
+- number: 6
+  title: How the endpoints move
+  problem: |-
+    Let \(I_n=[a_n,b_n]\) be nonempty closed intervals with \(I_{n+1}\subseteq I_n\) for every \(n\in\mathbb N\). Prove that \(a_1\le a_2\le\cdots\) and \(b_1\ge b_2\ge\cdots\).
+  hint: |-
+    Apply Exercise 1 to two successive intervals. Which interval plays the role of the smaller one?
+  solution: |-
+    Fix \(n\). Since \([a_{n+1},b_{n+1}]\subseteq[a_n,b_n]\), Exercise 1 gives \(a_n\le a_{n+1}\) and \(b_{n+1}\le b_n\). These inequalities hold for every \(n\), giving both chains.
+
+- number: 7
+  title: A single common endpoint
+  problem: |-
+    For \(I_n=[0,1/n]\), prove that \(\bigcap_{n=1}^{\infty}I_n=\{0\}\).
+  hint: |-
+    Check that \(0\) survives every step. For \(x>0\), how large must \(n\) be to make \(1/n<x\)?
+  solution: |-
+    Every \(I_n\) contains \(0\) and excludes all negative numbers. For any \(x>0\), the Archimedean property gives \(n\in\mathbb N\) with \(n>1/x\). Then \(1/n<x\), so \(x\notin I_n\). Only \(0\) belongs to every interval.
+
+- number: 8
+  title: Removing the endpoints
+  problem: |-
+    For \(J_n=(0,1/n)\), prove that \(\bigcap_{n=1}^{\infty}J_n=\varnothing\).
+  hint: |-
+    Compare each \(J_n\) with the corresponding closed interval in Exercise 7.
+  solution: |-
+    Since \(J_n\subseteq[0,1/n]\) for all \(n\), a common point of the \(J_n\) would belong to every interval in Exercise 7. The only candidate is \(0\), and \(0\notin J_1\). Hence the intersection is empty.
+
+- number: 9
+  title: Nested rays
+  problem: |-
+    For \(K_n=(n,\infty)\), show that \(\bigcap_{n=1}^{\infty}K_n=\varnothing\).
+  hint: |-
+    What would a point common to all these rays tell you about upper bounds of \(\mathbb N\)?
+  solution: |-
+    A common point \(x\) would satisfy \(x>n\) for every natural number \(n\). The Archimedean property supplies a natural number larger than \(x\), a contradiction.
+
+- number: 10
+  title: The full intersection of nested intervals
+  problem: |-
+    Let \(I_n=[a_n,b_n]\) be nested nonempty closed bounded intervals. Write \(\xi=\sup\{a_n\mid n\in\mathbb N\}\) and \(\eta=\inf\{b_n\mid n\in\mathbb N\}\). Show that \(\eta\) belongs to every \(I_n\) and prove that \(\bigcap_{n=1}^{\infty}I_n=[\xi,\eta]\).
+  hint: |-
+    For arbitrary \(n,k\), choose a point of \(I_{\max\{n,k\}}\). Use it to compare \(a_n\) with \(b_k\).
+  solution: |-
+    For any \(n,k\), the smaller interval \(I_{\max\{n,k\}}\) lies in both \(I_n\) and \(I_k\). A point \(t\) of this interval satisfies \(a_n\le t\le b_k\). Thus each \(a_n\) bounds all right endpoints below, and each \(b_k\) bounds all left endpoints above. Completeness gives \(\xi\) and \(\eta\).
+    In particular \(a_n\le\eta\le b_n\) for every \(n\), so \(\eta\) lies in every interval. As \(\eta\) bounds all left endpoints above, \(\xi\le\eta\).
+    A common point \(x\) is an upper bound of all \(a_n\) and a lower bound of all \(b_n\), so \(\xi\le x\le\eta\). Conversely, each such \(x\) satisfies \(a_n\le\xi\le x\le\eta\le b_n\) for every \(n\), proving the equality.
+
+- number: 11
+  title: Intervals determined by binary digits
+  problem: |-
+    For digits \(a_k\in\{0,1\}\), put \(t_n=\sum_{k=1}^n a_k2^{-k}\). Prove that the intervals \(I_n=[t_n,t_n+2^{-n}]\) from inequality (2) are nested.
+  hint: |-
+    The next digit either leaves the left endpoint fixed or moves it to the midpoint. Track the right endpoint in each case.
+  solution: |-
+    Write \(h=2^{-(n+1)}\), so \(I_n=[t_n,t_n+2h]\). Since \(t_{n+1}=t_n+a_{n+1}h\), the next interval is \([t_n,t_n+h]\) if \(a_{n+1}=0\), and \([t_n+h,t_n+2h]\) if \(a_{n+1}=1\). Either half lies in \(I_n\), proving \(I_{n+1}\subseteq I_n\).
+
+- number: 12
+  title: Two binary expansions of each fraction
+  problem: |-
+    Find both binary representations of \(3/8\) and both binary representations of \(7/16\).
+  hint: |-
+    First express each number as a sum of distinct powers of \(1/2\). At the final bisection point, either adjacent half can be chosen.
+  solution: |-
+    Since \(3/8=1/4+1/8\), its representations are \((0.011000\ldots)_2\) and \((0.010111\ldots)_2\).
+    Since \(7/16=1/4+1/8+1/16\), its representations are \((0.0111000\ldots)_2\) and \((0.0110111\ldots)_2\).
+    At the last \(1\) of a terminating expansion, the number is the midpoint. Taking the right half makes it the left endpoint, forcing all later digits to be \(0\). Taking the left half makes it the right endpoint, forcing all later digits to be \(1\).
+
+- number: 13
+  title: One third in binary
+  problem: |-
+    (a) Find the first four binary digits of \(1/3\) after the binary point.
+    (b) Determine the entire binary expansion of \(1/3\).
+  hint: |-
+    Double the fractional part at each step. Its new integer part gives the next digit. Watch for a fractional part you have seen before.
+  solution: |-
+    (a) Doubling gives \(2(1/3)=0+2/3\), then \(2(2/3)=1+1/3\). The fractional part is back to \(1/3\), so the first four digits are \(0101\).
+    (b) The same two steps repeat indefinitely. Hence \(1/3=(0.\overline{01})_2\).
+
+- number: 14
+  title: When is a finite decimal unique?
+  problem: |-
+    Suppose two finite decimals \(0.a_1\ldots a_n\) and \(0.b_1\ldots b_m\) represent the same nonzero number. Must \(n=m\) and all corresponding digits agree? Check the claim as printed, then prove it when \(a_n\ne0\) and \(b_m\ne0\).
+  hint: |-
+    First try appending a zero. Then, under the extra hypothesis, multiply by \(10^{\max\{n,m\}}\) and compare the units digits.
+  solution: |-
+    The claim needs a convention about trailing zeros. For example, \(0.5=0.50\) even though the lengths differ.
+    Now assume the last digits are nonzero. If \(n>m\), multiplying by \(10^n\) gives equal integers, one ending in \(a_n\ne0\) and the other ending in \(0\). This is impossible. Interchanging the decimals rules out \(m>n\), so \(m=n\).
+    After multiplication by \(10^n\), equal integers have the same remainder modulo \(10\), giving \(a_n=b_n\). Subtract this digit and divide by \(10\). Repeating gives \(a_k=b_k\) for every \(k\), including any initial zeros.
+
+- number: 15
+  title: A negative repeating decimal
+  problem: |-
+    Write \(-2/7\) in decimal form and identify its repeating block.
+  hint: |-
+    Divide \(2\) by \(7\) and record the remainders until the original remainder returns. Restore the sign at the end.
+  solution: |-
+    Starting with remainder \(2\), the successive digits are \(2,8,5,7,1,4\). The corresponding remainders are \(6,4,5,1,3,2\). The return to \(2\) restarts the same division, so \(-2/7=-0.\overline{285714}\).
+
+- number: 16
+  title: Repeating blocks from long division
+  problem: |-
+    Find the periodic decimal expansions of \(1/7\) and \(2/19\).
+  hint: |-
+    For a denominator \(q\) and current remainder \(r\), write \(10r=qd+r'\) with \(0\le r'<q\). Record digit \(d\) and continue with \(r'\).
+  solution: |-
+    For \(1/7\), the remainders after each digit are \(3,2,6,4,5,1\). The initial remainder \(1\) returns after six digits, giving \(1/7=0.\overline{142857}\).
+    For \(2/19\), the first nine digits are \(105263157\), leaving remainder \(17\). The next nine are \(894736842\), leaving the initial remainder \(2\). Thus \(2/19=0.\overline{105263157894736842}\).
+
+- number: 17
+  title: Converting repeating decimals to fractions
+  problem: |-
+    Express \(1.25\overline{137}\) and \(35.14\overline{653}\) as ratios of integers.
+  hint: |-
+    Both numbers have two digits before the repeating block after the decimal point. Multiply by \(100\), then by another \(1000\), and subtract to cancel the repeating tails.
+  solution: |-
+    For \(x=1.25\overline{137}\), we get \(100x=125.\overline{137}\) and \(100000x=125137.\overline{137}\). Subtraction gives \(99900x=125137-125=125012\), so \(x=31253/24975\).
+    For \(y=35.14\overline{653}\), we get \(100y=3514.\overline{653}\) and \(100000y=3514653.\overline{653}\). Thus \(99900y=3514653-3514=3511139\), giving \(y=3511139/99900\).

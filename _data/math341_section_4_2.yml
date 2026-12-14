@@ -1,0 +1,160 @@
+- number: 1
+  title: Applying the arithmetic laws
+  problem: |-
+    Evaluate the following limits using Theorem 4.2.4.
+    (a) \(\lim_{x\to1}(x+1)(2x+3)\).
+    (b) \(\lim_{x\to1}(x^2+2)/(x^2-2)\) for \(x>0\).
+    (c) \(\lim_{x\to2}\left(1/(x+1)-1/(2x)\right)\) for \(x>0\).
+    (d) \(\lim_{x\to0}(x+1)/(x^2+2)\).
+  hint: |-
+    Check the denominator limit in each quotient.
+  solution: |-
+    (a) The factors tend to \(2\) and \(5\), so the limit is \(10\).
+    (b) The quotient tends to \(3/(-1)=-3\).
+    (c) The two denominators tend to \(3\) and \(4\), so the difference tends to \(1/3-1/4=1/12\).
+    (d) The numerator tends to \(1\) and the denominator to \(2\), giving \(1/2\).
+
+- number: 2
+  title: Simplifying before taking limits
+  problem: |-
+    For positive \(x\) where each expression is defined, compute the following limits and identify the rules used.
+    (a) \(\lim_{x\to2}\sqrt{(2x+1)/(x+3)}\).
+    (b) \(\lim_{x\to2}(x^2-4)/(x-2)\).
+    (c) \(\lim_{x\to0}((x+1)^2-1)/x\).
+    (d) \(\lim_{x\to1}(\sqrt x-1)/(x-1)\).
+  hint: |-
+    Use the square-root law in Exercise 15. Cancel only at inputs different from the center.
+  solution: |-
+    (a) The quotient tends to \(5/5=1\) by the arithmetic laws, so the square root tends to \(1\).
+    (b) Factoring gives \(x+2\) for \(x\ne2\), which tends to \(4\) by addition.
+    (c) Expanding gives \(x+2\) for \(x\ne0\), with limit \(2\).
+    (d) Rationalization gives \(1/(\sqrt x+1)\) for \(x\ne1\). The square-root and quotient laws give \(1/2\).
+
+- number: 3
+  title: A difference of radicals
+  problem: |-
+    Find the limit as \(x\to0\) through positive numbers of \((\sqrt{1+2x}-\sqrt{1+3x})/(x+2x^2)\).
+  hint: |-
+    Multiply by the sum of the two radicals.
+  solution: |-
+    The new numerator is \(-x\). Cancelling \(x\) gives \(-1/[(1+2x)(\sqrt{1+2x}+\sqrt{1+3x})]\). The denominator tends to \(2\) by the square-root and arithmetic laws, so the limit is \(-1/2\).
+
+- number: 4
+  title: Damping an oscillation
+  problem: |-
+    Show that \(\cos(1/x)\) has no limit at zero, whereas \(x\cos(1/x)\to0\).
+  hint: |-
+    Use reciprocals of even and odd multiples of \(\pi\), then use a bound independent of the angle.
+  solution: |-
+    For \(u_n=1/(2n\pi)\) and \(v_n=1/((2n+1)\pi)\), the inputs approach zero and the outputs are \(1\) and \(-1\). This disproves the first limit. The bound \(|x\cos(1/x)|\le|x|\) proves the second.
+
+- number: 5
+  title: A bounded factor times a vanishing factor
+  problem: |-
+    Let \(c\) be a cluster point of \(A\). Suppose \(f,g\colon A\to\mathbb R\), \(f\) is bounded near \(c\), and \(g(x)\to0\) at \(c\). Show that \(f(x)g(x)\to0\).
+  hint: |-
+    Use one radius for boundedness and another for a suitably chosen tolerance for \(g\).
+  solution: |-
+    Choose \(r>0\) and \(B>0\) with \(|f(x)|\le B\) on the domain within \(r\) of \(c\). For \(\varepsilon>0\), choose \(s>0\) giving \(|g(x)|<\varepsilon/B\) away from \(c\). The radius \(\min\{r,s\}\) gives \(|f(x)g(x)|<\varepsilon\).
+
+- number: 6
+  title: Adding limits directly
+  problem: |-
+    Give an \(\varepsilon\)-\(\delta\) proof of the addition law in Theorem 4.2.4(a) for \(f(x)\to L\) and \(g(x)\to M\) at \(c\).
+  hint: |-
+    Assign half the tolerance to each summand.
+  solution: |-
+    Choose \(\delta_f,\delta_g>0\) for accuracy \(\varepsilon/2\) in the two given limits. When \(0<|x-c|<\min\{\delta_f,\delta_g\}\) on the common domain, \(|f(x)+g(x)-(L+M)|\le|f(x)-L|+|g(x)-M|<\varepsilon\). This proves the desired limit.
+
+- number: 7
+  title: Division by a function with nonzero limit
+  problem: |-
+    Use sequences to prove Theorem 4.2.4(b) for \(f(x)\to L\) and \(h(x)\to H\ne0\) at \(c\).
+  hint: |-
+    Verify first that \(c\) is still a cluster point after restricting to inputs with \(h(x)\ne0\).
+  solution: |-
+    Near \(c\), away from the point itself, \(|h(x)-H|<|H|/2\) forces \(|h(x)|>|H|/2\). Thus the quotient domain has \(c\) as a cluster point. For any sequence \(x_n\) in that domain approaching \(c\) with \(x_n\ne c\), we have \(f(x_n)\to L\) and \(h(x_n)\to H\). The sequence quotient rule gives \(f(x_n)/h(x_n)\to L/H\). Apply Theorem 4.1.8.
+
+- number: 8
+  title: Bounding high powers
+  problem: |-
+    For \(n\in\mathbb N\), \(n\ge3\), prove \(-x^2\le x^n\le x^2\) when \(-1<x<1\). Deduce \(\lim_{x\to0}x^n=0\) from the quadratic limit.
+  hint: |-
+    Factor \(|x|^n\) as \(|x|^2|x|^{n-2}\).
+  solution: |-
+    For \(|x|<1\), \(|x|^{n-2}\le1\), so \(|x^n|\le x^2\). This gives the asserted two inequalities. Both \(-x^2\) and \(x^2\) tend to zero, hence so does \(x^n\).
+
+- number: 9
+  title: Recovering a missing limit
+  problem: |-
+    For real functions \(f,g\) on a common domain with cluster point \(c\), suppose \(f\) has a finite limit there.
+    (a) If \(f+g\) has a limit, must \(g\) have one?
+    (b) What if \(fg\) has a limit instead?
+  hint: |-
+    Subtraction always recovers \(g\) from \(f+g\). Division needs an extra hypothesis.
+  solution: |-
+    (a) Yes. Since \(g=(f+g)-f\), the difference rule applies.
+    (b) No. At zero let \(f(x)=x\) and \(g(x)=\operatorname{sgn}(x)\). Then \(fg=|x|\to0\), whereas \(g\) has different limits from the two sides. If the limit of \(f\) were nonzero, the quotient rule would recover \(g\) near \(c\).
+
+- number: 10
+  title: Cancellation in sums and products
+  problem: |-
+    Construct \(f\) and \(g\) that both lack limits at the same point even though both \(f+g\) and \(fg\) have finite limits there.
+  hint: |-
+    Use opposite sign functions.
+  solution: |-
+    Take \(f(x)=\operatorname{sgn}(x)\) and \(g(x)=-f(x)\) at the point \(c=0\). Both oscillate between opposite values along \((-1)^n/n\). Their sum is identically zero and their product equals \(-1\) off zero. The respective limits are \(0\) and \(-1\).
+
+- number: 11
+  title: Comparing four oscillations
+  problem: |-
+    Determine whether each limit at zero exists and compute it when possible.
+    (a) \(\sin(1/x^2)\).
+    (b) \(x\sin(1/x^2)\).
+    (c) \(\operatorname{sgn}(\sin(1/x))\).
+    (d) \(\sqrt x\sin(1/x^2)\) on \(x>0\).
+  hint: |-
+    For (a) and (c) prescribe angles with opposite sine values. Use bounds for (b) and (d).
+  solution: |-
+    Let \(a_n=2\pi n+\pi/2\) and \(b_n=2\pi n+3\pi/2\). Their sines are \(1\) and \(-1\).
+    (a) Inputs \(1/\sqrt{a_n}\) and \(1/\sqrt{b_n}\) approach zero and give opposite outputs. No limit exists.
+    (b) The absolute value is bounded by \(|x|\), so the limit is zero.
+    (c) Inputs \(1/a_n\) and \(1/b_n\) approach zero with outputs \(1\) and \(-1\), ruling out a limit.
+    (d) The absolute value is bounded by \(\sqrt x\), which tends to zero since \(0<x<\varepsilon^2\) implies \(\sqrt x<\varepsilon\).
+
+- number: 12
+  title: An additive function
+  problem: |-
+    Let \(f\colon\mathbb R\to\mathbb R\) satisfy \(f(x+y)=f(x)+f(y)\) for every \(x,y\). If \(f(x)\to L\in\mathbb R\) at zero, prove that \(L=0\) and find the limit at every \(c\).
+  hint: |-
+    Compare \(f(2x)\) with \(2f(x)\). Then translate the input by \(c\).
+  solution: |-
+    As \(x\to0\), \(f(2x)\to L\) by rescaling. But \(f(2x)=2f(x)\to2L\), so uniqueness gives \(L=2L\), hence \(L=0\). Now \(f(x)=f(x-c)+f(c)\to0+f(c)\) as \(x\to c\).
+
+- number: 13
+  title: Order of composition
+  problem: |-
+    Let \(f(x)=x+1\) and put \(g(1)=0\), \(g(x)=2\) elsewhere. As \(x\to1\), compare (a) the limit of \(g(f(x))\) with \(g(\lim f(x))\) and (b) the limit of \(f(g(x))\) with \(f(\lim g(x))\).
+  hint: |-
+    Track whether the inner function reaches the exceptional argument \(1\).
+  solution: |-
+    (a) Near \(1\) we have \(x+1\ne1\), so \(g(f(x))=2\). Also \(g(\lim f(x))=g(2)=2\).
+    (b) For \(x\ne1\), \(f(g(x))=f(2)=3\), and \(f(\lim g(x))=f(2)=3\). Both comparisons yield equality.
+
+- number: 14
+  title: Absolute values
+  problem: |-
+    For a real function on \(A\) and a cluster point \(c\), prove \(f(x)\to L\) implies \(|f(x)|\to |L|\).
+  hint: |-
+    Recall the reverse triangle inequality.
+  solution: |-
+    The inequality \(\big||f(x)|-|L|\big|\le|f(x)-L|\) shows that each radius giving accuracy \(\varepsilon\) for \(f\) gives that same accuracy for \(|f|\).
+
+- number: 15
+  title: Square roots
+  problem: |-
+    Suppose \(f\ge0\) and \(f(x)\to L\) at a cluster point \(c\) of the domain. Prove \(\sqrt{f(x)}\to\sqrt L\).
+  hint: |-
+    For \(u,v\ge0\), compare \(|\sqrt u-\sqrt v|\) with \(\sqrt u+\sqrt v\).
+  solution: |-
+    We have \(L\ge0\) by the order theorem for sequences applied along domain points approaching \(c\). Also \(|\sqrt u-\sqrt v|^2\le|\sqrt u-\sqrt v|(\sqrt u+\sqrt v)=|u-v|\). Taking a radius that makes \(|f(x)-L|<\varepsilon^2\) now gives \(|\sqrt{f(x)}-\sqrt L|<\varepsilon\), including when \(L=0\).

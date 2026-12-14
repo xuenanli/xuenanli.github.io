@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% if page.draft %}<meta name="robots" content="noindex">{% endif %}
+    <title>{{ page.title | escape }} · {{ page.course | escape }}</title>
+    <link rel="stylesheet" href="https://latex.vercel.app/style.css">
+    <link rel="stylesheet" href="{{ '/assets/css/lecture-note.css' | relative_url }}">
+    {% include scripts/mathjax.html %}
+  </head>
+  <body class="latex-dark-auto">
+    <nav class="running-head" aria-label="Course">
+      <a href="{{ page.course_url | relative_url }}#schedule"><span aria-hidden="true">← </span>{{ page.course | escape }}</a>
+      <span>{{ page.term | escape }}</span>
+    </nav>
+    <main>
+      <header class="note-title">
+        <div>{% if page.lecture %}Lecture {{ page.lecture }} · {% endif %}Section {{ page.section }}</div>
+        <h1>{{ page.title | escape }}</h1>
+        <p><a href="{{ page.reading_url | escape }}">{{ page.reading | escape }}</a></p>
+      </header>
+      <article>
+        {{ content }}
+      </article>
+      {% assign exercises = site.data[page.exercise_set] | default: page.exercises %}
+      {% if exercises.size > 0 %}
+        <section id="practice" aria-labelledby="practice-title">
+          <h2 id="practice-title">Practice problems</h2>
+          {% if page.exercise_source %}
+            <p class="exercise-source">Adapted from <a href="{{ page.exercise_url | escape }}">{{ page.exercise_source | escape }}</a>.</p>
+          {% endif %}
+          <div class="practice-controls" hidden>
+            <select aria-label="Choose a practice problem" aria-controls="exercise-list">
+              <option value="all">All {{ exercises.size }} problems</option>
+              {% for item in exercises %}
+                <option value="exercise-{{ item.number | default: forloop.index }}">Exercise {{ item.number | default: forloop.index }}{% if item.title %} · {{ item.title | escape }}{% endif %}</option>
+              {% endfor %}
+            </select>
+            <button type="button" aria-controls="exercise-list">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h2c5 0 8 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3.6-1.8 5-3.8M14 9.8C15.4 7.8 17 6 19 6h2m-3-3 3 3-3 3"/>
+              </svg>
+              <span>Random problem</span>
+            </button>
+          </div>
+          <span class="proof-label" role="status"></span>
+          <div id="exercise-list">
+            {% for item in exercises %}
+              {% assign number = item.number | default: forloop.index %}
+              {% include practice-problem.html number=number title=item.title
+                problem=item.problem hint=item.hint solution=item.solution
+                solution_figure=item.solution_figure %}
+            {% endfor %}
+          </div>
+        </section>
+        <script src="{{ '/assets/js/lecture-note.js' | relative_url }}"></script>
+      {% endif %}
+    </main>
+    <footer>
+      {% assign notes = site.pages | where: "layout", "lecture-note" | where: "course_url", page.course_url | sort: "section" %}
+      {% for note in notes %}
+        {% if note.url == page.url %}
+          {% unless forloop.first %}
+            {% assign previous_index = forloop.index0 | minus: 1 %}
+            {% assign previous_note = notes[previous_index] %}
+          {% endunless %}
+          {% unless forloop.last %}
+            {% assign next_note = notes[forloop.index] %}
+          {% endunless %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+      <nav class="section-navigation" aria-label="Section navigation">
+        {% if previous_note %}
+          <a rel="prev" href="{{ previous_note.url | relative_url }}" title="{{ previous_note.title | escape }}">
+            <span aria-hidden="true">← </span>Previous section {{ previous_note.section | escape }}
+          </a>
+        {% endif %}
+        <a href="{{ page.course_url | relative_url }}#schedule">Course schedule</a>
+        {% if next_note %}
+          <a rel="next" href="{{ next_note.url | relative_url }}" title="{{ next_note.title | escape }}">
+            Next section {{ next_note.section | escape }}<span aria-hidden="true"> →</span>
+          </a>
+        {% endif %}
+      </nav>
+    </footer>
+  </body>
+</html>

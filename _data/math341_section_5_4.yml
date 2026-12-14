@@ -1,0 +1,147 @@
+- number: 1
+  title: The reciprocal away from zero
+  problem: |-
+    For \(a>0\), prove \(1/x\) uniformly continuous on \([a,\infty)\).
+  hint: |-
+    Bound the denominator in the difference from below.
+  solution: |-
+    For \(x,y\ge a\), \(|1/x-1/y|=|x-y|/(xy)\le |x-y|/a^2\). This is a Lipschitz estimate, so \(\delta=a^2\varepsilon\) works.
+
+- number: 2
+  title: The reciprocal square
+  problem: |-
+    Show \(1/x^2\) is uniformly continuous on \([1,\infty)\) but fails uniform continuity on \((0,\infty)\).
+  hint: |-
+    Factor the difference of two squares. Near zero try successive reciprocals.
+  solution: |-
+    On the first interval \(|x^{-2}-y^{-2}|=|x^{-1}-y^{-1}|(x^{-1}+y^{-1})\le2|x-y|\) by Exercise 1. On the second, \(1/n\) and \(1/(n+1)\) get arbitrarily close while their images differ by \(2n+1\). Apply Theorem 5.4.2.
+
+- number: 3
+  title: Two pairs of close inputs
+  problem: |-
+    Use Theorem 5.4.2 to disprove uniform continuity of (a) \(x^2\) on \([0,\infty)\) and (b) \(\sin(1/x)\) on \((0,\infty)\).
+  hint: |-
+    For (a) go to infinity. For (b) choose reciprocals of angles where the sine alternates between its extremes.
+  solution: |-
+    (a) Take \(x_n=n\) and \(y_n=n+1/n\). The distance tends to zero, but the output difference is \(2+1/n^2\).
+    (b) Take \(x_n=1/(2n\pi+\pi/2)\) and \(y_n=1/(2n\pi+3\pi/2)\). Both approach zero, while their images differ by \(2\).
+
+- number: 4
+  title: A rational function on the line
+  problem: |-
+    Show \(f(x)=1/(1+x^2)\) is uniformly continuous on \(\mathbb R\).
+  hint: |-
+    After factoring \(x^2-y^2\), use \(2|t|\le1+t^2\).
+  solution: |-
+    The difference has magnitude \(|x-y||x+y|/((1+x^2)(1+y^2))\). Bound \(|x+y|\) by \(|x|+|y|\). Each resulting coefficient is at most \(1/2\) since \(|t|/(1+t^2)\le1/2\) and \(1/(1+t^2)\le1\). Hence \(|f(x)-f(y)|\le |x-y|\).
+
+- number: 5
+  title: Uniform continuity of a sum
+  problem: |-
+    Prove \(f+g\) uniformly continuous on \(A\) if \(f\) and \(g\) are uniformly continuous there.
+  hint: |-
+    Divide the error equally.
+  solution: |-
+    Choose radii for \(f\) and \(g\) with error \(\varepsilon/2\) and let \(\delta\) be the smaller. For \(|x-y|<\delta\) in \(A\), the triangle inequality bounds the difference of the sums by \(|f(x)-f(y)|+|g(x)-g(y)|<\varepsilon\).
+
+- number: 6
+  title: Products of bounded functions
+  problem: |-
+    Suppose \(f\) and \(g\) are bounded and uniformly continuous on \(A\). Prove their product is uniformly continuous.
+  hint: |-
+    Add and subtract \(f(x)g(y)\).
+  solution: |-
+    Take \(M\ge1\) bounding both magnitudes. For \(x,y\in A\) the product difference is at most \(M|g(x)-g(y)|+M|f(x)-f(y)|\). Choose the smaller of the two radii for error \(\varepsilon/(2M)\). The bound is then below \(\varepsilon\).
+
+- number: 7
+  title: A product that fails
+  problem: |-
+    Show \(x\) and \(\sin x\) are uniformly continuous on \(\mathbb R\) but \(x\sin x\) is not.
+  hint: |-
+    Take a large zero \(2n\pi\) and perturb it by \(\pi/(2n)\).
+  solution: |-
+    Both factors are Lipschitz with constant \(1\), using the sine difference estimate. Take \(t_n=\pi/(2n)\), \(x_n=2n\pi\) and \(y_n=x_n+t_n\). The pairs become arbitrarily close. The sine addition formula gives \(|\sin(u+v)|\le|\sin u|+|\sin v|\), so \(1=|\sin(nt_n)|\le n|\sin t_n|\). The first product value is zero while the second has magnitude \(y_n|\sin t_n|\ge2\pi\). Apply Theorem 5.4.2.
+
+- number: 8
+  title: Uniform continuity of a composition
+  problem: |-
+    Let \(f,g\) be uniformly continuous on \(\mathbb R\). Prove \(f\circ g\) uniformly continuous there.
+  hint: |-
+    Choose the tolerance for the outer function first.
+  solution: |-
+    Given \(\varepsilon>0\), pick \(\eta>0\) so inputs within \(\eta\) have \(f\) values within \(\varepsilon\). Choose \(\delta>0\) so \(|x-y|<\delta\) implies \(|g(x)-g(y)|<\eta\). Then \(|f(g(x))-f(g(y))|<\varepsilon\) for all such pairs.
+
+- number: 9
+  title: Reciprocals of uniformly continuous functions
+  problem: |-
+    Suppose \(f\) is uniformly continuous on \(A\) and \(|f|\ge k>0\) there. Show \(1/f\) is uniformly continuous on \(A\).
+  hint: |-
+    Estimate \(|f(x)f(y)|\) from below.
+  solution: |-
+    We have \(|1/f(x)-1/f(y)|\le |f(x)-f(y)|/k^2\). A uniform radius for \(f\) with error \(k^2\varepsilon\) therefore suffices.
+
+- number: 10
+  title: Bounded domain and bounded image
+  problem: |-
+    Show that if \(A\subseteq\mathbb R\) is bounded and \(f\) uniformly continuous on \(A\), then \(f\) is bounded.
+  hint: |-
+    A convergent subsequence of inputs is Cauchy even if its limit lies outside \(A\).
+  solution: |-
+    If \(f\) were unbounded, take \(x_n\in A\) with \(|f(x_n)|>n\). Boundedness gives a convergent subsequence of inputs by Bolzano–Weierstrass. It is Cauchy, so its images are Cauchy by Theorem 5.4.7 and hence bounded. This contradicts the chosen magnitudes.
+
+- number: 11
+  title: A square root near zero
+  problem: |-
+    On \([0,1]\) show no finite \(K\) satisfies \(\sqrt x\le K|x|\) everywhere. Explain why the square root is uniformly continuous yet fails the Lipschitz condition.
+  hint: |-
+    Compare \(x=1/n^2\) with \(0\).
+  solution: |-
+    The inequality at \(x=1/n^2\) would force \(n\le K\) for all \(n\). A Lipschitz estimate with the other input \(0\) would imply exactly this impossible inequality. Uniform continuity follows from continuity on the closed bounded interval.
+
+- number: 12
+  title: Extending a uniform estimate to a half line
+  problem: |-
+    Let \(f\) be continuous on \([0,\infty)\) and uniformly continuous on \([a,\infty)\) for some \(a>0\). Show it is uniformly continuous on \([0,\infty)\).
+  hint: |-
+    Use an interval overlapping the tail by one unit.
+  solution: |-
+    For error \(\varepsilon\), take radii on \([0,a+1]\) by Theorem 5.4.3 and on \([a,\infty)\) by hypothesis. Use their minimum with \(1\). A pair closer than this either has both points at least \(a\) or has both below \(a+1\). Thus one of the two estimates always applies.
+
+- number: 13
+  title: Uniform approximation
+  problem: |-
+    For every \(\eta>0\) there is a uniformly continuous \(g_\eta\) on \(A\) with \(|f(x)-g_\eta(x)|<\eta\) throughout \(A\). Prove \(f\) is uniformly continuous.
+  hint: |-
+    Split the desired output bound into three parts.
+  solution: |-
+    Take \(\eta=\varepsilon/3\) and choose a uniform radius for \(g_\eta\) with error \(\eta\). For a pair within the radius, insert \(g_\eta(x)\) and \(g_\eta(y)\) between \(f(x)\) and \(f(y)\). Each of the three differences is below \(\eta\), so their sum is below \(\varepsilon\).
+
+- number: 14
+  title: A continuous periodic function
+  problem: |-
+    Suppose \(f\) is continuous on \(\mathbb R\) and \(f(x+p)=f(x)\) for all \(x\) with fixed \(p>0\). Prove boundedness and uniform continuity on the whole line.
+  hint: |-
+    Translate both members of a close pair by the same multiple of the period.
+  solution: |-
+    The bound on \([0,p]\) holds everywhere since every input translates into that interval by an integer multiple of \(p\), preserving its value. For uniform continuity use the smaller of \(p\) and the uniform radius for \([-p,2p]\). Translate a close pair together until the first input is in \([0,p)\). The second is then in \([-p,2p]\) and the distance is unchanged. The uniform estimate on this interval proves the claim.
+
+- number: 15
+  title: Arithmetic of Lipschitz functions
+  problem: |-
+    For Lipschitz functions \(f,g\) on \(A\), show (a) \(f+g\) is Lipschitz and (b) \(fg\) is Lipschitz if both are bounded. (c) Find a Lipschitz function on \([0,\infty)\) whose square is not Lipschitz.
+  hint: |-
+    Track the constants explicitly. For (c) try the identity.
+  solution: |-
+    Let \(K_f,K_g\) be Lipschitz constants.
+    (a) The triangle inequality gives the constant \(K_f+K_g\).
+    (b) With positive bounds \(|f|\le M_f\), \(|g|\le M_g\), insert \(f(x)g(y)\) between the product values. The difference is bounded by \((M_fK_g+M_gK_f)|x-y|\).
+    (c) The identity has constant \(1\). Its square has difference \(2n+1\) on \(n,n+1\), whose distance is \(1\). No finite constant works.
+
+- number: 16
+  title: Absolute continuity
+  problem: |-
+    An absolutely continuous function on an interval \(I\) has this property for each \(\varepsilon>0\). Some \(\delta>0\) makes \(\sum_k|f(y_k)-f(x_k)|<\varepsilon\) for every finite family of pairwise disjoint intervals \([x_k,y_k]\subseteq I\) with \(\sum_k(y_k-x_k)<\delta\). Prove that every Lipschitz function on \(I\) satisfies this definition.
+  hint: |-
+    Sum the individual Lipschitz inequalities.
+  solution: |-
+    For Lipschitz constant \(K>0\), set \(\delta=\varepsilon/K\). Then \(\sum_k|f(y_k)-f(x_k)|\le K\sum_k(y_k-x_k)<K\delta=\varepsilon\). This estimate works for every such family, regardless of the number of intervals.

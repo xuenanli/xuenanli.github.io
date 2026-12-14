@@ -1,0 +1,15 @@
+{% assign notes = site.pages | where: "layout", "lecture-note" | where: "course_url", page.url | sort: "section" %}
+{% if notes.size > 0 %}
+  <details class="course-sections">
+    <summary>Course sections</summary>
+    <nav aria-label="Course sections">
+      {% for note in notes %}
+        <a href="{{ note.url | relative_url }}">
+          <strong>{{ note.section | escape }}</strong>
+          {{ note.title | escape }}
+        </a>
+      {% endfor %}
+    </nav>
+  </details>
+  <script defer src="{{ '/assets/js/course-sections.js' | relative_url }}"></script>
+{% endif %}
