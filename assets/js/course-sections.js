@@ -26,11 +26,12 @@ document.querySelectorAll(".course-sections").forEach((sections) => {
     const { top, bottom } = trigger.getBoundingClientRect();
     const header = document.querySelector(".navbar.fixed-top");
     const footer = document.querySelector("footer.fixed-bottom");
-    const above = top - (header?.offsetHeight || 0) - 8;
-    const below = window.innerHeight - bottom - (footer?.offsetHeight || 0) - 8;
+    const above = top - (header ? header.offsetHeight : 0) - 8;
+    const below = window.innerHeight - bottom - (footer ? footer.offsetHeight : 0) - 8;
     // Measure the actual rows so long section titles can wrap.
     const firstHidden = panel.children[maxVisible];
-    const height = (firstHidden?.offsetTop ?? panel.scrollHeight) + panel.offsetHeight - panel.clientHeight;
+    const rowsHeight = firstHidden ? firstHidden.offsetTop : panel.scrollHeight;
+    const height = rowsHeight + panel.offsetHeight - panel.clientHeight;
     const openAbove = below < height && above > below;
     sections.classList.toggle("open-above", openAbove);
     panel.style.maxHeight = Math.max(0, Math.min(height, openAbove ? above : below)) + "px";
