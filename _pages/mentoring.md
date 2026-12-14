@@ -7,6 +7,14 @@ nav: true
 nav_order: 5
 ---
 
+<b>Undergraduate students @ Purdue</b>
+
+<ul class="mentoring-list">
+    <li>
+        <b>Cuong Bui</b>, Fall 2026 - present.
+    </li>
+</ul>
+
 <b>Master students @ Columbia</b>
 
 <ul class="mentoring-list">
@@ -32,6 +40,7 @@ nav_order: 5
         <b>Mihnea Leonte</b>, Summer 2024.
         <br>
         Mihnea received the Applied Mathematics Faculty Award for the class of 2025 and is now a <b>master's student in Financial Engineering at Columbia University</b>.
+        Mihnea and I coauthored “<a href="https://link.springer.com/chapter/10.1007/978-3-032-10510-3_10">A Constrained Saddle Search Approach for Constructing Singular and Flexible Bar Frameworks</a>,” published in <em>Advances in the Mathematics of Robotics</em> (Springer, 2026), the proceedings of the 3rd IMA Conference on Mathematics of Robotics.
     </li>
     <li>
         <b>Andrew Yang</b>, Summer 2024.

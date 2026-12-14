@@ -142,6 +142,12 @@ A real number is *rational* if it can be written as $$p/q$$ with $$p,q\in\mathbb
 
 Theorem 2.1.4 rules out a rational solution to $$x^2=2$$. The existence of a positive real solution, denoted by $$\sqrt{2}$$, will be established in §2.4.
 
+<aside class="result philosophical-note" id="why-rationality-matters" aria-labelledby="rationality-question">
+  <h3 id="rationality-question">Philosophical — Why should we care whether a number is rational?</h3>
+  <p>A rational number’s decimal expansion eventually repeats. Storing the initial nonrepeating digits and the shortest repeating block lets us recover any digit. For example, \(1/6=0.1\overline{6}\), so we know immediately that the 101st digit after the decimal point is \(6\).</p>
+  <p>An irrational number’s decimal expansion never becomes periodic. The symbol \(\sqrt{2}\) represents the number exactly. To store a decimal approximation, we choose a precision, say 101 decimal places, and compute and save the digits to that precision.</p>
+</aside>
+
 ## Order properties
 
 <div class="lecture-covered">

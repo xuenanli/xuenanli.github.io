@@ -208,11 +208,36 @@ h2 + .result, h2 + .lecture-covered {
   margin-top: 0.75rem;
 }
 
-article .lecture-covered {
-  border: 2px solid #3478c5;
+article .lecture-covered,
+article .philosophical-note {
+  border: 2px solid var(--box-border, #3478c5);
   border-radius: 0.35rem;
-  background-color: rgb(52 120 197 / 5%);
+  background-color: var(--box-background, rgb(52 120 197 / 5%));
   padding: 0.9rem clamp(0.75rem, 3vw, 1.25rem);
+}
+
+.philosophical-note {
+  --box-border: #288052;
+  --box-background: rgb(40 128 82 / 6%);
+  --box-heading: #165d3c;
+}
+
+.philosophical-note h3 {
+  color: var(--box-heading);
+}
+
+.latex-dark .philosophical-note {
+  --box-border: #6fc598;
+  --box-background: rgb(111 197 152 / 8%);
+  --box-heading: #98e0b7;
+}
+
+@media (prefers-color-scheme: dark) {
+  .latex-dark-auto .philosophical-note {
+    --box-border: #6fc598;
+    --box-background: rgb(111 197 152 / 8%);
+    --box-heading: #98e0b7;
+  }
 }
 
 .lecture-covered > .result:first-child {
@@ -246,7 +271,8 @@ article .lecture-covered {
   font-style: italic;
 }
 
-.result .proof p {
+.result .proof p,
+.philosophical-note p + p {
   margin-top: 0.6rem;
 }
 
@@ -295,14 +321,8 @@ article .lecture-covered {
   width: 100%;
   height: auto;
   margin: 0 auto 0.7rem;
-  mix-blend-mode: multiply;
-}
-
-@media screen and (prefers-color-scheme: dark) {
-  .latex-dark-auto .textbook-figure img {
-    filter: invert(1);
-    mix-blend-mode: screen;
-  }
+  filter: var(--figure-filter, none);
+  mix-blend-mode: var(--figure-blend, multiply);
 }
 
 .textbook-graphs {

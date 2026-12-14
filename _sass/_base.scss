@@ -1167,6 +1167,20 @@ footer.sticky-bottom {
     object-fit: contain !important;
   }
 
+  // Compensate for the white margins in the 913px images. Moving the top
+  // row 32px right and the bottom row 20px left aligns both label columns.
+  .research-card-figure-link[href$="/pseudo-magnetism/"] .research-card-stacked-figure {
+    background-color: #fff;
+
+    img:first-child {
+      transform: translateX(3.5%);
+    }
+
+    img:last-child {
+      transform: translateX(-2.2%);
+    }
+  }
+
   .card .card-title {
     font-size: 1rem;
     font-weight: 700 !important;
