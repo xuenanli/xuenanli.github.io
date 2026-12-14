@@ -1,0 +1,54 @@
+{% case include.number %}
+{% when 1 %}
+  <svg viewBox="0 0 355 170" style="{{ diagram_style }}" fill="currentColor" role="img" aria-labelledby="homotopy-title">
+    <title id="homotopy-title">Three paths in the homotopy start at A and travel to the same endpoint B.</title>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <path d="M34 100C106 -8 250 -8 322 100
+               M34 100C106 76 250 76 322 100
+               M34 100C106 168 250 168 322 100"
+            fill="none" stroke="currentColor" stroke-width="2.3"/>
+      <path d="{{ arrow }}" transform="translate(178 19)"/>
+      <path d="{{ arrow }}" transform="translate(178 82)"/>
+      <path d="{{ arrow }}" transform="translate(178 151)"/>
+    </g>
+    <circle cx="34" cy="100" r="3"/>
+    <circle cx="322" cy="100" r="3"/>
+    <g font-style="italic">
+      <text x="10" y="105">A</text>
+      <text x="333" y="105">B</text>
+      <text x="170" y="66">γ<tspan dy="4" font-size="13">s</tspan></text>
+    </g>
+  </svg>
+{% when 2 %}
+  <svg viewBox="0 0 320 210" style="{{ diagram_style }}" fill="currentColor" role="img" aria-labelledby="shrinking-title">
+    <title id="shrinking-title">The circle of radius ε about a starts at a + ε and makes a counterclockwise turn.</title>
+    <path d="M136 105H224" stroke="currentColor" stroke-dasharray="5 4" opacity="0.65"/>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <circle cx="136" cy="105" r="88" fill="none" stroke="currentColor" stroke-width="2.3"/>
+      <path d="{{ arrow }}" transform="translate(136 17) rotate(180)"/>
+      <path d="{{ arrow }}" transform="translate(136 193)"/>
+    </g>
+    <circle cx="136" cy="105" r="3"/>
+    <circle cx="224" cy="105" r="3"/>
+    <g font-style="italic">
+      <text x="131" y="126">a</text>
+      <text x="176" y="96">ε</text>
+      <text x="236" y="110">a + ε</text>
+    </g>
+  </svg>
+{% when 7 %}
+  <svg viewBox="0 0 320 210" style="{{ diagram_style }}" fill="currentColor" role="img" aria-labelledby="average-title">
+    <title id="average-title">As t increases from 0 to 2π, the point r exp(it) traverses the circle of radius r counterclockwise.</title>
+    <path d="M144 105L216.09 54.53" stroke="currentColor" stroke-dasharray="5 4" opacity="0.65"/>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <circle cx="144" cy="105" r="88" fill="none" stroke="currentColor" stroke-width="2.3"/>
+      <path d="{{ arrow }}" transform="translate(144 17) rotate(180)"/>
+      <path d="{{ arrow }}" transform="translate(144 193)"/>
+    </g>
+    <circle cx="144" cy="105" r="3"/>
+    <circle cx="216.09" cy="54.53" r="3"/>
+    <text x="139" y="126">0</text>
+    <text x="184" y="95" font-style="italic">r</text>
+    <text x="226" y="50" font-style="italic">re<tspan dy="-7" font-size="12">it</tspan></text>
+  </svg>
+{% endcase %}

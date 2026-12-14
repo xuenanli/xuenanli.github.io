@@ -1,0 +1,121 @@
+---
+layout: qualifying-exam
+permalink: /teaching/complex-qualifying/2023-08/
+title: August 2023
+exam_url: https://www.math.purdue.edu/files/academic/grad/qualexams/MA53000/ma53000_2023_aug.pdf
+diagrams: qualifying-exams/2023-08.html
+problems:
+  - title: An entire function meets every open target
+    statement: >-
+      Let \(f\) be unbounded and entire, and let \(\Omega\subset\mathbb C\) be nonempty and
+      open. Prove that \(f(p)\in\Omega\) for some \(p\in\mathbb C\).
+    solution:
+      - >-
+        Choose \(a\in\Omega\) and \(r>0\) with \(D_r(a)\subset\Omega\). If the image of
+        \(f\) missed \(\Omega\), we would have \(|f(z)-a|\ge r\) for every \(z\). The
+        function \(g=1/(f-a)\) would then be entire and bounded by \(1/r\). Liouville’s
+        theorem would make \(g\), and therefore \(f=a+1/g\), constant. This contradicts
+        unboundedness.
+
+  - title: The range of an entire harmonic function
+    statement: >-
+      Show that a real harmonic function \(u\) on \(\mathbb C\) is either constant or has
+      range \(\mathbb R\).
+    solution:
+      - >-
+        Write \(u=\operatorname{Re} F\) for an entire \(F\), using a harmonic conjugate on
+        the simply connected plane. If \(u\) omits a real value \(c\), connectedness of
+        \(u(\mathbb C)\) implies that either \(u<c\) everywhere or \(u>c\) everywhere. In
+        the first case \(|e^F|=e^u<e^c\). In the second \(|e^{-F}|=e^{-u}<e^{-c}\). The
+        corresponding exponential is bounded and entire, hence constant by Liouville. Its
+        derivative gives \(F'=0\), so \(u\) is constant. Every nonconstant \(u\) therefore
+        assumes every real value.
+
+  - title: An entire function bounded by the radius
+    statement: >-
+      Determine all entire functions \(f\) such that \(|f(z)|\le |z|\) on \(\mathbb C\) and
+      \(f(i)=1\).
+    solution:
+      - >-
+        The bound forces \(f(0)=0\). Thus \(g(z)=f(z)/z\) extends holomorphically across
+        zero with \(g(0)=f'(0)\). We have \(|g|\le1\) on all of \(\mathbb C\), including at
+        zero by continuity. By Liouville’s theorem \(g\) is constant, and \(g(i)=1/i=-i\).
+        The unique solution is \(\boxed{f(z)=-iz}\), which satisfies both conditions.
+
+  - title: A clockwise circle for a tangent integral
+    statement: >-
+      Let \(\gamma\) run once clockwise around \(|z|=2\). Compute
+      \(\displaystyle\int_\gamma\tan((1+i)z)\,dz\).
+    solution:
+      - >-
+        The poles occur at \(z_k=(\pi/2+k\pi)/(1+i)\), \(k\in\mathbb Z\). Their moduli are
+        \(|2k+1|\pi/(2\sqrt2)\). Only \(k=0,-1\) give modulus less than \(2\), and no pole
+        lies on the circle. Put \(g(z)=\tan((1+i)z)\).
+        Using \(\tan w=\sin w/\cos w\) and differentiating the
+        denominator with respect to \(z\), we get
+        \[
+          \begin{aligned}
+            \operatorname{Res}_{z=z_k}g
+            &=\frac{\sin((1+i)z_k)}{-(1+i)\sin((1+i)z_k)}\\
+            &=-\frac{1}{1+i}.
+          \end{aligned}
+        \]
+        Clockwise orientation gives the negative of \(2\pi i\) times the sum. Hence the
+        integral equals \(-2\pi i\cdot[-2/(1+i)]=\boxed{2\pi(1+i)}\).
+      - figure: >-
+          The circle winds clockwise about \(z_0=\tfrac{\pi}{4}(1-i)\) and \(z_{-1}=-z_0\).
+
+  - title: An automorphism of the slit plane
+    statement: >-
+      Let \(\Omega=\mathbb C\setminus(-\infty,0]\). Construct a holomorphic bijection
+      \(f:\Omega\to\Omega\) with \(f(1)=i\).
+    solution:
+      - >-
+        The principal square root \(S(z)=\sqrt z\) maps \(\Omega\) bijectively onto the
+        right half-plane \(H\). Its inverse there is squaring. The affine map
+        \(A(w)=(w+i)/\sqrt2\) is an automorphism of \(H\), since its real part is
+        \(\operatorname{Re}w/\sqrt2\) and its inverse is \(\sqrt2\,w-i\). It takes \(1\) to
+        \((1+i)/\sqrt2=S(i)\). Consequently
+        \[
+          \boxed{f(z)=S^{-1}\bigl(A(S(z))\bigr)=\frac{(\sqrt z+i)^2}{2}}
+        \]
+        is a biholomorphic self-map of \(\Omega\) with the requested value.
+
+  - title: A unit-width annulus containing every root
+    statement: >-
+      Find \(R>0\) for which every zero of \(z^{1000}+z^{100}+z^{10}+1\) satisfies
+      \(R<|z|<R+1\).
+    solution:
+      - >-
+        Take \(\boxed{R=1/2}\). For \(|z|\le1/2\), the three nonconstant terms have combined
+        modulus at most \(3(1/2)^{10}<1\), so they cannot cancel the constant term.
+      - >-
+        For \(r=|z|\ge3/2\), the three lower-order terms have combined modulus at most
+        \(r^{100}+r^{10}+1\le3r^{100}\). Since \(r^{900}\ge(3/2)^{900}>3\), their sum cannot
+        cancel \(z^{1000}\). This excludes both boundary circles as well and places all
+        zeros in \(1/2<|z|<3/2\).
+
+  - title: Pointwise vanishing of higher derivatives
+    statement: >-
+      Let \(\Omega\subset\mathbb C\) be nonempty and open, and \(f\) holomorphic on
+      \(\Omega\). Suppose that at each \(z\in\Omega\) there is a positive integer \(n\) such
+      that \(f^{(n!)}(z)=0\). The paper asks for a proof that \(f\) is a polynomial.
+    solution:
+      - >-
+        The stated hypothesis gives a polynomial on each connected component. To see this,
+        fix a component \(V\). If none of the holomorphic functions \(f^{(n!)}\) vanished
+        identically on \(V\), each of their zero sets would be discrete and countable.
+        (Exhaust \(V\) by compact sets. Each contains only finitely many isolated zeros.)
+      - >-
+        The countable union of these zero sets could not
+        cover the nonempty open set \(V\), which is uncountable. The hypothesis says it does
+        cover \(V\), a contradiction. Thus \(f^{(m)}\equiv0\) on \(V\) for some \(m=n!\).
+        The Taylor series of \(f\) at any point of \(V\) terminates before degree \(m\), and
+        the identity theorem extends that polynomial to all of \(V\).
+      - >-
+        A single polynomial on all of \(\Omega\) requires an extra hypothesis such as
+        connectedness. For example, take \(\Omega=D_1(0)\cup D_1(3)\) and set \(f=0\) on the
+        first disk and \(f=1\) on the second. Then \(f'=0\) everywhere. A polynomial
+        agreeing with \(f\) on the first disk would be identically zero, and hence could not
+        equal \(1\) on the second.
+---

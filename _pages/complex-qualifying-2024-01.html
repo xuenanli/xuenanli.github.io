@@ -1,0 +1,167 @@
+---
+layout: qualifying-exam
+permalink: /teaching/complex-qualifying/2024-01/
+title: January 2024
+exam_url: https://www.math.purdue.edu/files/academic/grad/qualexams/MA53000/ma53000_2024_jan.pdf
+diagrams: qualifying-exams/2024-01.html
+problems:
+  - title: A sector integral
+    statement: >-
+      For each integer \(n\ge 2\), evaluate
+      \[
+        \int_0^\infty \frac{dx}{1+x^n}.
+      \]
+      Use a contour integral. For \(R>0\), go from \(0\) to \(R\) along the real axis,
+      traverse \(Re^{i\theta}\) as \(\theta\) increases from \(0\) to \(2\pi/n\), and return
+      to \(0\) along the straight segment from \(Re^{2\pi i/n}\). Show the calculations and
+      justify each limit as \(R\to\infty\).
+    solution:
+      - >-
+        Fix an integer \(n\ge 2\). Write \(\omega=e^{2\pi i/n}\), \(a=e^{\pi i/n}\), and
+        \[
+          I_R=\int_0^R\frac{dx}{1+x^n}.
+        \]
+        Integrate \(h(z)=(1+z^n)^{-1}\) counterclockwise around the sector of radius \(R>1\)
+        between the rays of arguments \(0\) and \(2\pi/n\). The roots of \(1+z^n\) have
+        arguments \((2k+1)\pi/n\) modulo \(2\pi\). Only \(a\) lies in the sector, and its
+        residue is
+        \[
+          \frac{1}{n a^{n-1}}=-\frac{a}{n},
+        \]
+        since \(a^n=-1\).
+      - figure: >-
+          Shown for \(n=6\) and \(R=5/2\). The sector angle is \(2\pi/n\), with the pole
+          \(a=e^{\pi i/n}\) on its bisector.
+      - >-
+        The outward ray contributes \(I_R\). On the inward ray, put \(z=\omega x\) with
+        \(x\) decreasing from \(R\) to \(0\). Its contribution is \(-\omega I_R\) because
+        \(\omega^n=1\). If \(A_R\) denotes the outer arc integral, the residue theorem gives
+        \[
+          (1-\omega)I_R+A_R=-\frac{2\pi i a}{n}.
+        \]
+        On the arc, \(|1+z^n|\ge R^n-1\), so
+        \[
+          |A_R|\le \frac{2\pi R}{n(R^n-1)}\longrightarrow 0.
+        \]
+        The real integral converges since its integrand is bounded on \([0,1]\) and at most
+        \(x^{-n}\) for \(x\ge1\).
+      - >-
+        Taking the limit and using \(1-\omega=-2ia\sin(\pi/n)\) yields
+        \[
+          \boxed{\displaystyle\int_0^\infty\frac{dx}{1+x^n}
+                =\frac{\pi}{n\sin(\pi/n)}}.
+        \]
+
+  - title: Image of a half-strip
+    statement: >-
+      Determine the image of \(\{x+iy:-1<x<1,\ y>0\}\) under \(z\mapsto (z-1)/(z+1)\).
+    solution:
+      - >-
+        The image of the half-strip consists of the points \(w=u+iv\) satisfying
+        \[
+          \boxed{v>0,\quad u<1,\quad |w-\tfrac12|>\tfrac12}.
+        \]
+        This region lies above the real axis, to the left of the line \(u=1\), and outside the circle
+        with diameter \([0,1]\).
+      - >-
+        To see that these inequalities are exact, invert \(w=(z-1)/(z+1)\). The value
+        \(w=1\) is never attained. For \(w\ne1\), we have \(z=(1+w)/(1-w)\).
+        Writing \(D=|1-w|^2>0\) gives
+        \[
+          \begin{aligned}
+            \operatorname{Re}z&=\frac{1-|w|^2}{D},\\
+            \operatorname{Im}z&=\frac{2v}{D}.
+          \end{aligned}
+        \]
+        Thus \(\operatorname{Im}z>0\) is equivalent to \(v>0\). The condition
+        \(\operatorname{Re}z>-1\) reduces to \(u<1\), while \(\operatorname{Re}z<1\) reduces
+        to \(|w|^2>u\), or \((u-\tfrac12)^2+v^2>\tfrac14\). The inverse therefore sends
+        every point of the stated region into the half-strip.
+
+  - title: Antiderivatives on the punctured plane
+    parts:
+      - >-
+        Show that \(1/z\) has no holomorphic primitive on \(\mathbb C\setminus\{0\}\).
+      - >-
+        Determine all \(n\in\mathbb Z\) for which \(z^n e^{1/z}\) admits a holomorphic
+        primitive on the same domain.
+    solution:
+      - part: a
+        text: >-
+          If \(1/z\) had an antiderivative on \(\mathbb C\setminus\{0\}\), its integral
+          around every closed curve there would vanish. Parametrizing the unit circle by
+          \(z=e^{it}\) gives \(\int_0^{2\pi}i\,dt=2\pi i\), a contradiction.
+      - figure: >-
+          The loop \(z=e^{it}\), \(0\le t\le 2\pi\), winds once counterclockwise around the
+          puncture.
+      - part: b
+        text: >-
+          The admissible integers are \(\boxed{n\le -2}\). The Laurent expansion
+          \[
+            z^n e^{1/z}=\sum_{k=0}^{\infty}\frac{z^{n-k}}{k!}
+          \]
+          converges locally uniformly on the punctured plane. For \(n\ge-1\), the term with
+          \(k=n+1\) has exponent \(-1\). The residue theorem gives the integral around the
+          positively oriented unit circle as \(2\pi i/(n+1)!\ne0\), ruling out a primitive.
+      - >-
+        For \(n\le-2\), all exponents are at most \(-2\). In this case
+        \[
+          G(z)=\sum_{k=0}^{\infty}\frac{z^{n-k+1}}{(n-k+1)k!}
+        \]
+        is a single-valued primitive. Indeed, on a compact subset with \(|z|\ge r>0\) the
+        absolute value of its \(k\text{th}\) term is bounded by \(r^{n+1}r^{-k}/k!\). Thus the
+        series converges locally uniformly, and termwise differentiation gives \(G'(z)=z^n
+        e^{1/z}\).
+
+  - title: Two distinct roots near a double zero
+    statement: >-
+      Suppose \(f\) is holomorphic near \(z_0\) and has a zero of order two there. Prove
+      that there are \(\epsilon,\delta>0\) such that, for every \(w\) satisfying
+      \(0<|w|<\epsilon\), exactly two distinct points \(z\) satisfy both \(f(z)=w\) and
+      \(0<|z-z_0|<\delta\).
+    solution:
+      - >-
+        Factor \(f(z)=(z-z_0)^2h(z)\) near \(z_0\), with \(h\) holomorphic and
+        \(h(z_0)\ne0\). Differentiating gives
+        \[
+          \begin{aligned}
+            f'(z)&=(z-z_0)Q(z),\\
+            Q(z)&=2h(z)+(z-z_0)h'(z).
+          \end{aligned}
+        \]
+        The factor \(Q\) is nonzero at \(z_0\). Choose \(\delta>0\) so small that
+        \(h\) and \(Q\) are nonzero throughout the closed disc of radius \(\delta\)
+        about \(z_0\).
+      - >-
+        Put
+        \[
+          \epsilon=\min_{|z-z_0|=\delta}|f(z)|>0.
+        \]
+        If \(0<|w|<\epsilon\), then \(|w|<|f(z)|\) along the boundary. By Rouché’s theorem,
+        \(f-w\) has two zeros in the disc, counted with multiplicity, since \(f\) has only
+        its double zero there. Neither zero is \(z_0\), because \(f(z_0)-w=-w\ne0\). At each
+        zero \(f'\ne0\) by the choice of \(\delta\). Both zeros are therefore simple and
+        distinct.
+      - figure: >-
+          For \(f(z)=(z-z_0)^2\) and \(w=\delta^2/4\), the same circle encloses the double
+          zero of \(f\) and the two simple zeros \(z_\pm=z_0\pm\delta/2\) of \(f-w\).
+
+  - title: A punctured disc and an annulus
+    statement: >-
+      Show that a holomorphic bijection from \(\{z:0<|z|<1\}\) onto \(\{w:1<|w|<2\}\) cannot
+      exist.
+    solution:
+      - >-
+        Suppose \(f\) is a holomorphic bijection from \(0<|z|<1\) onto \(A=\{w:1<|w|<2\}\).
+        Since \(f\) is bounded, its singularity at \(0\) is removable. Denote its
+        holomorphic extension to the unit disc by \(F\). Continuity gives \(1\le
+        |F(0)|\le2\), and \(F\) has no zeros anywhere in the disc. If \(|F(0)|=2\), then
+        \(|F|\) attains its maximum at \(0\). If \(|F(0)|=1\), then \(|1/F|\) attains its
+        maximum there. Either case contradicts the maximum modulus principle since \(F\) is
+        nonconstant. Hence \(F(0)\in A\).
+      - >-
+        By the open mapping theorem, \(f\) is open, so its inverse \(g:A\to\{z:0<|z|<1\}\)
+        is continuous. For nonzero \(z\) tending to \(0\) we have \(g(F(z))=z\). Continuity
+        at the interior point \(F(0)\) now gives \(g(F(0))=0\), which is outside the range
+        of \(g\). This contradiction proves the claim.
+---

@@ -1,0 +1,134 @@
+---
+layout: qualifying-exam
+permalink: /teaching/complex-qualifying/2016-08/
+title: August 2016
+exam_url: https://www.math.purdue.edu/files/academic/grad/qualexams/MA53000/MA53000_2016_AUG.pdf
+diagrams: qualifying-exams/2016-08.html
+problems:
+  - title: The two Laurent expansions
+    statement: >-
+      Find the annuli centered at \(0\), allowing inner radius \(0\) or outer radius
+      \(\infty\), on which \(3/[z(z+3)]\) has a Laurent expansion. Give each expansion.
+    solution:
+      - >-
+        The poles are \(0\) and \(-3\). Thus the maximal annuli have radii \(0<|z|<3\) and
+        \(3<|z|<\infty\). On the first, partial fractions and the geometric series give
+        \[
+          \begin{aligned}
+            \frac{3}{z(z+3)}
+            &=\frac1z-\frac{1}{z+3}\\
+            &=\frac1z-\frac13\sum_{k=0}^{\infty}\left(-\frac z3\right)^k .
+          \end{aligned}
+        \]
+        On the second, factor out \(z^2\) from the denominator to obtain
+        \[
+          \frac{3}{z(z+3)}
+          =\frac{3}{z^2}\sum_{k=0}^{\infty}\left(-\frac3z\right)^k .
+        \]
+        Each series also works on every subannulus of its stated region.
+      - >-
+        No annulus that crosses the circle \(|z|=3\) can work, because a Laurent series is
+        holomorphic on its open annulus of convergence and \(-3\) is a pole.
+
+  - title: A logarithmic contour integral
+    statement: >-
+      On the right half-plane, use the logarithm satisfying \(\log 1=0\). Evaluate
+      \[
+        \int_{|z-1|=1/2}\frac{z\log z}{(z-1)^2}\,dz
+      \]
+      with the circle traversed counterclockwise.
+    solution:
+      - >-
+        The whole closed disk lies in \(\operatorname{Re}z>0\), so \(h(z)=z\log z\) is
+        holomorphic on a neighborhood of it. Cauchy’s differentiation formula gives \(2\pi
+        i\,h'(1)\). Since \(h'(z)=\log z+1\), the integral is \(\boxed{2\pi i}\).
+      - figure: >-
+          The circle stays inside the domain of the chosen logarithm and surrounds \(1\)
+          once counterclockwise.
+
+  - title: A harmonic product
+    statement: >-
+      If \(f\) is holomorphic on an open subset of \(\mathbb C\), prove that
+      \((\operatorname{Re}f)(\operatorname{Im}f)\) is harmonic there.
+    solution:
+      - >-
+        Write \(f=u+iv\). Then \(f^2=(u^2-v^2)+2iuv\), so
+        \(uv=\tfrac12\operatorname{Im}(f^2)\). The imaginary part of the holomorphic
+        function \(f^2\) is harmonic, and multiplying by a real constant preserves
+        harmonicity.
+
+  - title: An isolated singularity with a one-sided bound
+    statement: >-
+      Let \(\Omega\subset\mathbb C\) be open, \(a\in\Omega\), and \(g\) holomorphic on
+      \(\Omega\setminus\{a\}\). Show that \(\operatorname{Re}g\ge0\) on this set implies
+      that \(g\) extends holomorphically to \(a\).
+    solution:
+      - >-
+        On a punctured disk about \(a\), let \(h=(g-1)/(g+1)\). The denominator is nonzero
+        and
+        \[
+          |g+1|^2-|g-1|^2=4\operatorname{Re}g\ge0 .
+        \]
+        Thus \(|h|\le1\), and the removable singularity theorem extends \(h\)
+        holomorphically to the disk with the same bound. If \(h(a)=1\), the maximum modulus
+        principle makes \(h\) identically \(1\) there. This is impossible since
+        \((g-1)/(g+1)\ne1\) on the punctured disk. Hence \(1-h(a)\ne0\), and \((1+h)/(1-h)\)
+        supplies the desired extension of \(g\).
+
+  - title: Mapping the complement of a segment to the disk
+    statement: >-
+      On the Riemann sphere, let \(\Omega=(\mathbb C\setminus[0,1])\cup\{\infty\}\).
+      Construct a biholomorphic map from \(\Omega\) onto the open unit disk.
+    solution:
+      - >-
+        The Möbius map \(T(z)=z/(z-1)\) sends the removed segment onto the nonpositive real
+        ray together with \(\infty\). Indeed \(T(0)=0\), \(T(1)=\infty\), and \(x/(x-1)\)
+        decreases from \(0\) to \(-\infty\) as \(x\) increases from \(0\) to \(1\). In
+        particular \(T(\infty)=1\) is an interior point of the slit plane. Take the
+        principal square root on that slit plane. It maps it bijectively onto
+        \(\operatorname{Re}s>0\), since halving the argument sends \((-\pi,\pi)\) onto
+        \((-\pi/2,\pi/2)\), with inverse \(s\mapsto s^2\).
+      - >-
+        The map \(s\mapsto(s-1)/(s+1)\) takes this half-plane biholomorphically onto the
+        disk, with inverse \(w\mapsto(1+w)/(1-w)\). Composing gives
+        \[
+          \boxed{\displaystyle F(z)=
+          \frac{\sqrt{z/(z-1)}-1}{\sqrt{z/(z-1)}+1}}.
+        \]
+        Since \(T(\infty)=1\), we have \(F(\infty)=0\).
+      - figure: >-
+          The point at infinity of the slit sphere maps to the center of the disk.
+
+  - title: The pointwise limit of a bounded family
+    statement: >-
+      Let \(\Omega\) be open in \(\mathbb C\). Suppose \((F_n)\) is a uniformly bounded
+      sequence of holomorphic functions on \(\Omega\) and \(F_n(z)\) converges for every
+      \(z\in\Omega\). Prove that its pointwise limit is holomorphic on \(\Omega\).
+    solution:
+      - >-
+        Write \(F(z)=\lim_n F_n(z)\). For any \(a\in\Omega\), choose a disk about \(a\)
+        contained in \(\Omega\). The common bound makes the sequence locally bounded there.
+        Montel’s theorem supplies a subsequence converging uniformly on compact subsets of
+        the disk to a holomorphic function \(H\). At each point of the disk the subsequence
+        also converges to \(F\), so \(F=H\) throughout the disk. This proves holomorphicity
+        near every \(a\in\Omega\).
+
+  - title: A growth bound for positive real part
+    statement: >-
+      Let \(\varphi\) be holomorphic on \(|z|<1\), with \(\operatorname{Re}\varphi>0\) and
+      \(\varphi(0)=1\). Prove that \(\lvert\varphi(z)\rvert\le(1+|z|)/(1-|z|)\) for every
+      \(|z|<1\).
+    solution:
+      - >-
+        Set \(h=(\varphi-1)/(\varphi+1)\). The identity
+        \(|\varphi+1|^2-|\varphi-1|^2=4\operatorname{Re}\varphi>0\) shows that \(h\) maps
+        the disk into itself. Since \(h(0)=0\), Schwarz’s lemma gives \(|h(z)|\le |z|\).
+        Inverting the transformation and using the triangle inequality gives
+        \[
+          \begin{aligned}
+            |\varphi(z)|&=\left|\frac{1+h(z)}{1-h(z)}\right|\\
+            &\le\frac{1+|h(z)|}{1-|h(z)|}
+             \le\frac{1+|z|}{1-|z|}.
+          \end{aligned}
+        \]
+---

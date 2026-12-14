@@ -1,0 +1,143 @@
+---
+layout: qualifying-exam
+permalink: /teaching/complex-qualifying/2018-01/
+title: January 2018
+exam_url: https://www.math.purdue.edu/files/academic/grad/qualexams/MA53000/MA53000_2018_JAN.pdf
+diagrams: qualifying-exams/2018-01.html
+problems:
+  - title: One finite pole and a removable singularity at infinity
+    statement: >-
+      Suppose \(f\) is holomorphic on \(\mathbb C\setminus\{z_0\}\), has a simple pole at
+      \(z_0\), and has a removable singularity at infinity. Show that \(f(z)=A/(z-z_0)+B\)
+      for constants \(A,B\in\mathbb C\).
+    solution:
+      - >-
+        Let \(A\ne0\) be the coefficient of \((z-z_0)^{-1}\) in the Laurent series at
+        \(z_0\). The function \(g(z)=f(z)-A/(z-z_0)\) extends across \(z_0\), since the
+        subtraction removes the entire principal part. Removability at infinity means \(f\)
+        has a finite limit there, and \(A/(z-z_0)\to0\). Thus \(g\) is bounded outside a
+        sufficiently large disk and, by continuity, on its closure as well. Liouville’s
+        theorem gives \(g\equiv B\).
+
+  - title: A logarithmic integral on a half-annulus
+    statement: >-
+      Take \(f(z)=\log z/(z^2+4)^2\), using the branch cut along the negative imaginary axis
+      with \(\log t=\ln t\) for \(t>0\). Let \(C_r(t)=re^{it}\), \(0\le t\le\pi\), and let
+      \(L[a,b]\) run from \(a\) to \(b\) along the real axis.
+    parts:
+      - >-
+        Prove that \(\int_{C_r}f(z)\,dz\to0\) as \(r\to\infty\) and as \(r\downarrow0\).
+      - >-
+        For \(0<\varepsilon<R\), the integral on \(L[\varepsilon,R]\) is
+        \(\int_\varepsilon^R \ln t/(t^2+4)^2\,dt\). Express the integral on
+        \(L[-R,-\varepsilon]\) in terms of real integrals.
+      - >-
+        Find \(\operatorname{Res}_{2i}f\).
+      - >-
+        Use residues, limits and real parts to evaluate \(I=\int_0^\infty\ln
+        t/(t^2+4)^2\,dt\).
+    solution:
+      - part: a
+        text: >-
+          On \(C_r\), \(\log z=\ln r+it\). For \(r\ne2\), the length bound gives
+          \[
+            \left|\int_{C_r}f(z)\,dz\right|
+            \le \frac{\pi r(|\ln r|+\pi)}{|r^2-4|^2}.
+          \]
+          This tends to zero at both ends. Here \(r|\ln r|\to0\) at zero, and \((\ln
+          r)/r^3\to0\) at infinity. The arc at the intermediate radius \(r=2\) passes
+          through a pole and enters neither limit.
+      - part: b
+        text: >-
+          Write \(I_{\varepsilon,R}=\int_\varepsilon^R\ln t/(t^2+4)^2\,dt\) and
+          \(J_{\varepsilon,R}=\int_\varepsilon^R1/(t^2+4)^2\,dt\). On the negative ray
+          \(z=-t\), \(\log(-t)=\ln t+i\pi\). As \(z\) goes from \(-R\) to \(-\varepsilon\),
+          \(t\) decreases, and \(dz=-dt\). Thus the integral equals \(I_{\varepsilon,R}+i\pi
+          J_{\varepsilon,R}\).
+      - part: c
+        text: >-
+          At the double pole \(2i\),
+          \[
+            \begin{aligned}
+              &\operatorname{Res}_{2i}f\\
+              &\quad=\left[\frac{1}{z(z+2i)^2}-\frac{2\log z}{(z+2i)^3}\right]_{z=2i}\\
+              &\quad=\frac{\pi}{64}+\frac{i(1-\ln2)}{32},
+            \end{aligned}
+          \]
+          where \(\log(2i)=\ln2+i\pi/2\).
+      - figure: >-
+          Both straight segments run to the right. The inner arc returns clockwise,
+          excluding the branch point \(0\).
+      - part: d
+        text: >-
+          Choose \(0<\varepsilon<2<R\). The positively oriented half-annulus encloses only
+          \(2i\). Taking real parts of the residue theorem eliminates \(i\pi
+          J_{\varepsilon,R}\). The arc integrals vanish by (a), and the real integral
+          converges absolutely since \(|\ln t|\) is integrable at zero and \(\ln t/t^4\) is
+          integrable at infinity. Hence
+          \[
+            2I=\operatorname{Re}\bigl(2\pi i\,\operatorname{Res}_{2i}f\bigr),
+          \]
+          which gives
+          \[
+            \boxed{I=\frac{\pi(\ln2-1)}{32}}.
+          \]
+
+  - title: Taylor coefficients escaping compact subsets
+    statement: >-
+      Let \(a_1,a_2,\ldots\) be distinct points of the open unit disk whose set has no limit
+      point in the disk. Prove that \(\sum_{n=1}^\infty a_n z^n\) has radius of convergence
+      exactly \(1\).
+    solution:
+      - >-
+        For each \(0<r<1\), the compact disk \(\{|z|\le r\}\) contains only finitely many of
+        the \(a_n\), since otherwise it would contain an accumulation point. Thus
+        \(|a_n|\to1\). In particular \(1/2<|a_n|<1\) for all sufficiently large \(n\).
+        Taking \(n\text{th}\) roots and squeezing gives \(\lim_{n\to\infty}|a_n|^{1/n}=1\). The
+        Cauchy–Hadamard formula gives radius \(1\).
+
+  - title: A series with prescribed double poles
+    statement: >-
+      Show that \(\displaystyle\sum_{n=1}^{\infty}(z-n)^{-2}\) defines a holomorphic
+      function off the positive integers and has a double pole at every positive integer.
+    solution:
+      - >-
+        Given a compact \(K\subset\mathbb C\setminus\{1,2,\ldots\}\), choose \(M>\sup_{z\in
+        K}|z|\). If \(n>2M\), then \(|z-n|\ge n-|z|>n/2\), so the \(n\text{th}\) term is bounded
+        uniformly on \(K\) by \(4/n^2\). The Weierstrass test gives compact-uniform
+        convergence, and the holomorphic limit theorem proves the first assertion. For an
+        integer \(m\ge1\), omit the term \((z-m)^{-2}\). Every remaining term is holomorphic
+        throughout \(|z-m|<1/2\), and the same tail bound gives a holomorphic sum there.
+        Adding the omitted term restores a pole of order exactly two.
+
+  - title: Morera’s criterion using squares
+    statement: >-
+      Suppose \(f\) is complex valued and continuous in a disk and \(\int_\gamma
+      f(z)\,dz=0\) for the boundary \(\gamma\) of every square contained in that disk. Prove
+      that \(f\) is holomorphic there.
+    solution:
+      - >-
+        First the integral vanishes around every closed axis-parallel rectangle contained in
+        the disk. Indeed, take a rectangle of width \(w\) and height \(h\), and put
+        \(d=w/m\). Tile the rectangle with the same base and height \(d\lfloor h/d\rfloor\)
+        by squares of side \(d\).
+      - >-
+        Their boundary integrals sum to zero, since internal edges cancel in pairs. As
+        \(m\to\infty\), the top edge of the tiled rectangle tends to the desired top edge.
+        Uniform continuity of \(f\) gives convergence of the horizontal integrals, and
+        boundedness handles the shrinking discrepancies on the vertical edges.
+      - figure: >-
+          Internal square edges cancel. The two coordinate paths from \(a\) to \(z\) differ
+          by a rectangle boundary and give the same integral.
+      - >-
+        Work in any small open rectangle whose closure lies in the disk. Fix a base point
+        \(a\) there, and define \(F(z)\) by integrating \(f(\zeta)\,d\zeta\) first
+        horizontally and then vertically from \(a\) to \(z\). The preceding result permits
+        the opposite order as well.
+      - >-
+        Using the order that ends in the direction of differentiation and the fundamental
+        theorem of calculus, we obtain \(F_x=f\) and \(F_y=if\). These partial derivatives
+        are continuous and satisfy the Cauchy–Riemann equations, so \(F\) is holomorphic and
+        \(F'=f\). The derivative of a holomorphic function is holomorphic. Since such
+        rectangles cover the disk, the conclusion follows.
+---

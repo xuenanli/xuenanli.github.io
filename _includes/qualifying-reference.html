@@ -1,0 +1,15 @@
+{% comment %}Topic references use YYYY-MM-N. Look up the exam's own statement, title and solution.{% endcomment %}
+{% assign session = include.ref | slice: 0, 7 %}
+{% assign exam_path = '/teaching/complex-qualifying/' | append: session | append: '/' %}
+{% assign exam = exams | where: 'permalink', exam_path | first %}
+{% assign number = include.ref | split: '-' | last | plus: 0 %}
+{% assign idx = number | minus: 1 %}
+{% assign problem = exam.problems[idx] %}
+{% if include.expanded %}
+  {% include qualifying-problem.html exam=exam problem=problem number=number ref=include.ref %}
+{% else %}
+  <a href="{{ exam.url | relative_url }}#problem-{{ number }}">
+    <span>{{ exam.title | escape }} · Problem {{ number }}</span>
+    <span>{{ problem.title | escape }}</span>
+  </a>
+{% endif %}

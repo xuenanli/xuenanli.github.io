@@ -1,0 +1,994 @@
+triangle:
+  kind: Inequality
+  title: Triangle and reverse triangle inequalities
+  sources:
+    - text: Chapter 1, §1.1
+      page: 3
+  statement: >-
+    For \(z,w\in\mathbb C\), \(|z+w|\le |z|+|w|\) and \(\big||z|-|w|\big|\le|z-w|\).
+
+triangle-equality:
+  kind: Proposition
+  title: Equality case of the triangle inequality
+  sources:
+    - text: Consequence of Chapter 1, §1.1
+      page: 3
+  statement: >-
+    For complex numbers \(z_1,\ldots,z_n\), equality \(\left|\sum_j z_j\right|=\sum_j|z_j|\) holds
+    exactly when all nonzero terms have the same argument modulo \(2\pi\).
+
+euler:
+  kind: Formula
+  title: Euler’s formula and the complex trigonometric functions
+  sources:
+    - text: Chapter 1, §1.1
+      page: 4
+    - text: Chapter 1, §2.3
+      page: 16
+  statement: >-
+    For every complex \(z\), \(e^{iz}=\cos z+i\sin z\). The sine and cosine satisfy \[\sin
+    z=\frac{e^{iz}-e^{-iz}}{2i},\; \cos z=\frac{e^{iz}+e^{-iz}}{2}.\] Where \(\cos z\ne0\), \(\tan
+    z=\sin z/\cos z\).
+
+cauchy-riemann:
+  label: Proposition 2.3
+  title: Cauchy–Riemann equations and the real Jacobian
+  sources:
+    - text: Chapter 1
+      page: 12
+    - text: Chapter 1, equation (4)
+      page: 13
+  statement: >-
+    If \(f=u+iv\) is complex differentiable at \(z_0=x_0+iy_0\), the real map \(F=(u,v)\) is
+    differentiable at \((x_0,y_0)\) with \(\det DF=|f'(z_0)|^2\). At this point the
+    Cauchy–Riemann equations \(u_x=v_y\) and \(u_y=-v_x\) hold, and
+    \[\frac{\partial f}{\partial\bar z}=0,\qquad f'=2\frac{\partial u}{\partial z}.\]
+
+cr-converse:
+  label: Theorem 2.4
+  title: The Cauchy–Riemann criterion for holomorphicity
+  sources:
+    - text: Chapter 1
+      page: 13
+  statement: >-
+    Let \(u,v\) be real-valued \(C^1\) functions on an open set \(\Omega\). If \(u_x=v_y\) and
+    \(u_y=-v_x\) throughout \(\Omega\), then \(f=u+iv\) is holomorphic there and \(f'=u_x+iv_x\).
+
+geometric:
+  kind: Formula
+  title: Geometric series
+  sources:
+    - text: Chapter 1, §2.3
+      page: 14
+  statement: >-
+    The series \(\sum_{n=0}^\infty w^n\) converges to \(1/(1-w)\) for \(|w|<1\) and diverges for
+    \(|w|\ge1\).
+
+hadamard:
+  label: Theorem 2.5
+  title: Cauchy–Hadamard formula
+  sources:
+    - text: Chapter 1
+      page: 15
+  statement: >-
+    For \(\sum_{n=0}^{\infty}a_n(z-z_0)^n\), define \(R\) by
+    \[\frac{1}{R}=\limsup_{n\to\infty}|a_n|^{1/n},\]
+    with \(1/0=\infty\) and \(1/\infty=0\). The series converges absolutely for \(|z-z_0|<R\) and
+    diverges for \(|z-z_0|>R\).
+
+trig-addition:
+  kind: Identities
+  title: Addition and subtraction formulas
+  sources:
+    - text: Consequence of Chapter 1, §2.3
+      page: 16
+  statement: >-
+    For all \(z,w\in\mathbb C\), \[\begin{aligned} \sin(z\pm w)&=\sin z\cos w\pm\cos z\sin w,\\
+    \cos(z\pm w)&=\cos z\cos w\mp\sin z\sin w. \end{aligned}\]
+
+differentiate-series:
+  label: Theorem 2.6
+  title: Termwise differentiation of power series
+  sources:
+    - text: Chapter 1
+      page: 16
+  statement: >-
+    A power series \(f(z)=\sum_{n=0}^\infty a_n(z-z_0)^n\) of radius \(R>0\) defines a holomorphic
+    function on \(|z-z_0|<R\). Its derivative is represented by a power series of the same radius
+    \[f'(z)=\sum_{n=1}^\infty n a_n(z-z_0)^{n-1}.\]
+
+power-series-coefficients:
+  label: Corollary 2.7
+  title: Higher derivatives and coefficients
+  sources:
+    - text: Chapter 1
+      page: 18
+  statement: >-
+    On its open disk of convergence, the sum \(f\) of a power series centered at \(a\) has
+    derivatives of every order. Its coefficient of \((z-a)^n\) is \(f^{(n)}(a)/n!\).
+
+ml:
+  label: Proposition 3.1(iii)
+  title: Estimation lemma (ML inequality)
+  sources:
+    - text: Chapter 1
+      page: 22
+  statement: >-
+    If \(f\) is continuous on a piecewise smooth curve \(\gamma\) of length \(L\) and \(|f|\le M\)
+    along the curve, then \(\left|\int_\gamma f(z)\,dz\right|\le ML\).
+
+fundamental-integral:
+  label: Theorem 3.2
+  title: Integration of a function with a primitive
+  sources:
+    - text: Chapter 1
+      page: 22
+  statement: >-
+    Let \(f\) be continuous on an open set \(\Omega\), and suppose \(F'=f\) there. For any
+    piecewise smooth path \(\gamma\) in \(\Omega\) from \(a\) to \(b\),
+    \[\int_\gamma f(z)\,dz=F(b)-F(a).\]
+
+closed-integrals:
+  label: Corollary 3.3
+  title: Vanishing of closed integrals
+  sources:
+    - text: Chapter 1
+      page: 23
+  statement: >-
+    If a continuous function \(f\) has a primitive on an open set \(\Omega\), then \(\oint_\gamma
+    f(z)\,dz=0\) for every closed piecewise smooth path in \(\Omega\).
+
+local-primitives:
+  label: Theorem 2.1
+  title: Existence of local primitives
+  sources:
+    - text: Chapter 2
+      page: 37
+  statement: >-
+    A holomorphic function \(f\) on an open disk \(D\) admits a primitive \(F\) on \(D\)
+    satisfying \(F'=f\).
+
+cauchy-disk:
+  label: Theorem 2.2
+  title: Cauchy’s integral theorem on a disk
+  sources:
+    - text: Chapter 2
+      page: 39
+  statement: >-
+    Suppose \(f\) is holomorphic on an open disk \(D\). For every closed piecewise smooth curve
+    \(\gamma\) in \(D\),
+    \[\oint_\gamma f(z)\,dz=0.\]
+
+cauchy-formula:
+  label: Theorem 4.1
+  title: Cauchy’s integral formula
+  sources:
+    - text: Chapter 2
+      page: 45
+  statement: >-
+    Let \(D\) be a disk with counterclockwise boundary \(C\), and let \(f\) be holomorphic on an
+    open set containing \(\overline D\). At each \(a\in D\),
+    \[f(a)=\frac{1}{2\pi i}\oint_C\frac{f(z)}{z-a}\,dz.\]
+
+cauchy-derivatives:
+  label: Corollary 4.2
+  title: Cauchy’s formula for derivatives
+  sources:
+    - text: Chapter 2
+      page: 47
+  statement: >-
+    A holomorphic function \(f\) on an open set \(\Omega\) has holomorphic derivatives of every
+    order. If \(\overline D\subset\Omega\) is a closed disk with counterclockwise boundary \(C\),
+    then for every \(a\in D\) and \(n\ge1\),
+    \[f^{(n)}(a)=\frac{n!}{2\pi i}\oint_C\frac{f(z)}{(z-a)^{n+1}}\,dz.\]
+
+estimates:
+  label: Corollary 4.3
+  title: Cauchy’s estimates for derivatives
+  sources:
+    - text: Chapter 2
+      page: 48
+  statement: >-
+    If \(f\) is holomorphic on a neighborhood of \(|z-a|\le R\) and \(|f|\le M\) on the boundary,
+    then for every integer \(n\ge0\), \[|f^{(n)}(a)|\le\frac{n!M}{R^n}.\]
+
+taylor:
+  label: Theorem 4.4
+  title: Taylor’s theorem
+  sources:
+    - text: Chapter 2
+      page: 49
+  statement: >-
+    Suppose \(f\) is holomorphic on an open set containing the closed disk \(|z-a|\le R\). For
+    \(|z-a|<R\), the unique power series of \(f\) about \(a\) is
+    \[f(z)=\sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(z-a)^n.\]
+
+nearest-singularity:
+  kind: Corollary
+  title: Radius of convergence and the nearest singularity
+  sources:
+    - text: Consequence of Chapter 2, Theorem 4.4
+      page: 49
+  statement: >-
+    The Taylor radius at \(a\) is the largest radius of a disk centered at \(a\) to which the
+    function extends holomorphically. For a meromorphic function on \(\mathbb C\), this is the
+    distance to the nearest pole, or infinity if there are no poles.
+
+integrate-series:
+  kind: Theorem
+  title: Termwise integration of uniformly convergent series
+  sources:
+    - text: Used in Chapter 2, Theorem 4.4
+      page: 50
+  statement: >-
+    If a series of continuous functions \(\sum_n f_n\) converges uniformly on a piecewise smooth
+    curve \(\gamma\), then \[\int_\gamma\sum_n f_n(z)\,dz=\sum_n\int_\gamma f_n(z)\,dz.\]
+
+liouville:
+  label: Corollary 4.5
+  title: Liouville’s theorem
+  sources:
+    - text: Chapter 2
+      page: 50
+  statement: >-
+    Every entire function bounded in modulus on the whole complex plane is constant.
+
+fta:
+  label: Corollary 4.6
+  title: Fundamental theorem of algebra
+  sources:
+    - text: Chapter 2
+      page: 50
+  statement: >-
+    Every polynomial \(P\in\mathbb C[z]\) of positive degree has a zero in \(\mathbb C\).
+
+complete-factorization:
+  label: Corollary 4.7
+  title: Factorization of a complex polynomial
+  sources:
+    - text: Chapter 2
+      page: 51
+  statement: >-
+    A complex polynomial \(P\) of degree \(n\ge1\) with leading coefficient \(a_n\) has exactly
+    \(n\) roots, counted with multiplicity. They can be listed as \(w_1,\ldots,w_n\) so that
+    \[P(z)=a_n\prod_{j=1}^{n}(z-w_j).\]
+
+isolated-zeros:
+  label: Theorem 4.8
+  title: Isolated zeros
+  sources:
+    - text: Chapter 2
+      page: 52
+  statement: >-
+    Let \(f\) be holomorphic on a domain \(\Omega\). If distinct zeros \(z_n\) of \(f\) converge
+    to a point of \(\Omega\), then \(f\equiv0\) on \(\Omega\). Thus every zero of a nonzero
+    holomorphic function on a domain is isolated.
+
+identity:
+  label: Corollary 4.9
+  title: Identity theorem
+  sources:
+    - text: Chapter 2
+      page: 52
+  statement: >-
+    Let \(f,g\) be holomorphic on a domain \(\Omega\). If they agree on a subset having a limit
+    point in \(\Omega\), in particular on a nonempty open subset, then \(f=g\) throughout
+    \(\Omega\).
+
+morera:
+  label: Theorem 5.1
+  title: Morera’s theorem
+  sources:
+    - text: Chapter 2
+      page: 53
+  statement: >-
+    Let \(f\) be continuous on an open disk \(D\). If every closed triangle \(T\subset D\)
+    satisfies
+    \[\oint_{\partial T}f(z)\,dz=0,\]
+    then \(f\) is holomorphic on \(D\).
+
+weierstrass:
+  label: Theorem 5.2
+  title: Locally uniform limits of holomorphic functions
+  sources:
+    - text: Chapter 2
+      page: 53
+  statement: >-
+    Let \(f_n\) be holomorphic on an open set \(\Omega\). If \(f_n\to f\) uniformly on each
+    compact subset of \(\Omega\), then \(f\) is holomorphic on \(\Omega\).
+
+limit-derivatives:
+  label: Theorem 5.3
+  title: Convergence of derivatives
+  sources:
+    - text: Chapter 2
+      page: 54
+  statement: >-
+    If a sequence of holomorphic functions \(f_n\) converges locally uniformly to \(f\) on an open
+    set \(\Omega\), then \(f_n'\to f'\) locally uniformly there. For every integer \(k\ge1\), the
+    same conclusion holds for \(f_n^{(k)}\to f^{(k)}\).
+
+differentiate-integral:
+  label: Theorem 5.4
+  title: Holomorphic parameter integrals
+  sources:
+    - text: Chapter 2
+      page: 56
+  statement: >-
+    Let \(\Omega\) be open and \(F\) continuous on \(\Omega\times[0,1]\). If \(z\mapsto F(z,t)\)
+    is holomorphic on \(\Omega\) for each \(t\), then the function
+    \[G(z)=\int_0^1 F(z,t)\,dt\]
+    is holomorphic on \(\Omega\).
+
+parameter-derivative:
+  kind: Corollary
+  title: Differentiation of a holomorphic parameter integral
+  sources:
+    - text: Consequence of Chapter 2, Corollary 4.2
+      page: 47
+    - text: Chapter 2, Theorem 5.4
+      page: 56
+  statement: >-
+    If \(F\) is jointly continuous on \(\Omega\times[a,b]\) and holomorphic in \(z\in\Omega\) for
+    each \(t\), then
+    \[\frac{d}{dz}\int_a^b F(z,t)\,dt=\int_a^b\partial_z F(z,t)\,dt.\]
+
+conjugate:
+  kind: Theorem
+  label: Exercise 12(a)
+  title: Existence of harmonic conjugates
+  sources:
+    - text: Chapter 2
+      page: 66
+    - text: Extension via Chapter 3, Theorem 5.2
+      page: 96
+  statement: >-
+    Every real-valued harmonic function \(u\) on the unit disk has a harmonic conjugate \(v\).
+    Thus \(u+iv\) is holomorphic, and \(v\) is unique up to a real additive constant. The same
+    conclusion holds on any simply connected domain.
+
+poisson:
+  kind: Formula
+  label: Exercise 12(b)
+  title: Poisson integral formula for the disk
+  sources:
+    - text: Chapter 2
+      page: 67
+    - text: Chapter 3, Problem 2
+      page: 109
+  statement: >-
+    If \(u\) is harmonic on the unit disk and continuous on its closure, then for \(|z|<1\),
+    \[u(z)=\frac{1}{2\pi}\int_0^{2\pi}\frac{1-|z|^2}{|e^{it}-z|^2}\,u(e^{it})\,dt.\]
+
+zero-order:
+  label: Theorem 1.1
+  title: Local factorization at a zero
+  sources:
+    - text: Chapter 3
+      page: 73
+  statement: >-
+    If \(f\) is holomorphic on a domain, is not identically zero, and vanishes at \(a\), then
+    locally \(f(z)=(z-a)^m g(z)\) for a unique integer \(m\ge1\) and holomorphic \(g\) with
+    \(g(a)\ne0\). The zero is simple exactly when \(f'(a)\ne0\).
+
+pole-order:
+  label: Theorem 1.2
+  title: Local factorization at a pole
+  sources:
+    - text: Chapter 3
+      page: 74
+  statement: >-
+    If \(a\) is a pole of \(f\), there are a unique integer \(m\ge1\) and a function \(g\)
+    holomorphic near \(a\) with \(g(a)\ne0\) such that
+    \[f(z)=\frac{g(z)}{(z-a)^m}\quad(z\ne a)\]
+    near \(a\). The integer \(m\) is the order of the pole.
+
+residue-formula:
+  label: Theorem 1.4
+  title: Residue formulas for simple and higher-order poles
+  sources:
+    - text: Chapter 3
+      page: 76
+  statement: >-
+    For a pole of order \(m\) at \(a\), let \(g\) be the holomorphic extension of \((z-a)^m f(z)\)
+    across \(a\). Then \[\operatorname{Res}_{z=a} f=\frac{g^{(m-1)}(a)}{(m-1)!}.\] For a simple
+    pole this is \(\lim_{z\to a}(z-a)f(z)\).
+
+circle-residue:
+  label: Corollary 2.2
+  title: Residue theorem for a circle
+  sources:
+    - text: Chapter 3
+      page: 77
+  statement: >-
+    Let \(C\) be a counterclockwise circle. Suppose \(f\) is holomorphic on a neighborhood of the
+    closed disk except for poles \(a_1,\ldots,a_n\) in its interior. Then
+    \[\oint_C f(z)\,dz=2\pi i\sum_{j=1}^n\operatorname{Res}_{z=a_j}f.\]
+
+residue-theorem:
+  label: Corollary 2.3
+  title: Residue theorem for more general contours
+  sources:
+    - text: Chapter 3
+      page: 77
+    - text: Extension via Appendix B, Theorem 2.9
+      page: 361
+  statement: >-
+    Let \(\gamma\) be a positively oriented contour of the type treated in Chapter 2. Suppose
+    \(f\) is holomorphic on and inside \(\gamma\) except for finitely many interior poles. Then
+    \[\oint_\gamma f(z)\,dz=2\pi i\sum_{a\text{ inside }\gamma}\operatorname{Res}_{z=a}f.\]
+    The formula extends to every positively oriented simple closed piecewise smooth curve.
+
+removable:
+  label: Theorem 3.1
+  title: Riemann’s removable singularity theorem
+  sources:
+    - text: Chapter 3
+      page: 84
+  statement: >-
+    If \(f\) is holomorphic on a punctured disk about \(a\) and bounded near \(a\), then \(f\)
+    extends uniquely to a holomorphic function on the whole disk.
+
+pole-limit:
+  label: Corollary 3.2
+  title: Characterization of poles
+  sources:
+    - text: Chapter 3
+      page: 85
+  statement: >-
+    Suppose \(a\) is an isolated singularity of \(f\). It is a pole if and only if
+    \(|f(z)|\to\infty\) as \(z\to a\).
+
+casorati:
+  label: Theorem 3.3
+  title: Casorati–Weierstrass theorem
+  sources:
+    - text: Chapter 3
+      page: 86
+  statement: >-
+    If \(f\) has an isolated essential singularity at \(a\), then the image of every sufficiently
+    small punctured disk about \(a\) is dense in \(\mathbb C\). Equivalently, for any
+    \(w\in\mathbb C\) there are points \(z_n\to a\) with \(f(z_n)\to w\).
+
+infinity:
+  kind: Definition
+  title: Classification at infinity
+  sources:
+    - text: Chapter 3, §3
+      page: 87
+  statement: >-
+    If \(f\) is holomorphic for \(|z|>R\), its singularity at infinity is classified by the
+    singularity of \(g(w)=f(1/w)\) at zero. It is removable if \(g\) is bounded there, a pole if
+    \(|g(w)|\to\infty\), and essential otherwise.
+
+rational:
+  label: Theorem 3.4
+  title: Meromorphic functions on the Riemann sphere
+  sources:
+    - text: Chapter 3
+      page: 87
+  statement: >-
+    A function is meromorphic on the Riemann sphere \(\mathbb C\cup\{\infty\}\) if and only if it
+    is a rational function.
+
+entire-infinity:
+  kind: Corollary
+  title: Classification of entire functions at infinity
+  sources:
+    - text: Consequence of Chapter 3, Theorem 3.4
+      page: 87
+  statement: >-
+    An entire function has a removable singularity at infinity exactly when it is constant. It has
+    a pole of order \(m\) there exactly when it is a polynomial of degree \(m\ge1\). Every
+    nonpolynomial entire function has an essential singularity at infinity.
+
+argument:
+  label: Theorem 4.1
+  title: Argument principle
+  sources:
+    - text: Chapter 3
+      page: 90
+  statement: >-
+    Let \(C\) be a counterclockwise circle and \(f\) meromorphic on a neighborhood of the closed
+    disk. Assume \(f\) has neither zeros nor poles on \(C\). If \(N\) and \(P\) count the interior
+    zeros and poles with multiplicity, then
+    \[\frac{1}{2\pi i}\oint_C\frac{f'(z)}{f(z)}\,dz=N-P.\]
+
+argument-general:
+  label: Corollary 4.2
+  title: Change of argument along a contour
+  sources:
+    - text: Chapter 3
+      page: 90
+    - text: Extension via Appendix B, Theorem 2.9
+      page: 361
+  statement: >-
+    Let \(\gamma\) be a positively oriented contour of the type treated in Chapter 2. If \(f\) is
+    meromorphic on and inside \(\gamma\) and has no boundary zeros or poles, then the total change
+    of \(\arg f\) along \(\gamma\) is \(2\pi(N-P)\), with interior zeros and poles counted with
+    multiplicity.
+
+rouche:
+  label: Theorem 4.3
+  title: Rouché’s theorem
+  sources:
+    - text: Chapter 3
+      page: 91
+  statement: >-
+    Suppose \(f\) and \(g\) are holomorphic on a neighborhood of a closed disk with boundary
+    \(C\). If \(|g(z)|<|f(z)|\) for each \(z\in C\), then \(f\) and \(f+g\) have equally many
+    zeros in the disk, counted with multiplicity.
+
+hurwitz:
+  kind: Theorem
+  title: Hurwitz’s theorem
+  sources:
+    - text: Consequence of Chapter 3, Theorem 4.3
+      page: 91
+  statement: >-
+    If zero-free holomorphic functions converge locally uniformly on a domain, their limit is
+    either zero-free or identically zero.
+
+open-mapping:
+  label: Theorem 4.4
+  title: Open mapping theorem
+  sources:
+    - text: Chapter 3
+      page: 92
+  statement: >-
+    A nonconstant holomorphic function on a domain maps every open subset of that domain to an
+    open set.
+
+maximum:
+  label: Theorem 4.5
+  title: Maximum modulus principle
+  sources:
+    - text: Chapter 3
+      page: 92
+  statement: >-
+    Let \(f\) be holomorphic on a domain \(\Omega\). If \(|f|\) has a local maximum at any point
+    of \(\Omega\), then \(f\) is constant throughout \(\Omega\).
+
+boundary-maximum:
+  label: Corollary 4.6
+  title: Maximum modulus on the boundary
+  sources:
+    - text: Chapter 3
+      page: 92
+  statement: >-
+    Let \(\Omega\) be a bounded domain. If \(f\) is continuous on \(\overline\Omega\) and
+    holomorphic on \(\Omega\), then
+    \[\max_{z\in\overline\Omega}|f(z)|=\max_{z\in\partial\Omega}|f(z)|.\]
+
+minimum:
+  kind: Corollary
+  title: Minimum modulus principle
+  sources:
+    - text: Consequence of Chapter 3, Theorem 4.5
+      page: 92
+  statement: >-
+    If a holomorphic function has no zeros on a domain and its modulus has a local minimum there,
+    the function is constant.
+
+homotopy:
+  label: Theorem 5.1
+  title: Homotopy invariance of contour integrals
+  sources:
+    - text: Chapter 3
+      page: 93
+  statement: >-
+    Let \(\gamma_0,\gamma_1\) be piecewise smooth paths in an open set \(\Omega\) with the same
+    endpoints. If they are homotopic in \(\Omega\) with endpoints fixed, every holomorphic \(f\)
+    on \(\Omega\) satisfies
+    \[\int_{\gamma_0}f(z)\,dz=\int_{\gamma_1}f(z)\,dz.\]
+
+global-primitive:
+  label: Theorem 5.2
+  title: Primitives on simply connected domains
+  sources:
+    - text: Chapter 3
+      page: 96
+  statement: >-
+    If \(\Omega\) is simply connected and \(f\) is holomorphic on \(\Omega\), then some
+    holomorphic function \(F\) on all of \(\Omega\) satisfies \(F'=f\).
+
+path-independence:
+  kind: Theorem
+  title: Path independence and the criterion for a primitive
+  sources:
+    - text: Consequence of Chapter 1, Theorem 3.2
+      page: 22
+    - text: Chapter 3, Theorem 5.2
+      page: 96
+  statement: >-
+    A continuous function on a domain has a primitive if and only if its integral around each
+    closed piecewise smooth path vanishes. Equivalently, its integral between two fixed points is
+    the same along every piecewise smooth path joining them.
+
+cauchy-theorem:
+  label: Corollary 5.3
+  title: Cauchy’s theorem on a simply connected domain
+  sources:
+    - text: Chapter 3
+      page: 97
+  statement: >-
+    If \(f\) is holomorphic on a simply connected domain, then \(\oint_\gamma f(z)\,dz=0\) for
+    every closed piecewise smooth curve \(\gamma\) in the domain.
+
+exponential-periods:
+  kind: Proposition
+  title: Periodicity of the exponential and the solutions of \(e^z=w\)
+  sources:
+    - text: Chapter 3, §6
+      page: 97
+  statement: >-
+    The exponential never vanishes and has periods \(2\pi i k\) for \(k\in\mathbb Z\). If
+    \(w=re^{i\theta}\) with \(r>0\), all solutions are \(z=\log r+i(\theta+2\pi k)\),
+    \(k\in\mathbb Z\).
+
+normalized-log:
+  label: Theorem 6.1
+  title: A normalized branch of the logarithm
+  sources:
+    - text: Chapter 3
+      page: 98
+  statement: >-
+    Suppose \(\Omega\) is simply connected, \(1\in\Omega\), and \(0\notin\Omega\). There is a
+    holomorphic \(L\) on \(\Omega\) satisfying \(e^{L(z)}=z\) and \(L(r)=\log r\) for positive
+    real \(r\) near \(1\).
+
+local-log:
+  kind: Corollary
+  title: Local holomorphic logarithms
+  sources:
+    - text: Chapter 3, §6
+      page: 98
+    - text: Chapter 3, Theorem 6.2
+      page: 100
+  statement: >-
+    Every disk avoiding zero admits a holomorphic function \(L\) with \(e^{L(z)}=z\) and
+    \(L'(z)=1/z\). Two such branches differ by a constant in \(2\pi i\mathbb Z\).
+
+holomorphic-log:
+  label: Theorem 6.2
+  title: Holomorphic logarithms of zero-free functions
+  sources:
+    - text: Chapter 3
+      page: 100
+  statement: >-
+    If \(f\) is holomorphic and never zero on a simply connected domain, there is a holomorphic
+    \(g\) with \(e^g=f\). It satisfies \(g'=f'/f\) and is unique up to addition of an integer
+    multiple of \(2\pi i\).
+
+powers:
+  kind: Proposition
+  title: Holomorphic branches of logarithms and powers
+  sources:
+    - text: Chapter 3, §6
+      page: 100
+  statement: >-
+    On a simply connected domain avoiding zero, one can choose a holomorphic logarithm \(L\) with
+    \(e^{L(z)}=z\). For any \(\alpha\in\mathbb C\), this choice gives a holomorphic branch
+    \(z^\alpha=e^{\alpha L(z)}\).
+
+log-criterion:
+  kind: Proposition
+  title: Criterion for a holomorphic logarithm via \(f'/f\)
+  sources:
+    - text: Consequence of Chapter 3, Theorem 6.2
+      page: 100
+  statement: >-
+    A zero-free holomorphic function \(f\) on a domain admits a holomorphic logarithm exactly when
+    \(f'/f\) has a primitive there. Equivalently, \(\oint_\gamma (f'/f)\,dz=0\) for every closed
+    piecewise smooth curve in the domain.
+
+cauchy-coefficients:
+  label: Theorem 7.1
+  title: Integral formulas for Taylor coefficients
+  sources:
+    - text: Chapter 3
+      page: 101
+    - text: Chapter 2, Corollary 4.2
+      page: 47
+  statement: >-
+    Let \(f\) be holomorphic on \(|z-a|<R\) with Taylor coefficients \(c_n\) at \(a\). For
+    \(0<r<R\),
+    \[c_n=\frac{1}{2\pi r^n}\int_0^{2\pi} f(a+re^{it})e^{-int}\,dt\]
+    for \(n\ge0\). The integral vanishes for negative integers \(n\). Equivalently, on the
+    counterclockwise circle,
+    \[c_n=\frac{1}{2\pi i}\oint_{|z-a|=r}\frac{f(z)}{(z-a)^{n+1}}\,dz.\]
+
+harmonic-mean:
+  label: Corollary 7.3
+  title: Mean value property of harmonic functions
+  sources:
+    - text: Chapter 3
+      page: 103
+  statement: >-
+    If \(u\) is harmonic on \(|z-a|<R\), its value at the center equals the average of its values
+    on each circle of radius \(0<r<R\) about \(a\).
+    \[u(a)=\frac{1}{2\pi}\int_0^{2\pi}u(a+re^{it})\,dt.\]
+
+mean-converse:
+  kind: Theorem
+  title: Converse of the mean value property
+  sources:
+    - text: Consequence of Chapter 3, Problem 2
+      page: 109
+  statement: >-
+    Let \(u\) be real-valued and continuous on a domain \(\Omega\). If, for every closed disk
+    contained in \(\Omega\), the value of \(u\) at its center equals the average of \(u\) on its
+    boundary, then \(u\) is harmonic on \(\Omega\).
+
+trig-zeros:
+  kind: Proposition
+  label: Exercise 1
+  title: Zeros of the complex sine and cosine
+  sources:
+    - text: Chapter 3
+      page: 103
+  statement: >-
+    The zeros of \(\sin z\) are \(k\pi\), and those of \(\cos z\) are \(\pi/2+k\pi\), for
+    \(k\in\mathbb Z\). All these zeros are simple.
+
+polynomial-growth:
+  kind: Theorem
+  label: Exercise 15(a)
+  title: Polynomial growth criterion for entire functions
+  sources:
+    - text: Chapter 3
+      page: 105
+  statement: >-
+    If \(f\) is entire and \(|f(z)|\le C(1+|z|^m)\) for all sufficiently large \(|z|\), with
+    \(C>0\) and an integer \(m\ge0\), then \(f\) is a polynomial of degree at most \(m\).
+
+harmonic-extrema:
+  kind: Theorem
+  label: Exercise 19(a)
+  title: Strong maximum and minimum principles for harmonic functions
+  sources:
+    - text: Chapter 3
+      page: 107
+  statement: >-
+    A real-valued harmonic function on a domain is constant if it attains a local maximum or a
+    local minimum at an interior point.
+
+laurent:
+  kind: Theorem
+  label: Problem 3
+  title: Laurent’s theorem and uniqueness of Laurent coefficients
+  sources:
+    - text: Chapter 3
+      page: 109
+  statement: >-
+    A function holomorphic on \(r<|z-a|<R\) has a unique Laurent series \(\sum_{n\in\mathbb
+    Z}c_n(z-a)^n\) there. It converges uniformly on compact subsets and can be integrated term by
+    term along contours in the annulus. For \(r<\rho<R\), with counterclockwise orientation,
+    \[c_n=\frac{1}{2\pi i}\oint_{|z-a|=\rho}\frac{f(z)}{(z-a)^{n+1}}\,dz.\]
+
+harnack:
+  kind: Inequality
+  title: Harnack’s inequality
+  sources:
+    - text: Consequence of Chapter 3, Problem 2
+      page: 109
+  statement: >-
+    If \(u\) is positive and harmonic on \(|z-a|<R\), then for \(r=|z-a|<R\),
+    \[\frac{R-r}{R+r}u(a)\le u(z)\le\frac{R+r}{R-r}u(a).\]
+
+harmonic-liouville:
+  kind: Theorem
+  title: Liouville’s theorem for harmonic functions
+  sources:
+    - text: Consequence of Chapter 2, Corollary 4.5
+      page: 50
+    - text: Chapter 3, Theorem 5.2
+      page: 96
+  statement: >-
+    A real-valued harmonic function on the entire complex plane is constant if it is bounded above
+    or bounded below.
+
+m-test:
+  kind: Theorem
+  title: Weierstrass M-test
+  sources:
+    - text: Applied in Chapter 6, Proposition 2.1
+      page: 169
+  statement: >-
+    If \(|f_n(z)|\le M_n\) for every \(z\) in a set \(E\) and \(\sum_n M_n<\infty\), then \(\sum_n
+    f_n\) converges absolutely and uniformly on \(E\).
+
+cauchy-schwarz:
+  kind: Inequality
+  title: Cauchy–Schwarz inequality
+  sources:
+    - text: Applied in Chapter 8, Lemma 4.3
+      page: 239
+  statement: >-
+    If \(f\) and \(g\) are square integrable with respect to a positive measure \(\mu\), then
+    \[\left|\int f\overline g\,d\mu\right|\le\|f\|_2\|g\|_2.\]
+
+dominated:
+  kind: Theorem
+  title: Dominated convergence theorem
+  sources:
+    - text: Background for Chapter 2, §5.3
+      page: 55
+    - text: Chapter 6, Proposition 1.1
+      page: 160
+  statement: >-
+    If measurable functions \(f_n\) converge almost everywhere to a measurable \(f\) and
+    \(|f_n|\le g\) almost everywhere for one integrable \(g\), then \(f\) is integrable and \(\int
+    f_n\to\int f\).
+
+fubini:
+  kind: Theorem
+  title: Fubini’s theorem
+  sources:
+    - text: Background for Chapter 3, §7
+      page: 101
+  statement: >-
+    If \(F(x,y)\) is measurable and absolutely integrable on a product of two intervals, both
+    iterated integrals exist and give the same value as the double integral.
+
+differentiate-real:
+  kind: Theorem
+  title: Differentiation under the integral sign
+  sources:
+    - text: Background for Chapter 2, Exercise 12(b)
+      page: 67
+  statement: >-
+    Suppose \(F(x,t)\) and \(\partial_x F(x,t)\) are continuous for \(x\) in an open interval and
+    \(a\le t\le b\). Then \[\frac{d}{dx}\int_a^b F(x,t)\,dt=\int_a^b\partial_x F(x,t)\,dt.\]
+
+inverse:
+  label: Proposition 1.1
+  title: Holomorphic inverse of an injective map
+  sources:
+    - text: Chapter 8
+      page: 206
+  statement: >-
+    Let \(f\) be injective and holomorphic on a domain \(\Omega\). Then \(f'(z)\ne0\) for all
+    \(z\in\Omega\), the image \(f(\Omega)\) is open, and \(f^{-1}\) is holomorphic there with
+    \[(f^{-1})'(f(z))=\frac{1}{f'(z)}.\]
+
+inverse-local:
+  kind: Theorem
+  label: Exercise 1
+  title: Local inverse function theorem
+  sources:
+    - text: Chapter 8
+      page: 248
+  statement: >-
+    A holomorphic function \(f\) is one-to-one on some neighborhood of \(a\) with a holomorphic
+    inverse on the image if and only if \(f'(a)\ne0\).
+
+circles:
+  kind: Proposition
+  title: Preservation of generalized circles by Möbius transformations
+  sources:
+    - text: Related map in Chapter 8, Theorem 1.2
+      page: 208
+  statement: >-
+    Every map \(z\mapsto(az+b)/(cz+d)\) with \(ad-bc\ne0\) sends a circle or line in the extended
+    complex plane to another circle or line. The image is a line exactly when the original
+    generalized circle contains the preimage of infinity.
+
+schwarz:
+  label: Lemma 2.1
+  title: Schwarz’s lemma and its equality cases
+  sources:
+    - text: Chapter 8
+      page: 218
+  statement: >-
+    If \(f\) maps the unit disk holomorphically into itself and \(f(0)=0\), then \(|f(z)|\le|z|\)
+    and \(|f'(0)|\le1\). Equality at a nonzero point or in the derivative bound holds exactly for
+    rotations \(f(z)=e^{i\theta}z\).
+
+disk-automorphisms:
+  label: Theorem 2.2
+  title: Automorphisms of the unit disk
+  sources:
+    - text: Chapter 8
+      page: 220
+  statement: >-
+    A map \(f\) is an automorphism of the unit disk precisely when, for some \(a\) with \(|a|<1\)
+    and some real \(\theta\),
+    \[f(z)=e^{i\theta}\frac{z-a}{1-\overline a z}.\]
+
+rotations:
+  label: Corollary 2.3
+  title: Disk automorphisms fixing the origin
+  sources:
+    - text: Chapter 8
+      page: 221
+  statement: >-
+    An automorphism of the unit disk fixes \(0\) if and only if it is a rotation \(z\mapsto
+    e^{i\theta}z\) with \(\theta\in\mathbb R\).
+
+half-plane:
+  label: Theorem 2.4
+  title: Automorphisms of the upper half-plane
+  sources:
+    - text: Chapter 8
+      page: 222
+  statement: >-
+    The automorphisms of \(\mathbb H=\{z:\operatorname{Im}z>0\}\) are exactly the fractional
+    linear maps
+    \[z\longmapsto\frac{az+b}{cz+d},\]
+    where \(a,b,c,d\) are real and \(ad-bc=1\).
+
+riemann:
+  label: Theorem 3.1
+  title: Riemann mapping theorem
+  sources:
+    - text: Chapter 8
+      page: 224
+  statement: >-
+    Every nonempty simply connected domain \(\Omega\subsetneq\mathbb C\) admits a biholomorphic
+    map \(f\) onto the unit disk. Given \(a\in\Omega\), exactly one such map satisfies \(f(a)=0\)
+    and \(f'(a)>0\).
+
+montel:
+  label: Theorem 3.3
+  title: Montel’s theorem
+  sources:
+    - text: Chapter 8
+      page: 225
+  statement: >-
+    Let \(\mathcal F\) be a family of holomorphic functions on an open set \(\Omega\). If the
+    family is uniformly bounded on each compact subset of \(\Omega\), it is equicontinuous on each
+    such subset and is normal. Every sequence in \(\mathcal F\) therefore has a subsequence
+    converging locally uniformly to a holomorphic function.
+
+area:
+  kind: Formula
+  title: Change of variables for conformal maps
+  sources:
+    - text: Chapter 8, §4.3
+      page: 238
+    - text: Chapter 1, equation (4)
+      page: 13
+  statement: >-
+    For an injective holomorphic map \(f\) on a domain \(\Omega\), the real Jacobian determinant
+    is \(|f'|^2\). Thus for each open set \(U\subseteq\Omega\),
+    \[\operatorname{Area}(f(U))=\int_U|f'(z)|^2\,dA(z).\]
+
+schwarz-pick:
+  kind: Inequality
+  label: Exercise 13(a)–(b)
+  title: Schwarz–Pick inequality
+  sources:
+    - text: Chapter 8
+      page: 251
+  statement: >-
+    Every holomorphic self-map \(f\) of the unit disk satisfies
+    \[\left|\frac{f(z)-f(w)}{1-\overline{f(w)}f(z)}\right|\le\left|\frac{z-w}{1-\bar w z}\right|\]
+    for all \(z,w\) in the disk, with equality for automorphisms. Also,
+    \[|f'(z)|\le\frac{1-|f(z)|^2}{1-|z|^2}.\]
+
+winding:
+  label: Lemma 1.3
+  title: Local constancy of the winding number
+  sources:
+    - text: Appendix B
+      page: 348
+  statement: >-
+    For a closed piecewise smooth curve \(\gamma\), the winding number \[n(\gamma,a)=\frac{1}{2\pi
+    i}\oint_\gamma\frac{dz}{z-a}\] is integer-valued and constant on each connected component of
+    the complement of \(\gamma\). It vanishes on the unbounded component.
+
+weighted-residues:
+  kind: Theorem
+  title: Residue theorem with winding numbers
+  sources:
+    - text: Extension of Chapter 3, Corollary 2.3
+      page: 77
+    - text: Appendix B, Lemma 1.3
+      page: 348
+  statement: >-
+    Let \(f\) be meromorphic on \(\Omega\) and \(\gamma\) a closed piecewise smooth curve in
+    \(\Omega\) avoiding all poles. If the winding number \(n(\gamma,w)\) vanishes for every
+    \(w\notin\Omega\), then \[\oint_\gamma f(z)\,dz=2\pi i\sum_a
+    n(\gamma,a)\operatorname{Res}_{z=a}f,\] where the sum includes only poles with nonzero winding
+    number.

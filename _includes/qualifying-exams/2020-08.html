@@ -1,0 +1,60 @@
+{% case include.number %}
+{% when 1 %}
+  <svg viewBox="0 0 368 202" style="{{ diagram_style }}" fill="currentColor" role="img" aria-labelledby="semicircle-poles-title">
+    <title id="semicircle-poles-title">The segment from −R to R and the counterclockwise upper semicircle enclose i and 2i.</title>
+    <g opacity="0.65">
+      <path d="M9 171H314M160 182V17" stroke="currentColor"/>
+      <path d="{{ arrow }}" transform="translate(314 171) scale(.78)"/>
+      <path d="{{ arrow }}" transform="translate(160 17) rotate(-90) scale(.78)"/>
+    </g>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <path d="M32 171H288A128 128 0 0 0 32 171Z" stroke="currentColor" stroke-width="2.3" fill="none"/>
+      <path d="{{ arrow }}" transform="translate(218 171)"/>
+      <path d="{{ arrow }}" transform="translate(96 60.15) rotate(150)"/>
+    </g>
+    <circle cx="160" cy="135" r="3"/>
+    <circle cx="160" cy="99" r="3"/>
+    <text x="170" y="140" font-style="italic">i</text>
+    <text x="170" y="104">2<tspan font-style="italic">i</tspan></text>
+    <text x="18" y="193">−<tspan font-style="italic">R</tspan></text>
+    <text x="282" y="193" font-style="italic">R</text>
+    <text x="324" y="176">Re <tspan font-style="italic">z</tspan></text>
+    <text x="171" y="23">Im <tspan font-style="italic">z</tspan></text>
+  </svg>
+{% when 4 %}
+  <svg viewBox="0 0 320 216" style="{{ diagram_style }}" fill="currentColor" role="img" aria-labelledby="exterior-title">
+    <title id="exterior-title">The counterclockwise circle of radius s encloses the set A. Its farthest point from the origin lies on the dashed circle of radius R.</title>
+    <g fill="none" stroke="currentColor" opacity="0.65">
+      <circle cx="125" cy="108" r="60" stroke-dasharray="5 4"/>
+      <path d="M179.38 82.64L242 63M189.74 170.52L242 181"/>
+    </g>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <circle cx="125" cy="108" r="90" fill="none" stroke="currentColor" stroke-width="2.3"/>
+      <path d="{{ arrow }}" transform="translate(125 18) rotate(180)"/>
+      <path d="{{ arrow }}" transform="translate(125 198)"/>
+    </g>
+    <circle cx="71.07" cy="81.70" r="3"/>
+    <circle cx="134" cy="75" r="3"/>
+    <circle cx="143" cy="144" r="3"/>
+    <text x="110" y="120" font-style="italic">A</text>
+    <text x="248" y="68">|z| = R</text>
+    <text x="248" y="186">|z| = s</text>
+  </svg>
+{% when 6 %}
+  <svg viewBox="0 0 320 246" style="{{ diagram_style }}" fill="currentColor" role="img" aria-labelledby="poisson-arc-title">
+    <title id="poisson-arc-title">The solid arc σ runs counterclockwise from angle β to 2π + α. The boundary data vanish on the dashed arc.</title>
+    <path d="M87.23 70.94A95 95 0 0 1 242.27 84.5" fill="none" stroke="currentColor" opacity="0.65" stroke-dasharray="5 4"/>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <path d="M87.23 70.94A95 95 0 1 0 242.27 84.5" stroke="currentColor" stroke-width="2.3" fill="none"/>
+      <path d="{{ arrow }}" transform="translate(65 132) rotate(90)"/>
+      <path d="{{ arrow }}" transform="translate(160 227)"/>
+      <path d="{{ arrow }}" transform="translate(255 132) rotate(-90)"/>
+    </g>
+    <circle cx="87.23" cy="70.94" r="3"/>
+    <circle cx="242.27" cy="84.5" r="3"/>
+    <text x="59" y="64" font-style="italic">e<tspan dy="-7" font-size="12">iβ</tspan></text>
+    <text x="251" y="81" font-style="italic">e<tspan dy="-7" font-size="12">iα</tspan></text>
+    <text x="160" y="23" text-anchor="middle">ϕ = 0</text>
+    <text x="236" y="213">σ</text>
+  </svg>
+{% endcase %}

@@ -1,0 +1,44 @@
+{% case include.number %}
+{% when 2 %}
+  <svg viewBox="0 0 352 200" style="{{ diagram_style }}" fill="currentColor" role="img" aria-labelledby="log-circle-title">
+    <title id="log-circle-title">A counterclockwise circle of radius one half centered at 1 in the right half-plane.</title>
+    <g stroke="currentColor" opacity="0.6" fill="none">
+      <path d="M24 100H297 M291 96L297 100L291 104 M54 184V15 M50 21L54 15L58 21"/>
+      <path d="M186 100L232.67 53.33" stroke-dasharray="5 4"/>
+    </g>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <circle cx="186" cy="100" r="66" fill="none" stroke="currentColor" stroke-width="2.3"/>
+      <path d="{{ arrow }}" transform="translate(186 34) rotate(180)"/>
+      <path d="{{ arrow }}" transform="translate(186 166)"/>
+    </g>
+    <circle cx="186" cy="100" r="3"/>
+    <text x="176" y="121">1</text>
+    <text x="192" y="72">½</text>
+    <text x="305" y="105">Re z</text>
+    <text x="9" y="25">Im z</text>
+  </svg>
+{% when 5 %}
+  <svg viewBox="0 0 388 176" style="{{ diagram_style }}" fill="currentColor" role="img" aria-labelledby="slit-sphere-title">
+    <title id="slit-sphere-title">F maps the sphere with the segment from 0 to 1 removed onto the unit disk, sending infinity to 0.</title>
+    <g stroke="currentColor" opacity="0.6" fill="none">
+      <path d="M9 73H53 M61 73H129 M137 73H174 M168 69L174 73L168 77 M57 120V77 M57 69V20 M53 26L57 20L61 26"/>
+      <circle cx="313" cy="73" r="59" stroke-dasharray="5 4"/>
+    </g>
+    <g style="color:var(--link-visited)" stroke="currentColor" fill="none">
+      <path d="M61 73H129" stroke-width="3"/>
+      <circle cx="57" cy="73" r="4" stroke-width="1.6"/>
+      <circle cx="133" cy="73" r="4" stroke-width="1.6"/>
+      <circle cx="313" cy="73" r="59" fill="currentColor" opacity="0.09" stroke="none"/>
+    </g>
+    <path d="M190 73H236 M228 68L236 73L228 78" stroke="currentColor" stroke-width="1.5" fill="none"/>
+    <circle cx="313" cy="73" r="3"/>
+    <g text-anchor="middle">
+      <text x="44" y="94">0</text>
+      <text x="133" y="94">1</text>
+      <text x="213" y="61" font-style="italic">F</text>
+      <text x="313" y="95">0</text>
+      <text x="94" y="159">Removed segment</text>
+      <text x="313" y="159">Unit disk</text>
+    </g>
+  </svg>
+{% endcase %}

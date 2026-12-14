@@ -1,0 +1,183 @@
+---
+layout: qualifying-exam
+permalink: /teaching/complex-qualifying/2025-08/
+title: August 2025
+exam_url: https://www.math.purdue.edu/files/academic/grad/qualexams/MA53000/ma53000_2025_aug.pdf
+diagrams: qualifying-exams/2025-08.html
+problems:
+  - title: A trigonometric inequality
+    statement: >-
+      Find all complex numbers \(z\) for which
+      \[ |\cos z|^2+|\sin z|^2\le 1. \]
+    solution:
+      - >-
+        Write \(z=x+iy\), where \(x,y\in\mathbb R\). The addition formulas give
+        \[
+        \begin{aligned}
+          \cos z &= \cos x\cosh y-i\sin x\sinh y,\\
+          \sin z &= \sin x\cosh y+i\cos x\sinh y.
+        \end{aligned}
+        \]
+      - >-
+        When we square the moduli and add, both \(\cosh^2 y\) and \(\sinh^2 y\)
+        have coefficient \(\cos^2 x+\sin^2 x=1\). Thus
+        \[
+        \begin{aligned}
+          |\cos z|^2+|\sin z|^2
+          &=\cosh^2 y+\sinh^2 y\\
+          &=1+2\sinh^2 y.
+        \end{aligned}
+        \]
+        This is at most \(1\) precisely when \(y=0\). The solution set is the entire real axis.
+
+  - title: The radial maximum of the real part
+    statement: >-
+      Fix \(R>0\) and let \(f\) be nonconstant and holomorphic on
+      \(D_R=\{z:|z|<R\}\). For \(0\le r<R\), set
+      \[ A(r)=\sup_{|z|=r}\operatorname{Re} f(z). \]
+      Prove that \(A\) is strictly increasing on \([0,R)\).
+    solution:
+      - >-
+        Put \(u=\operatorname{Re} f\) and fix \(0\le r<s<R\).
+        By continuity, some \(z_r\) on \(|z|=r\) satisfies \(u(z_r)=A(r)\).
+        When \(r=0\), take \(z_r=0\). The maximum principle for the harmonic
+        function \(u\) on the disk of radius \(s\) gives
+        \[ A(r)=u(z_r)\le \max_{|z|=s}u(z)=A(s). \]
+      - >-
+        Equality would make \(z_r\) an interior maximizer, since \(|z_r|<s\).
+        The strong maximum principle would force \(u\) to be constant on that disk.
+        By the Cauchy–Riemann equations, \(f'=0\) there. The identity theorem
+        would then make \(f\) constant throughout \(D_R\), contradicting the
+        hypothesis. Hence \(A(r)<A(s)\).
+
+  - title: An improper integral on the positive real axis
+    statement: >-
+      For \(0<a<1\), evaluate the following integral as a function of \(a\).
+      \[ I(a)=\int_0^\infty \frac{x^{-a}}{1+x}\,dx. \]
+    solution:
+      - >-
+        Near zero the integrand is bounded by \(x^{-a}\), and near infinity
+        by \(x^{-a-1}\). Both bounds are integrable at the respective endpoints.
+        Choose \(0<\arg z<2\pi\) and use the branch
+        \[ z^{-a}=\exp\!\bigl(-a(\log|z|+i\arg z)\bigr). \]
+        Integrate \(z^{-a}/(1+z)\) around a positively oriented keyhole contour
+        with radii \(0<\varepsilon<1<R\).
+      - figure: >-
+          The path runs outward above the cut and returns below it. The outer arc runs
+          counterclockwise and the inner arc clockwise.
+      - >-
+        Let the two rays approach the cut with \(\varepsilon\) and \(R\) fixed.
+        Above the cut, \(z^{-a}\) tends to \(x^{-a}\). Below it, the argument
+        tends to \(2\pi\), so the value acquires the factor \(e^{-2\pi i a}\).
+        The return trip reverses the integration limits. Together the rays contribute
+        \[ (1-e^{-2\pi i a})\int_\varepsilon^R\frac{x^{-a}}{1+x}\,dx. \]
+      - >-
+        Bounding each arc integral by the arc length times the maximum modulus
+        of the integrand gives
+        \[
+        \begin{aligned}
+          |I_{\rm outer}| &\le \frac{2\pi R^{1-a}}{R-1}\xrightarrow{R\to\infty}0,\\
+          |I_{\rm inner}| &\le \frac{2\pi\varepsilon^{1-a}}{1-\varepsilon}
+             \xrightarrow{\varepsilon\downarrow0}0.
+        \end{aligned}
+        \]
+      - >-
+        The only enclosed pole is at \(-1\). Its residue is \(e^{-\pi i a}\)
+        because \(\arg(-1)=\pi\). The residue theorem now gives
+        \[ (1-e^{-2\pi i a})I(a)=2\pi i e^{-\pi i a}. \]
+        Using \(1-e^{-2\pi i a}=2i e^{-\pi i a}\sin(\pi a)\), we obtain
+        \[ \boxed{I(a)=\frac{\pi}{\sin(\pi a)}}. \]
+
+  - title: A boundary bound and compact convergence
+    statement: >-
+      Let \(\mathcal F\) consist of the functions holomorphic on a neighborhood of
+      the closed unit disk that satisfy
+      \[ \int_0^{2\pi}|f(e^{it})|^2\,dt\le 1. \]
+      Prove that every sequence in \(\mathcal F\) has a subsequence converging
+      uniformly on compact subsets of the open unit disk to a holomorphic
+      function there. The limit need not belong to \(\mathcal F\).
+    hint: >-
+      For continuous boundary functions, the Cauchy–Schwarz inequality gives
+      \[ \int_0^{2\pi}|g_1(e^{it})g_2(e^{it})|\,dt
+         \le \|g_1\|_2\|g_2\|_2, \]
+      where \(\|g\|_2^2=\int_0^{2\pi}|g(e^{it})|^2\,dt\).
+    solution:
+      - >-
+        Fix \(0<r<1\) and take \(|z|\le r\). Parametrizing the unit circle
+        by \(\zeta=e^{it}\) in Cauchy’s integral formula gives
+        \[ f(z)=\frac{1}{2\pi}\int_0^{2\pi}
+           \frac{f(e^{it})e^{it}}{e^{it}-z}\,dt. \]
+      - figure: >-
+          For \(|z|\le r\), the segment from \(z\) to any point \(\zeta\) on the unit
+          circle has length at least \(1-r\).
+      - >-
+        The reverse triangle inequality gives \(|e^{it}-z|\ge 1-r\).
+        Applying Cauchy–Schwarz to \(|f(e^{it})|\) and the constant \(1\), we get
+        \[
+        \begin{aligned}
+          |f(z)| &\le \frac{1}{2\pi(1-r)}
+                        \int_0^{2\pi}|f(e^{it})|\,dt\\
+                 &\le \frac{\sqrt{2\pi}}{2\pi(1-r)}\,\|f\|_2\\
+                 &\le \frac{1}{\sqrt{2\pi}(1-r)}.
+        \end{aligned}
+        \]
+      - >-
+        This bound depends only on \(r\). Every compact subset of the open unit
+        disk lies in some such closed disk, so \(\mathcal F\) is locally uniformly
+        bounded. Montel’s theorem gives the required subsequence and holomorphic limit.
+
+  - title: Persistence of a zero under uniform convergence
+    statement: >-
+      Suppose \(D\subset\mathbb C\) is open and connected and a sequence of
+      holomorphic functions \(f_n\) converges uniformly on \(D\) to \(f\).
+      If \(f(z_0)=0\) for some \(z_0\in D\) and \(f\) is not identically zero,
+      prove that at least one \(f_n\) has a zero in \(D\).
+    solution:
+      - >-
+        The locally uniform limit theorem shows that \(f\) is holomorphic.
+        Since \(D\) is connected and \(f\) is not identically zero, \(z_0\)
+        is an isolated zero. Choose \(\rho>0\) so that the closed disk
+        \(\overline{D_\rho(z_0)}\) lies in \(D\) and contains no other zero.
+      - figure: >-
+          The closed disk lies inside \(D\). Its only zero of \(f\) is \(z_0\), so the
+          boundary gives a positive lower bound for \(|f|\).
+      - >-
+        By compactness, \(m=\min_{|z-z_0|=\rho}|f(z)|>0\).
+        For every sufficiently large \(n\), uniform convergence gives
+        \[ |f_n(z)-f(z)|<m\le |f(z)| \]
+        on the circle. Rouché’s theorem applied to \(f\) and \(f+(f_n-f)\)
+        shows that \(f_n\) and \(f\) have the same number of zeros in the disk,
+        counted with multiplicity. Thus every sufficiently large \(n\) works.
+
+  - title: Removing the residue to obtain a primitive
+    statement: >-
+      Let \(f\) be holomorphic on \(0<|z|<1\). For \(0<r<1\), let
+      \(\gamma(t)=re^{it}\), \(0\le t\le 2\pi\), and set
+      \[
+        \begin{aligned}
+          c&=\frac{1}{2\pi i}\int_\gamma f(z)\,dz,\\
+          h(z)&=f(z)-\frac{c}{z}.
+        \end{aligned}
+      \]
+      Prove that a single-valued holomorphic function \(H\) exists on the
+      punctured unit disk with \(H'=h\).
+    solution:
+      - >-
+        Expand \(f(z)=\sum_{n\in\mathbb Z}a_n z^n\) on \(0<|z|<1\).
+        The Laurent coefficient formula gives
+        \[ c=\frac{1}{2\pi i}\int_\gamma f(z)\,dz=a_{-1}. \]
+      - figure: >-
+          The circle \(\gamma\) winds once counterclockwise around the missing point
+          \(0\).
+      - >-
+        Subtracting \(c/z\) removes the only term whose integration would
+        require a logarithm. Integrate the remaining powers to define
+        \[ H(z)=\sum_{\substack{n\in\mathbb Z\\ n\ne -1}}
+           \frac{a_n}{n+1}\,z^{n+1}. \]
+      - >-
+        On every compact subannulus the Laurent series of \(f\) converges
+        absolutely and uniformly. The same holds for \(H\), since
+        \(|z|/|n+1|\le 1\) for the included indices. Each term is single-valued
+        and holomorphic on the punctured disk, and termwise differentiation
+        gives \(H'(z)=f(z)-c/z=h(z)\).
+---

@@ -1,0 +1,56 @@
+{% case include.number %}
+{% when 4 %}
+  <svg viewBox="0 0 340 258" style="{{ diagram_style }}" fill="currentColor" role="img" aria-labelledby="radius-two-title">
+    <title id="radius-two-title">A circle centered at zero starts at 2 and is traversed once counterclockwise.</title>
+    <g opacity="0.65">
+      <path d="M30 132H288 M162 248V13" stroke="currentColor"/>
+      <path d="{{ arrow }}" transform="translate(288 132) scale(.75)"/>
+      <path d="{{ arrow }}" transform="translate(162 13) rotate(-90) scale(.75)"/>
+    </g>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <circle cx="162" cy="132" r="94" fill="none" stroke="currentColor" stroke-width="2.3"/>
+      <path d="{{ arrow }}" transform="translate(209 50.59) rotate(-150)"/>
+      <path d="{{ arrow }}" transform="translate(115 213.41) rotate(30)"/>
+      <circle cx="256" cy="132" r="3.3"/>
+      <text x="37" y="61">|z| = 2</text>
+    </g>
+    <circle cx="162" cy="132" r="2.8"/>
+    <text x="145" y="153">0</text>
+    <text x="263" y="153">2</text>
+    <text x="299" y="137">Re <tspan font-style="italic">z</tspan></text>
+    <text x="173" y="21">Im <tspan font-style="italic">z</tspan></text>
+  </svg>
+{% when 6 %}
+  <svg viewBox="0 0 460 166" style="{{ diagram_style }};max-width:30rem" fill="currentColor" role="img" aria-labelledby="tangent-lattice-title">
+    <title id="tangent-lattice-title">The solutions lie along the line of imaginary part (log 3)/2, at odd multiples of π/2 in the real direction. Adjacent solutions are π apart.</title>
+    <g opacity="0.65">
+      <path d="M10 120H407 M210 135V12 M82 116V124 M146 116V124 M274 116V124 M338 116V124" stroke="currentColor"/>
+      <path d="{{ arrow }}" transform="translate(407 120) scale(.75)"/>
+      <path d="{{ arrow }}" transform="translate(210 12) rotate(-90) scale(.75)"/>
+      <path d="M20 72H400" stroke="currentColor" stroke-dasharray="3 4"/>
+      <path d="M242 48V66 M306 48V66" stroke="currentColor" stroke-dasharray="3 4"/>
+    </g>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <circle cx="50" cy="72" r="3.6"/>
+      <circle cx="114" cy="72" r="3.6"/>
+      <circle cx="178" cy="72" r="3.6"/>
+      <circle cx="242" cy="72" r="3.6"/>
+      <circle cx="306" cy="72" r="3.6"/>
+      <circle cx="370" cy="72" r="3.6"/>
+      <path d="M245 43H303" stroke="currentColor" stroke-width="1.4"/>
+      <path d="{{ arrow }}" transform="translate(246 43) rotate(180) scale(.75)"/>
+      <path d="{{ arrow }}" transform="translate(302 43) scale(.75)"/>
+      <text x="274" y="35" text-anchor="middle">π</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="82" y="144">−2π</text>
+      <text x="146" y="144">−π</text>
+      <text x="274" y="144">π</text>
+      <text x="338" y="144">2π</text>
+    </g>
+    <text x="202" y="59" text-anchor="end">½ log 3</text>
+    <text x="194" y="144">0</text>
+    <text x="417" y="125">Re <tspan font-style="italic">z</tspan></text>
+    <text x="220" y="19">Im <tspan font-style="italic">z</tspan></text>
+  </svg>
+{% endcase %}

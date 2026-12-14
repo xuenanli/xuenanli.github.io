@@ -1,0 +1,44 @@
+{% assign problem = include.problem %}
+{% assign number = include.number %}
+{% assign anchor = include.ref | default: number %}
+<section class="exercise" id="problem-{{ anchor }}" aria-labelledby="title-{{ anchor }}">
+  {% if include.ref %}
+    <p class="exercise-source">
+      <a href="{{ include.exam.url | relative_url }}#problem-{{ number }}">{{ include.exam.title | escape }} · Problem {{ number }}</a>
+    </p>
+  {% endif %}
+  <h2 id="title-{{ anchor }}">{% unless include.ref %}Problem {{ number }}. {% endunless %}{{ problem.title | escape }}</h2>
+  {% if problem.statement %}<p>{{ problem.statement | escape }}</p>{% endif %}
+  {% if problem.parts %}
+    <ol type="a">
+      {% for part in problem.parts %}
+        <li>{{ part | escape }}</li>
+      {% endfor %}
+    </ol>
+  {% endif %}
+  {% if problem.hint %}
+    <details>
+      <summary><span>Show</span><span>Hide</span> hint<span class="proof-label"> for {% if include.ref %}{{ include.exam.title | escape }}, {% endif %}problem {{ number }}</span></summary>
+      <p>{{ problem.hint | escape }}</p>
+    </details>
+  {% endif %}
+  <details>
+    <summary><span>Show</span><span>Hide</span> solution<span class="proof-label"> for {% if include.ref %}{{ include.exam.title | escape }}, {% endif %}problem {{ number }}</span></summary>
+    <div class="solutions">
+      {% for step in problem.solution %}
+        {% if step.figure %}
+          {% assign diagram_style = "display:block;width:100%;max-width:24rem;margin:0 auto 0.5rem;font-size:17px" %}
+          {% assign arrow = "M-5 -4 L6 0 L-5 4 Z" %}
+          <figure class="textbook-figure">
+            {% include {{ include.exam.diagrams }} number=number %}
+            <figcaption>{{ step.figure | escape }}</figcaption>
+          </figure>
+        {% elsif step.part %}
+          <p><strong>({{ step.part | escape }})</strong> {{ step.text | escape }}</p>
+        {% else %}
+          <p>{{ step | escape }}</p>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </details>
+</section>

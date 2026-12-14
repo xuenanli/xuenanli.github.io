@@ -1,0 +1,63 @@
+{% case include.number %}
+{% when 2 %}
+  <svg viewBox="0 0 340 214" style="{{ diagram_style }}" fill="currentColor" role="img" aria-labelledby="two-poles-title">
+    <title id="two-poles-title">The counterclockwise circle of radius 2 centered at the origin encloses the poles at 0 and 1.</title>
+    <path d="M20 107H283 M277 103L283 107L277 111" fill="none" stroke="currentColor" opacity="0.6"/>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <circle cx="148" cy="107" r="88" fill="none" stroke="currentColor" stroke-width="2.3"/>
+      <path d="{{ arrow }}" transform="translate(148 19) rotate(180)"/>
+      <path d="{{ arrow }}" transform="translate(148 195)"/>
+    </g>
+    <circle cx="148" cy="107" r="3"/>
+    <circle cx="192" cy="107" r="3"/>
+    <text x="144" y="129">0</text>
+    <text x="188" y="129">1</text>
+    <text x="218" y="38">|z| = 2</text>
+    <text x="291" y="112">Re z</text>
+  </svg>
+{% when 4 %}
+  <svg viewBox="0 0 430 164" style="{{ diagram_style }};max-width:29rem" fill="currentColor" role="img" aria-labelledby="strip-path-title">
+    <title id="strip-path-title">The path goes left, up, then right. Subtracting the path for b from that for a leaves a clockwise rectangle to the right of z.</title>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <path d="M181 130H41V34H181 M391 130H286V34H391Z" stroke="currentColor" stroke-width="2.3" fill="none"/>
+      <path d="{{ arrow }}" transform="translate(111 130) rotate(180)"/>
+      <path d="{{ arrow }}" transform="translate(41 82) rotate(-90)"/>
+      <path d="{{ arrow }}" transform="translate(111 34)"/>
+      <circle cx="181" cy="130" r="3"/>
+      <circle cx="181" cy="34" r="3"/>
+      <path d="{{ arrow }}" transform="translate(338 130) rotate(180)"/>
+      <path d="{{ arrow }}" transform="translate(286 82) rotate(-90)"/>
+      <path d="{{ arrow }}" transform="translate(338 34)"/>
+      <path d="{{ arrow }}" transform="translate(391 82) rotate(90)"/>
+    </g>
+    <circle cx="246" cy="82" r="3"/>
+    <g text-anchor="middle">
+      <text x="41" y="22">c + πi</text>
+      <text x="181" y="22">R + πi</text>
+      <text x="41" y="153">c − πi</text>
+      <text x="181" y="153">R − πi</text>
+      <text x="111" y="86">Γ<tspan dy="5" font-size="13" font-style="italic">c,R</tspan></text>
+      <text x="246" y="103" font-style="italic">z</text>
+      <text x="286" y="22">a + πi</text>
+      <text x="391" y="22">b + πi</text>
+      <text x="286" y="153">a − πi</text>
+      <text x="391" y="153">b − πi</text>
+    </g>
+  </svg>
+{% when 5 %}
+  <svg viewBox="0 0 376 154" style="{{ diagram_style }}" fill="currentColor" role="img" aria-labelledby="half-disk-title">
+    <title id="half-disk-title">A conformal map sends the open upper half of the unit disk onto the open unit disk.</title>
+    <g style="color:var(--link-visited)" fill="currentColor" fill-opacity="0.09" stroke="currentColor" stroke-dasharray="5 4">
+      <path d="M22 100A66 66 0 0 1 154 100Z"/>
+      <circle cx="301" cy="77" r="62"/>
+    </g>
+    <path d="M165 77H226 M218 72L226 77L218 82" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <g text-anchor="middle">
+      <text x="22" y="122">−1</text>
+      <text x="154" y="122">1</text>
+      <text x="88" y="81" font-style="italic">D<tspan dy="-7" font-size="13">+</tspan></text>
+      <text x="196" y="65">z ↦ w</text>
+      <text x="301" y="82">|w| &lt; 1</text>
+    </g>
+  </svg>
+{% endcase %}

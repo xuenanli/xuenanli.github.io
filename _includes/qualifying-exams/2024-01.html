@@ -1,0 +1,63 @@
+{% case include.number %}
+{% when 1 %}
+  <svg viewBox="0 0 340 232" style="{{ diagram_style }}" fill="currentColor" role="img" aria-labelledby="sector-pole-title">
+    <title id="sector-pole-title">A sector contour goes right from 0 to R, counterclockwise through 60 degrees, then back to 0 along the upper ray. The pole a is on the bisector.</title>
+    <g opacity="0.65">
+      <path d="M32 198H288 M59 218V16" stroke="currentColor"/>
+      <path d="{{ arrow }}" transform="translate(288 198) scale(.75)"/>
+      <path d="{{ arrow }}" transform="translate(59 16) rotate(-90) scale(.75)"/>
+      <path d="M59 198L219.21 105.5" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>
+    </g>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <path d="M59 198H244 A185 185 0 0 0 151.5 37.79Z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/>
+      <path d="{{ arrow }}" transform="translate(151.5 198)"/>
+      <path d="{{ arrow }}" transform="translate(219.21 105.5) rotate(-120)"/>
+      <path d="{{ arrow }}" transform="translate(105.25 117.9) rotate(120)"/>
+    </g>
+    <circle cx="123.09" cy="161" r="3.2"/>
+    <text x="131" y="176" font-style="italic">a</text>
+    <text x="42" y="217">0</text>
+    <text x="244" y="220" text-anchor="middle" font-style="italic">R</text>
+    <text x="158" y="31"><tspan font-style="italic">Re</tspan><tspan dy="-7" font-size="13">2πi/n</tspan></text>
+    <text x="299" y="203">Re <tspan font-style="italic">z</tspan></text>
+    <text x="12" y="22">Im <tspan font-style="italic">z</tspan></text>
+  </svg>
+{% when 3 %}
+  <svg viewBox="0 0 340 258" style="{{ diagram_style }}" fill="currentColor" role="img" aria-labelledby="unit-loop-title">
+    <title id="unit-loop-title">The unit circle goes once counterclockwise around the excluded origin.</title>
+    <g opacity="0.65">
+      <path d="M30 132H157 M167 132H288 M162 248V137 M162 127V13" stroke="currentColor"/>
+      <path d="{{ arrow }}" transform="translate(288 132) scale(.75)"/>
+      <path d="{{ arrow }}" transform="translate(162 13) rotate(-90) scale(.75)"/>
+    </g>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <circle cx="162" cy="132" r="94" fill="none" stroke="currentColor" stroke-width="2.3"/>
+      <path d="{{ arrow }}" transform="translate(95.53 65.53) rotate(135)"/>
+      <path d="{{ arrow }}" transform="translate(228.47 198.47) rotate(-45)"/>
+    </g>
+    <circle cx="162" cy="132" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text x="145" y="153">0</text>
+    <text x="263" y="153">1</text>
+    <text x="299" y="137">Re <tspan font-style="italic">z</tspan></text>
+    <text x="173" y="21">Im <tspan font-style="italic">z</tspan></text>
+  </svg>
+{% when 4 %}
+  <svg viewBox="0 0 340 226" style="{{ diagram_style }}" fill="currentColor" role="img" aria-labelledby="double-zero-title">
+    <title id="double-zero-title">A comparison circle centered at z₀ of radius δ encloses two simple roots at z₀ − δ/2 and z₀ + δ/2.</title>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <circle cx="170" cy="113" r="95" fill="none" stroke="currentColor" stroke-width="2.3"/>
+      <path d="{{ arrow }}" transform="translate(75 113) rotate(90)"/>
+      <path d="{{ arrow }}" transform="translate(265 113) rotate(-90)"/>
+    </g>
+    <path d="M170 109V18" stroke="currentColor" stroke-dasharray="5 4" opacity="0.65"/>
+    <circle cx="170" cy="113" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="122.5" cy="113" r="3.2"/>
+    <circle cx="217.5" cy="113" r="3.2"/>
+    <text x="179" y="70">δ</text>
+    <g font-style="italic" text-anchor="middle">
+      <text x="170" y="135">z<tspan dy="4" font-size="13" font-style="normal">0</tspan></text>
+      <text x="122.5" y="99">z<tspan dy="4" font-size="13" font-style="normal">−</tspan></text>
+      <text x="217.5" y="99">z<tspan dy="4" font-size="13" font-style="normal">+</tspan></text>
+    </g>
+  </svg>
+{% endcase %}

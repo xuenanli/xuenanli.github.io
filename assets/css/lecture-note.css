@@ -1,4 +1,19 @@
 /* Keep the lecture page independent of the site's Bootstrap styles. */
+.latex-dark {
+  color-scheme: dark;
+  --figure-filter: invert(1);
+  --figure-blend: screen;
+}
+
+/* LaTeX.css follows the device when JavaScript is unavailable. */
+@media (prefers-color-scheme: dark) {
+  .latex-dark-auto {
+    color-scheme: dark;
+    --figure-filter: invert(1);
+    --figure-blend: screen;
+  }
+}
+
 body {
   --rule: color-mix(in srgb, currentColor 24%, transparent);
   max-width: 47rem;
@@ -28,6 +43,37 @@ body {
 
 .running-head a, footer a {
   text-decoration: none;
+}
+
+.note-term {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#light-toggle {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: inherit;
+  border-radius: 50%;
+}
+
+#light-toggle svg {
+  margin: 0;
+}
+
+#light-toggle:hover, #light-toggle:focus-visible {
+  color: var(--link-visited);
+  background-color: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+html:not([data-theme]) #light-toggle,
+html[data-theme="light"] .sun,
+html[data-theme="dark"] .moon {
+  display: none;
 }
 
 .section-navigation {

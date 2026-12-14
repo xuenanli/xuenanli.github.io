@@ -1,0 +1,26 @@
+{% case include.number %}
+{% when 2, 7 %}
+  {% include qualifying-exams/2017-08.html number=include.number %}
+{% when 6 %}
+  <svg viewBox="0 0 360 166" style="{{ diagram_style }}" fill="currentColor" role="img" aria-labelledby="slit-primitive-title">
+    <title id="slit-primitive-title">A counterclockwise loop γ encloses the segment from −1 to 1. A path η runs from the base point to z without touching the slit.</title>
+    <path d="M59 83H179" stroke="currentColor" stroke-width="4" opacity="0.55"/>
+    <circle cx="59" cy="83" r="3.2"/>
+    <circle cx="179" cy="83" r="3.2"/>
+    <text x="59" y="105" text-anchor="middle">−1</text>
+    <text x="179" y="105" text-anchor="middle">1</text>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <ellipse cx="119" cy="83" rx="104.4" ry="52.8" stroke="currentColor" stroke-width="2.3" fill="none"/>
+      <path d="{{ arrow }}" transform="translate(119 30.2) rotate(180)"/>
+      <path d="{{ arrow }}" transform="translate(119 135.8)"/>
+      <path d="M265 44C309 42 328 75 310 122" stroke="currentColor" stroke-width="2.3" fill="none"/>
+      <path d="{{ arrow }}" transform="translate(310.75 64.63) rotate(60)"/>
+    </g>
+    <circle cx="265" cy="44" r="3.2"/>
+    <circle cx="310" cy="122" r="3.2"/>
+    <text x="61" y="26">γ</text>
+    <text x="329" y="82">η</text>
+    <text x="265" y="29" text-anchor="middle" font-style="italic">z<tspan dy="6" font-size="13">*</tspan></text>
+    <text x="310" y="143" text-anchor="middle" font-style="italic">z</text>
+  </svg>
+{% endcase %}

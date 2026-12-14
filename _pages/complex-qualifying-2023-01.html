@@ -1,0 +1,123 @@
+---
+layout: qualifying-exam
+permalink: /teaching/complex-qualifying/2023-01/
+title: January 2023
+exam_url: https://www.math.purdue.edu/files/academic/grad/qualexams/MA53000/MA53000_2023_Jan.pdf
+diagrams: qualifying-exams/2023-01.html
+problems:
+  - title: Two poles inside a circle
+    statement: >-
+      Evaluate \(\displaystyle\int_{|z|=2}\frac{e^{iz}}{4z^2-\pi^2}\,dz\) with
+      counterclockwise orientation.
+    solution:
+      - >-
+        The denominator has two simple zeros \(p=\pm\pi/2\), both inside the circle. At each
+        pole the residue is \(e^{ip}/(8p)\). At \(p=\pi/2\) this is \(i/(4\pi)\). At
+        \(p=-\pi/2\) it is \((-i)/(-4\pi)=i/(4\pi)\). Their contributions add, so the
+        residue theorem gives
+        \[
+          2\pi i\left(\frac{i}{4\pi}+\frac{i}{4\pi}\right)=\boxed{-1}.
+        \]
+      - figure: >-
+          The positive circle encloses both real poles.
+
+  - title: Zeros of the partial sums of the sinc function
+    statement: >-
+      Define \(T_n(z)=\sum_{k=0}^{n}(-1)^k z^{2k}/(2k+1)!\). Prove that for all sufficiently
+      large \(n\), \(T_n\) has exactly six roots in \(|z|<10\).
+    solution:
+      - >-
+        The Taylor polynomials \(T_n\) converge uniformly on \(|z|\le10\) to \(F(z)=\sin
+        z/z\), with \(F(0)=1\). As \(\sin z=0\) precisely at \(z=k\pi\), the zeros of \(F\)
+        in \(|z|<10\) are \(\pm\pi,\pm2\pi,\pm3\pi\). They are simple, and \(F\) does not
+        vanish on \(|z|=10\). Set \(m=\min_{|z|=10}|F(z)|>0\). For large \(n\),
+        \(|T_n-F|<m\) throughout the boundary, so Rouché’s theorem gives six zeros of
+        \(T_n\) inside, counted with multiplicity.
+      - >-
+        They are also distinct. Around each of the six simple real zeros choose a small real
+        interval contained in \((-10,10)\), with all six intervals disjoint. \(F\) has
+        opposite signs at the two ends of each interval. For large \(n\) the real polynomial
+        \(T_n\) has the same endpoint signs as \(F\), so it has at least one zero in each
+        interval. This accounts for all six.
+      - figure: >-
+          The six marked zeros of \(F\) lie inside the comparison circle. The origin is a
+          removable point with value \(1\).
+
+  - title: All pairs with equal cosines
+    statement: >-
+      The printed question asks for a proof that \(\cos z=\cos w\) implies \(z=w+2k\pi i\)
+      or \(z=-w+2k\pi i\) for some integer \(k\).
+    solution:
+      - >-
+        The printed period is incorrect. For example, \(z=2\pi\) and \(w=0\) have equal
+        cosines, while \(2\pi\ne2k\pi i\) for every integer \(k\). The correct result is
+        \[
+          \boxed{z=\pm w+2k\pi,\quad k\in\mathbb Z}.
+        \]
+        Put \(s=(z+w)/2\) and \(d=(z-w)/2\). The difference of cosines factors as
+        \[
+          \cos z-\cos w=-2\sin s\,\sin d.
+        \]
+        A complex number \(\xi\)
+        satisfies \(\sin\xi=0\) exactly when \(e^{2i\xi}=1\), which is equivalent to
+        \(\xi\in\pi\mathbb Z\). Applying this to the two factors gives the displayed
+        alternatives, and each alternative gives equal cosines.
+
+  - title: Infinite boundary limits of a harmonic function
+    statement: >-
+      Can a real harmonic function \(u\) on the open unit disk have limit \(+\infty\) as
+      \(z\) approaches every point of its boundary from inside the disk?
+    solution:
+      - >-
+        No. Set \(M=u(0)+1\). There is an \(r_0<1\) such that \(u(z)>M\) whenever
+        \(r_0<|z|<1\). Otherwise there would be a sequence \(z_j\) with \(|z_j|\to1\) and
+        \(u(z_j)\le M\). Compactness of the closed disk would give a subsequence converging
+        to a boundary point, contradicting its prescribed limit. For any \(r_0<r<1\), the
+        minimum principle on \(|z|\le r\) then gives \(u(0)\ge\min_{|z|=r}u(z)>M\), a
+        contradiction.
+
+  - title: Moving a point by a quadrant automorphism
+    statement: >-
+      For \(Q=\{z:\operatorname{Re}z>0,\ \operatorname{Im}z>0\}\), construct a holomorphic
+      bijection \(F:Q\to Q\) with holomorphic inverse such that \(F(2+i)=1+2i\).
+    solution:
+      - >-
+        Squaring is a biholomorphism from \(Q\) onto the upper half-plane. Its inverse is
+        the square root with argument in \((0,\pi/2)\). The two prescribed points square to
+        \(3+4i\) and \(-3+4i\), respectively. Translation by \(-6\) is an automorphism of
+        the upper half-plane taking the first square to the second. Hence
+        \[
+          \begin{aligned}
+            F(z)&=\sqrt{z^2-6},\\
+            F^{-1}(w)&=\sqrt{w^2+6},
+          \end{aligned}
+        \]
+        using that same branch in both formulas. In particular \(F(2+i)\) is the unique
+        first-quadrant square root of \(-3+4i\), namely \(1+2i\).
+
+  - title: A holomorphic reciprocal conjugate
+    statement: >-
+      Let \(g\) be holomorphic on a domain. If \(1/\overline{g}\) is holomorphic there as
+      well, show that \(g\) is constant.
+    solution:
+      - >-
+        The hypothesis implies that \(g\) never vanishes. The reciprocal of \(1/\overline
+        g\) is therefore holomorphic, so both \(g\) and \(\overline g\) are holomorphic.
+        Their sum and difference show that \(\operatorname{Re} g=(g+\overline g)/2\) and
+        \(\operatorname{Im}g=(g-\overline g)/(2i)\) are real-valued holomorphic functions.
+        By the open mapping theorem each is constant on the domain, hence \(g\) is constant.
+
+  - title: Extending a pointwise limit from a subset
+    statement: >-
+      Suppose \(U\) is open and \(h_j:U\to\mathbb D\) are holomorphic. Assume \(h_j\)
+      converges pointwise on some \(A\subset U\). Show there is a holomorphic
+      \(h:U\to\mathbb C\) agreeing with those limits on \(A\).
+    solution:
+      - >-
+        All the functions satisfy \(|h_j|\le1\), so the family is locally uniformly bounded.
+        Montel’s theorem gives a subsequence \(h_{j_k}\) converging uniformly on compact
+        subsets of \(U\) to a holomorphic function \(h\). (For disconnected \(U\), the same
+        compact-exhaustion argument applies.) At each \(a\in A\) the full sequence already
+        has a limit, and its subsequence has both that limit and \(h(a)\). Thus
+        \(h(a)=\lim_j h_j(a)\) for every \(a\in A\).
+---

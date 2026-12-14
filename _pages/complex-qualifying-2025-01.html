@@ -1,0 +1,203 @@
+---
+layout: qualifying-exam
+permalink: /teaching/complex-qualifying/2025-01/
+title: January 2025
+exam_url: https://www.math.purdue.edu/files/academic/grad/qualexams/MA53000/ma53000_2025_jan.pdf
+diagrams: qualifying-exams/2025-01.html
+problems:
+  - title: Division by a function with a double zero
+    statement: >-
+      Let \(f\) and \(g\) be holomorphic near \(a\). Assume \(g(a)=g'(a)=0\) and
+      \(g''(a)\ne0\), so \(a\) is a double zero of \(g\).
+    parts:
+      - >-
+        Factor \(g(z)=(z-a)^2h(z)\). Prove that \(h\) extends holomorphically across \(a\)
+        and determine every coefficient of its Taylor expansion at \(a\).
+      - >-
+        Compute the Taylor coefficients of \(f/h\) needed to find the Laurent principal part
+        of \(f/g\) at \(a\). Give an explicit formula for the residue there.
+    solution:
+      - part: a
+        text: >-
+          Put \(t=z-a\). Since \(g(a)=g'(a)=0\), division of the Taylor series of \(g\) by
+          \(t^2\) gives
+          \[
+            h(a+t)=\sum_{k=0}^{\infty}\frac{g^{(k+2)}(a)}{(k+2)!}\,t^k.
+          \]
+          This converges in a neighborhood of \(t=0\) and agrees with \(g(a+t)/t^2\) for
+          \(t\ne0\). It therefore gives the required extension, with \(h(a)=g''(a)/2\ne0\).
+      - part: b
+        text: >-
+          The quotient \(q=f/h\) is holomorphic near \(a\). Since \(h'(a)=g'''(a)/6\), its
+          first two Taylor coefficients are
+          \[
+            \begin{aligned}
+              q(a)&=\frac{2f(a)}{g''(a)},\\
+              q'(a)&=\frac{2f'(a)}{g''(a)}
+                    -\frac{2f(a)g'''(a)}{3\bigl(g''(a)\bigr)^2}.
+            \end{aligned}
+          \]
+          Dividing \(q(a)+q'(a)t+O(t^2)\) by \(t^2\) shows that the principal part of
+          \(f/g\) is \(q(a)/(z-a)^2+q'(a)/(z-a)\). In particular, the residue is the
+          displayed value of \(q'(a)\), even if one or both coefficients vanish.
+
+  - title: Integrating a family of harmonic functions
+    statement: >-
+      Suppose \(u:\mathbb C\times\mathbb R\to\mathbb R\) is continuous and \(z\mapsto
+      u(z,s)\) is harmonic for every \(s\in\mathbb R\). Set
+      \[
+        U(z)=\int_{-1}^1u(z,s)\,ds.
+      \]
+      Show that \(U\) is harmonic throughout \(\mathbb C\). A proof that avoids
+      differentiation is possible.
+    solution:
+      - >-
+        For each closed disk \(K\), joint continuity makes \(u\) uniformly continuous on
+        \(K\times[-1,1]\). Hence \(U(z)=\int_{-1}^1 u(z,s)\,ds\) is continuous on \(K\). Fix
+        a center \(b\in\mathbb C\) and a radius \(r>0\). Apply the circle mean-value
+        property to \(u(\,\cdot\,,s)\) and integrate in \(s\).
+      - >-
+        The integrand is continuous on the compact parameter rectangle, so exchanging
+        the order of integration gives
+        \[
+          \begin{aligned}
+            U(b)&=\frac{1}{2\pi}\int_{-1}^1\!\int_0^{2\pi}\!u(b+re^{it},s)\,dt\,ds\\
+                &=\frac{1}{2\pi}\int_0^{2\pi} U(b+re^{it})\,dt.
+          \end{aligned}
+        \]
+        The converse mean-value theorem now gives that \(U\) is harmonic on \(\mathbb C\).
+      - figure: >-
+          For each fixed \(s\), the mean-value formula averages \(u(\,\cdot\,,s)\) around
+          this circle as \(t\) increases from \(0\) to \(2\pi\).
+
+  - title: Maximum modulus of a polynomial
+    statement: >-
+      Find all \(z\) with \(|z|\le1\) at which \(\lvert z^6+z^4\rvert\) is largest. Justify
+      that your list is complete.
+    solution:
+      - >-
+        For \(|z|\le1\),
+        \[
+          \begin{aligned}
+            |z^6+z^4|&=|z|^4|z^2+1|\\
+                      &\le |z|^4(1+|z|^2)\le 2.
+          \end{aligned}
+        \]
+        Equality in the last bound requires \(|z|=1\). Equality in the triangle inequality
+        then requires \(z^2\) to point in the same direction as \(1\), so \(z^2=1\). Both
+        \(z=1\) and \(z=-1\) attain the value \(2\), giving exactly the two maximizers.
+
+  - title: Derivative at an interior fixed point
+    statement: >-
+      Let \(\Omega\subsetneq\mathbb C\) be a simply connected domain, and let
+      \(f:\Omega\to\Omega\) be holomorphic. If \(a\in\Omega\) satisfies \(f(a)=a\), prove
+      that \(\lvert f'(a)\rvert\le1\).
+    solution:
+      - >-
+        The Riemann mapping theorem and a disk automorphism give a biholomorphism
+        \(\phi:\Omega\to\mathbb D\) with \(\phi(a)=0\). The map \(F=\phi\circ
+        f\circ\phi^{-1}\) sends \(\mathbb D\) into itself and fixes \(0\). Schwarz’s lemma
+        gives \(|F'(0)|\le1\). Since \(f(a)=a\), the chain rule gives
+        \[
+          F'(0)=\phi'(a)f'(a)(\phi^{-1})'(0)=f'(a),
+        \]
+        which proves the bound.
+
+  - title: Mapping a strip and moving a point
+    parts:
+      - >-
+        For the strip \(\Omega=\{z\in\mathbb C:0<\operatorname{Im}z<1\}\), give a
+        holomorphic bijection from \(\Omega\) onto the open unit disk.
+      - >-
+        Given any \(a_1,a_2\in\Omega\), prove that there is a conformal bijection of
+        \(\Omega\) onto itself taking \(a_1\) to \(a_2\).
+    solution:
+      - part: a
+        text: >-
+          The map \(E(z)=e^{\pi z}\) carries \(0<\operatorname{Im}z<1\) biholomorphically
+          onto the upper half-plane. Indeed \(E(x+iy)\) has modulus \(e^{\pi x}\) and
+          argument \(\pi y\), which give unique coordinates for every point there. The
+          Cayley map \(C(w)=(w-i)/(w+i)\) sends the upper half-plane onto \(\mathbb D\).
+          Indeed, \(|w-i|<|w+i|\) precisely for \(\operatorname{Im}w>0\), and the inverse is
+          \(w=i(1+\zeta)/(1-\zeta)\). Thus a desired map is
+          \[
+            \Phi(z)=\frac{e^{\pi z}-i}{e^{\pi z}+i}.
+          \]
+      - part: b
+        text: >-
+          Put \(b_j=\Phi(a_j)\). For \(b\in\mathbb D\), the disk automorphism
+          \(T_b(\zeta)=(\zeta-b)/(1-\overline b\,\zeta)\) takes \(b\) to \(0\). Consequently
+          \[
+            \Phi^{-1}\circ T_{b_2}^{-1}\circ T_{b_1}\circ\Phi
+          \]
+          is a conformal automorphism of the strip that sends \(a_1\) to \(a_2\).
+
+  - title: A primitive on the complement of a segment
+    statement: >-
+      Prove that \(\displaystyle \frac{\sin(z^2)}{(z-1)(z+1)}\) admits a holomorphic
+      primitive on \(\mathbb C\setminus[-1,1]\).
+    solution:
+      - >-
+        The meromorphic function \(F(z)=\sin(z^2)/(z^2-1)\) has only two poles. Their
+        residues are
+        \[
+          \begin{aligned}
+            \operatorname{Res}_{z=1} F&=\frac{\sin 1}{2},\\
+            \operatorname{Res}_{z=-1} F&=-\frac{\sin 1}{2}.
+          \end{aligned}
+        \]
+        For any closed piecewise smooth curve \(\gamma\) in \(\mathbb C\setminus[-1,1]\),
+        the winding number is locally constant off the curve.
+      - >-
+        It is therefore constant on the connected segment \([-1,1]\). Write
+        \(n_\pm=\operatorname{Ind}_\gamma(\pm1)\), so \(n_+=n_-\).
+        The residue theorem gives
+        \[
+          \begin{aligned}
+            \int_\gamma F(z)\,dz
+            &=2\pi i\,\frac{\sin 1}{2}(n_+-n_-)\\
+            &=0.
+          \end{aligned}
+        \]
+        All closed-curve integrals vanish, so integration from a fixed base point in the
+        slit domain defines a single-valued holomorphic primitive.
+      - figure: >-
+          The example loop \(\gamma\) winds once around both endpoints. Integrating from
+          \(z_*\) to \(z\) along any path \(\eta\) avoiding the segment gives the same
+          primitive value.
+
+  - title: A clockwise contour integral
+    statement: >-
+      Let \(\gamma\) trace an ellipse clockwise, with the origin as one of its foci.
+      Evaluate
+      \[
+        \int_{\gamma}\frac{e^{5z}}{z^7}\,dz.
+      \]
+    solution:
+      - >-
+        The focus \(0\) is inside the ellipse, which winds once clockwise around it. The
+        coefficient of \(z^{-1}\) in \(e^{5z}/z^7\) comes from the degree-six term
+        \((5z)^6/6!\) in the exponential. The residue theorem with winding number \(-1\)
+        yields
+        \[
+          \int_\gamma \frac{e^{5z}}{z^7}\,dz=-2\pi i\,\frac{5^6}{6!}.
+        \]
+      - figure: >-
+          A clockwise example has semiaxes \(2\) and \(\sqrt{3}\), center \(1\), and foci
+          \(0\) and \(2\). Every clockwise ellipse in the problem has winding number \(-1\)
+          about \(0\).
+
+  - title: Real boundary values on the disk
+    statement: >-
+      Let \(f:\{z:|z|\le1\}\to\mathbb C\) be continuous on the closed disk and holomorphic
+      in its interior. If \(f(z)\in\mathbb R\) whenever \(|z|=1\), prove that \(f\) is a
+      real constant on the whole closed disk.
+    solution:
+      - >-
+        Set \(v=\operatorname{Im}f\). It is continuous on the closed disk, harmonic in its
+        interior, and zero on the unit circle. Applying the maximum principle to \(v\) and
+        to \(-v\) gives \(v=0\) throughout the disk. Hence the image of the open disk lies
+        in \(\mathbb R\). By the open mapping theorem a nonconstant holomorphic function has
+        open image, so \(f\) is constant there. Its value is real, and continuity extends
+        the same value to the boundary.
+---

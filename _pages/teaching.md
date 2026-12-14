@@ -49,3 +49,8 @@ nav_order: 4
         </ul>
     </li>
 </ul>
+
+<b>Useful materials</b>
+<ul>
+    <li><a href="{{ '/teaching/complex-qualifying/' | relative_url }}">Complex Analysis Qualifying Exams at Purdue</a></li>
+</ul>

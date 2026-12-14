@@ -1,0 +1,85 @@
+{% case include.number %}
+{% when 3 %}
+  <svg viewBox="0 0 420 226" style="{{ diagram_style }};max-width:29rem" fill="currentColor" role="img" aria-labelledby="keyhole-title">
+    <title id="keyhole-title">Keyhole contour around the positive real axis, enclosing −1 and excluding the origin.</title>
+    <g fill="none" stroke="currentColor" opacity="0.65">
+      <path d="M135 113H260" stroke-dasharray="5 4"/>
+      <path d="M77 44L62 25 M135 86L126 66 M205 98L260 60 M205 128L260 166"/>
+    </g>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <path d="M161.41 107.39L223.03 94.29 A90 90 0 1 0 223.03 131.71
+               L161.41 118.61 A27 27 0 1 1 161.41 107.39Z"
+            fill="none" stroke="currentColor" stroke-width="2.3"/>
+      <path d="{{ arrow }}" transform="translate(186 102.16) rotate(-12)"/>
+      <path d="{{ arrow }}" transform="translate(45 113) rotate(90)"/>
+      <path d="{{ arrow }}" transform="translate(186 123.84) rotate(168)"/>
+      <path d="{{ arrow }}" transform="translate(108 113) rotate(-90)"/>
+    </g>
+    <circle cx="75" cy="113" r="3"/>
+    <circle cx="135" cy="113" r="3.2" stroke="currentColor" stroke-width="1.5" fill="none"/>
+    <text x="65" y="135">−1</text>
+    <text x="130" y="133">0</text>
+    <text x="4" y="29">|z| = R</text>
+    <text x="101" y="60">|z| = ε</text>
+    <text x="268" y="51">Upper bank</text>
+    <text x="268" y="78">arg z → 0</text>
+    <text x="268" y="118">Branch cut</text>
+    <text x="268" y="164">Lower bank</text>
+    <text x="268" y="191">arg z → 2π</text>
+  </svg>
+{% when 4 %}
+  <svg viewBox="0 0 344 222" style="{{ diagram_style }}" fill="currentColor" role="img" aria-labelledby="cauchy-circle-title">
+    <title id="cauchy-circle-title">A point z inside a disk of radius r joined to a point ζ on the counterclockwise unit circle.</title>
+    <g stroke="currentColor" fill="none" opacity="0.65">
+      <circle cx="166" cy="111" r="57" stroke-dasharray="5 4"/>
+      <path d="M196 93L235.71 52.51 M87.19 65.5L64 47 M209.66 147.64L268 170"/>
+    </g>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <circle cx="166" cy="111" r="91" fill="none" stroke="currentColor" stroke-width="2.3"/>
+      <path d="{{ arrow }}" transform="translate(75 111) rotate(90)"/>
+      <path d="{{ arrow }}" transform="translate(257 111) rotate(-90)"/>
+    </g>
+    <circle cx="166" cy="111" r="2.4"/>
+    <circle cx="196" cy="93" r="3"/>
+    <circle cx="235.71" cy="52.51" r="3"/>
+    <text x="151" y="129">0</text>
+    <text x="201" y="109" font-style="italic">z</text>
+    <text x="244" y="48">ζ = e<tspan dy="-7" font-size="12" font-style="italic">it</tspan></text>
+    <text x="9" y="46">|ζ| = 1</text>
+    <text x="274" y="176">|w| = r</text>
+  </svg>
+{% when 5 %}
+  <svg viewBox="0 0 350 200" style="{{ diagram_style }}" fill="currentColor" role="img" aria-labelledby="comparison-circle-title">
+    <title id="comparison-circle-title">A counterclockwise circle of radius ρ around the isolated zero z₀, entirely inside D.</title>
+    <path d="M14 116C2 54 69 9 145 17S257 1 311 44S330 159 274 177S180 158 121 179S24 167 14 116Z"
+          stroke="currentColor" stroke-dasharray="5 4" opacity="0.65" fill="none"/>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <circle cx="150" cy="97" r="59" stroke="currentColor" stroke-width="2.3" fill="none"/>
+      <path d="{{ arrow }}" transform="translate(91 97) rotate(90)"/>
+      <path d="{{ arrow }}" transform="translate(209 97) rotate(-90)"/>
+    </g>
+    <path d="M150 97L197.73 62.32" stroke="currentColor"/>
+    <circle cx="150" cy="97" r="3"/>
+    <text x="129" y="115" font-style="italic">z₀</text>
+    <text x="161" y="72">ρ</text>
+    <text x="269" y="78" font-style="italic">D</text>
+  </svg>
+{% when 6 %}
+  <svg viewBox="0 0 348 218" style="{{ diagram_style }}" fill="currentColor" role="img" aria-labelledby="punctured-disk-title">
+    <title id="punctured-disk-title">The circle γ of radius r winds once counterclockwise around the missing origin in the unit disk.</title>
+    <g stroke="currentColor" fill="none" opacity="0.65">
+      <circle cx="117" cy="109" r="94" stroke-dasharray="5 4"/>
+      <path d="M121 109H177 M189.01 48.58L229 30 M164.28 145.94L229 166"/>
+    </g>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <circle cx="117" cy="109" r="60" stroke="currentColor" stroke-width="2.3" fill="none"/>
+      <path d="{{ arrow }}" transform="translate(117 49) rotate(180)"/>
+      <path d="{{ arrow }}" transform="translate(117 169)"/>
+    </g>
+    <circle cx="117" cy="109" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text x="112" y="131">0</text>
+    <text x="145" y="100" font-style="italic">r</text>
+    <text x="235" y="35">|z| = 1</text>
+    <text x="235" y="172">γ(t) = re<tspan dy="-7" font-size="12" font-style="italic">it</tspan></text>
+  </svg>
+{% endcase %}

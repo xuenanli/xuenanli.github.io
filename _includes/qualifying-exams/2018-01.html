@@ -1,0 +1,47 @@
+{% case include.number %}
+{% when 2 %}
+  <svg viewBox="0 0 358 239" style="{{ diagram_style }}" fill="currentColor" role="img" aria-labelledby="half-annulus-title">
+    <title id="half-annulus-title">The outer arc goes counterclockwise and the inner arc clockwise. Both line segments go right, enclosing 2i and avoiding the cut down the negative imaginary axis.</title>
+    <path d="M179 162V205" stroke="currentColor" stroke-dasharray="5 4" opacity="0.65"/>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <path d="M207 162H322A143 143 0 0 0 36 162H151A28 28 0 0 1 207 162Z" fill="none" stroke="currentColor" stroke-width="2.3"/>
+      <path d="{{ arrow }}" transform="translate(264 162)"/>
+      <path d="{{ arrow }}" transform="translate(179 19) rotate(180)"/>
+      <path d="{{ arrow }}" transform="translate(94 162)"/>
+      <path d="{{ arrow }}" transform="translate(179 134)"/>
+    </g>
+    <circle cx="179" cy="81" r="3"/>
+    <text x="189" y="86">2i</text>
+    <text x="271" y="40">C<tspan dy="5" font-size="13">R</tspan></text>
+    <text x="118" y="127">−C<tspan dy="5" font-size="13">ε</tspan></text>
+    <g text-anchor="middle">
+      <text x="36" y="184">−R</text>
+      <text x="148" y="184">−ε</text>
+      <text x="207" y="184">ε</text>
+      <text x="322" y="184">R</text>
+      <text x="179" y="226">Branch cut</text>
+    </g>
+  </svg>
+{% when 5 %}
+  <svg viewBox="0 0 440 142" style="{{ diagram_style }};max-width:29rem" fill="currentColor" role="img" aria-labelledby="square-tiling-title">
+    <title id="square-tiling-title">Ten squares tile a rectangle with counterclockwise boundary. Solid and dashed paths go from a to z in opposite coordinate orders.</title>
+    <path d="M55 23V103 M95 23V103 M135 23V103 M175 23V103 M15 63H215" fill="none" stroke="currentColor" stroke-dasharray="5 4" opacity="0.6"/>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <path d="M15 103H215V23H15Z M284 103H406V23" stroke="currentColor" stroke-width="2.3" fill="none"/>
+      <path d="M284 103V23H406" stroke="currentColor" stroke-width="2.3" stroke-dasharray="6 4" fill="none"/>
+      <path d="{{ arrow }}" transform="translate(115 103)"/>
+      <path d="{{ arrow }}" transform="translate(215 63) rotate(-90)"/>
+      <path d="{{ arrow }}" transform="translate(115 23) rotate(180)"/>
+      <path d="{{ arrow }}" transform="translate(15 63) rotate(90)"/>
+      <path d="{{ arrow }}" transform="translate(345 103)"/>
+      <path d="{{ arrow }}" transform="translate(406 63) rotate(-90)"/>
+      <path d="{{ arrow }}" transform="translate(284 63) rotate(-90)"/>
+      <path d="{{ arrow }}" transform="translate(345 23)"/>
+    </g>
+    <circle cx="284" cy="103" r="3"/>
+    <circle cx="406" cy="23" r="3"/>
+    <text x="115" y="128" text-anchor="middle">Tiled rectangle</text>
+    <text x="279" y="125" font-style="italic">a</text>
+    <text x="416" y="28" font-style="italic">z</text>
+  </svg>
+{% endcase %}

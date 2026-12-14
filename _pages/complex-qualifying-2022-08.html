@@ -1,0 +1,126 @@
+---
+layout: qualifying-exam
+permalink: /teaching/complex-qualifying/2022-08/
+title: August 2022
+exam_url: https://www.math.purdue.edu/files/academic/grad/qualexams/MA53000/MA53000_2022_Aug.pdf
+diagrams: qualifying-exams/2022-08.html
+problems:
+  - title: Deforming a path with fixed endpoints
+    statement: >-
+      Let \(H:[0,1]^2\to\Omega\) be a \(C^2\) homotopy in a domain \(\Omega\), with
+      \(H(0,s)=A\) and \(H(1,s)=B\) for every \(s\). Write \(\gamma_s(t)=H(t,s)\). For
+      holomorphic \(f\) on \(\Omega\), show that \(I(s)=\int_{\gamma_s}f(z)\,dz\) has
+      derivative zero. Parametrize the integral, differentiate in \(s\), and identify a
+      total derivative in \(t\). Which property of \(f'\) justifies the calculation?
+    solution:
+      - >-
+        Parametrization gives \(I(s)=\int_0^1 f(H(t,s))H_t(t,s)\,dt\). The derivative \(f'\)
+        is continuous because \(f\) is holomorphic. Thus the integrand and its derivative
+        with respect to \(s\) are continuous on the compact parameter square, which
+        permits differentiation under the integral.
+      - >-
+        By the chain rule and \(H_{ts}=H_{st}\), the derivative of the integrand is
+        \[
+          \begin{aligned}
+            &f'(H)H_sH_t+f(H)H_{ts}\\
+            &\qquad=\frac{\partial}{\partial t}\bigl(f(H)H_s\bigr).
+          \end{aligned}
+        \]
+        Hence
+        \[
+          I'(s)=\int_0^1\frac{\partial}{\partial t}\bigl(f(H)H_s\bigr)\,dt.
+        \]
+        The endpoint values of \(H\) are independent of \(s\), so \(H_s(0,s)=H_s(1,s)=0\).
+        The fundamental theorem of calculus gives \(I'(s)=[f(H)H_s]_{t=0}^{t=1}=0\).
+      - figure: >-
+          Three representative paths \(\gamma_s\). Each runs from \(A\) to \(B\) as \(t\)
+          increases.
+
+  - title: A shrinking circle and a continuous function
+    statement: >-
+      Let \(f\) be continuous in a neighborhood of \(a\). If \(C_\epsilon(a)\) is the
+      positively oriented circle of radius \(\epsilon\) about \(a\), prove that
+      \(\displaystyle
+      \lim_{\epsilon\downarrow0}\int_{C_\epsilon(a)}\frac{f(z)}{z-a}\,dz=2\pi i f(a)\).
+    solution:
+      - >-
+        Set \(z=a+\epsilon e^{it}\) with \(0\le t\le2\pi\), so \(dz/(z-a)=i\,dt\).
+        Replacing \(f(z)\) by \(f(a)\) gives an error
+        \[
+          E=i\int_0^{2\pi}\bigl(f(a+\epsilon e^{it})-f(a)\bigr)\,dt.
+        \]
+        Continuity at \(a\) gives
+        \[
+          |E|\le 2\pi\max_{|z-a|=\epsilon}|f(z)-f(a)|\to0.
+        \]
+        The constant term integrates to \(2\pi i f(a)\).
+      - figure: >-
+          The circle starts at \(a+\epsilon\) and runs counterclockwise, shrinking toward
+          \(a\).
+
+  - title: An entire series with integer coefficients
+    statement: >-
+      An entire power series \(h(z)=\sum_{n=0}^{\infty}a_nz^n\) has integer coefficients.
+      Prove that \(h\) is a polynomial.
+    solution:
+      - >-
+        At \(z=1\) the series \(\sum a_n\) converges, so its terms tend to zero. For all
+        sufficiently large \(n\) we have \(|a_n|<1\). The only integer satisfying this bound
+        is zero. Thus only finitely many terms of \(h\) are nonzero.
+
+  - title: Maximizing a polynomial on the closed disk
+    statement: >-
+      Find every \(z\) with \(|z|\le1\) at which \(\lvert z^8-z^6\rvert\) is maximal, and
+      justify the equality cases.
+    solution:
+      - >-
+        The factorization \(z^8-z^6=z^6(z^2-1)\) gives
+        \[
+          |z^8-z^6|\le |z|^6(1+|z|^2)\le2.
+        \]
+        For equality we need \(|z|=1\). Also, \(z^2\) and \(-1\) must point in the same
+        direction. Since \(z^2\) then has modulus one, \(z^2=-1\). Both \(z=i\) and \(z=-i\)
+        attain \(2\). These are all the maximizers.
+
+  - title: A strict derivative bound for a disk map
+    statement: >-
+      Let \(f:\mathbb D\to\mathbb D\) be holomorphic and noninjective, where \(\mathbb
+      D=\{z:|z|<1\}\). Prove that \(|f'(0)|<1\).
+    solution:
+      - >-
+        Put \(a=f(0)\) and compose with the disk automorphism \(T_a(w)=(w-a)/(1-\overline a
+        w)\). The map \(g=T_a\circ f\) fixes \(0\), and
+        \[
+          |g'(0)|=\frac{|f'(0)|}{1-|a|^2}\le1
+        \]
+        by Schwarz’s lemma. Equality would make \(g\) a rotation by the equality case of
+        Schwarz’s lemma. Then \(f=T_a^{-1}\circ g\) would be injective. Thus
+        \(|f'(0)|<1-|a|^2\le1\).
+
+  - title: A positive harmonic function on the plane
+    statement: >-
+      Show that a real harmonic function \(u\) which is positive throughout \(\mathbb C\) is
+      constant.
+    solution:
+      - >-
+        Since the plane is simply connected, \(u\) has a global harmonic conjugate \(v\).
+        The entire function \(F=u+iv\) satisfies \(\lvert e^{-F}\rvert=e^{-u}<1\).
+        Liouville’s theorem makes \(e^{-F}\) constant. Its derivative is \(-F'e^{-F}\), and
+        the exponential never vanishes, so \(F'=0\). Taking real parts proves the claim.
+
+  - title: A zero on every circle
+    statement: >-
+      Suppose \(u\) is a nonconstant real harmonic function on \(\mathbb C\) with
+      \(u(0)=0\). Prove that every circle centered at \(0\) contains a zero of \(u\).
+    solution:
+      - >-
+        Fix \(r>0\). The harmonic mean-value property gives
+        \[
+          \frac{1}{2\pi}\int_0^{2\pi}u(re^{it})\,dt=u(0)=0.
+        \]
+        If \(u\) never vanished on the circle, continuity and connectedness would force it
+        to have one strict sign there. Its average would have the same strict sign, a
+        contradiction.
+      - figure: >-
+          The mean-value integral averages \(u\) over one full turn of the circle.
+---

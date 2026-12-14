@@ -1,0 +1,58 @@
+---
+layout: qualifying
+---
+<header class="note-title">
+  <div>Complex Analysis Qualifying Exams</div>
+  <h1>{{ page.title | escape }}</h1>
+</header>
+{% if page.theorems %}
+{% assign book_pdf = "https://www.fing.edu.uy/~cerminar/Complex_Analysis.pdf" %}
+{% comment %}In this edition printed page 1 is page 20 of the PDF.{% endcomment %}
+{% assign front_matter_pages = 19 %}
+<section class="theorem-review" aria-labelledby="review-title">
+  <div class="review-heading">
+    <h2 id="review-title">Theorems to review</h2>
+    <a href="#exercise-list">Jump to problems</a>
+  </div>
+  <p class="review-book">
+    All chapter, theorem, and exercise numbers on this page refer to
+    <a href="{{ book_pdf }}"><cite>Complex Analysis</cite> (PDF)</a>
+    by Elias M. Stein and Rami Shakarchi (Princeton Lectures in Analysis, Vol.&nbsp;II).
+  </p>
+  <ul>
+    {% for key in page.theorems %}
+      {% assign theorem = site.data.qualifying_theorems[key] %}
+      {% assign result_type = theorem.label | split: ' ' | first %}
+      <li class="result" id="review-{{ key }}">
+        <h3>{{ theorem.title | escape }}</h3>
+        <div class="review-reference">
+          {% for source in theorem.sources %}
+            {% unless forloop.first %}<span aria-hidden="true"> · </span>{% endunless %}
+            <a href="{{ book_pdf }}#page={{ source.page | plus: front_matter_pages }}">{{ source.text | escape }}{% if forloop.first and theorem.label %}, {{ theorem.label | escape }}{% endif %}, p.&nbsp;{{ source.page }}</a>
+          {% endfor %}
+        </div>
+        <p class="claim"><strong>{{ theorem.kind | default: result_type | escape }}.</strong> {{ theorem.statement | escape }}</p>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% assign exams = site.pages | where: "layout", "qualifying-exam" %}
+<div id="exercise-list">
+  {% for ref in page.examples %}
+    {% include qualifying-reference.html ref=ref expanded="true" %}
+  {% endfor %}
+</div>
+
+<section class="more-problems" aria-labelledby="practice-title">
+  <h2 id="practice-title">More problems to try</h2>
+  {% for group in page.practice %}
+    {% if group.heading %}<h3>{{ group.heading | escape }}</h3>{% endif %}
+    <ul>
+      {% for ref in group.problems %}
+        <li>{% include qualifying-reference.html ref=ref %}</li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+</section>

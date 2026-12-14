@@ -1,0 +1,23 @@
+{% case include.number %}
+{% when 4 %}
+  <svg viewBox="0 0 340 258" style="{{ diagram_style }}" fill="currentColor" role="img" aria-labelledby="tangent-poles-title">
+    <title id="tangent-poles-title">The circle of radius 2 winds clockwise around the poles z₋₁ in the second quadrant and z₀ in the fourth.</title>
+    <g opacity="0.65">
+      <path d="M30 132H288 M162 248V13" stroke="currentColor"/>
+      <path d="{{ arrow }}" transform="translate(288 132) scale(.75)"/>
+      <path d="{{ arrow }}" transform="translate(162 13) rotate(-90) scale(.75)"/>
+    </g>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <circle cx="162" cy="132" r="94" fill="none" stroke="currentColor" stroke-width="2.3"/>
+      <path d="{{ arrow }}" transform="translate(228.47 65.53) rotate(45)"/>
+      <path d="{{ arrow }}" transform="translate(95.53 198.47) rotate(225)"/>
+    </g>
+    <circle cx="125.09" cy="95.09" r="3.2"/>
+    <circle cx="198.91" cy="168.91" r="3.2"/>
+    <text x="115" y="99" text-anchor="end" font-style="italic">z<tspan dy="4" font-size="13" font-style="normal">−1</tspan></text>
+    <text x="208" y="173" font-style="italic">z<tspan dy="4" font-size="13" font-style="normal">0</tspan></text>
+    <text x="262" y="122">2</text>
+    <text x="299" y="137">Re <tspan font-style="italic">z</tspan></text>
+    <text x="173" y="21">Im <tspan font-style="italic">z</tspan></text>
+  </svg>
+{% endcase %}

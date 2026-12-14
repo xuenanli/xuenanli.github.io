@@ -1,0 +1,157 @@
+---
+layout: qualifying-exam
+permalink: /teaching/complex-qualifying/2021-08/
+title: August 2021
+exam_url: https://www.math.purdue.edu/files/academic/grad/qualexams/MA53000/MA53000_2021_AUG.pdf
+diagrams: qualifying-exams/2021-08.html
+problems:
+  - title: Cancellation in an oscillatory integral
+    statement: >-
+      Evaluate \(\displaystyle\int_{-\infty}^{\infty}\frac{e^{3ix}-3e^{ix}+2}{x^2}\,dx\).
+    solution:
+      - >-
+        At zero the constant and linear terms of the numerator cancel, giving
+        \[
+          e^{3iz}-3e^{iz}+2=-3z^2+O(z^3).
+        \]
+        Consequently \(F(z)=(e^{3iz}-3e^{iz}+2)/z^2\) extends to an entire function with
+        \(F(0)=-3\). On the real line the extended integrand is continuous and is
+        \(O(|x|^{-2})\) at infinity, so the integral converges absolutely. In the closed
+        upper half-plane, \(|e^{kiz}|=e^{-k\operatorname{Im}z}\le1\) for \(k=1,3\).
+      - figure: >-
+          The contour passes through the removable point \(0\) and returns in the upper
+          half-plane, where both exponentials are bounded.
+      - >-
+        The integral of \(F\) on the closed contour is zero by Cauchy’s theorem. On the arc
+        of radius \(R\), the modulus of \(F\) is at most \(6/R^2\), so the arc contributes
+        at most \(6\pi/R\) in absolute value. Taking \(R\to\infty\) leaves the real-axis
+        integral equal to \(\boxed{0}\).
+
+  - title: Mapping a vertical strip onto a quadrant
+    statement: >-
+      Construct a biholomorphism from \(S=\{z:0<\operatorname{Re}z<1\}\) to
+      \(Q=\{w:\operatorname{Re}w>0,\ \operatorname{Im}w>0\}\).
+    solution:
+      - >-
+        Take \(F(z)=\exp(\pi i z/2)\). If \(z=x+iy\in S\), then
+        \[
+          F(z)=e^{-\pi y/2}e^{i\pi x/2}.
+        \]
+        As \(x\) ranges over \((0,1)\), the argument ranges over \((0,\pi/2)\).
+        Independently, as \(y\) ranges over \(\mathbb R\), the modulus takes every positive
+        value exactly once. The inverse is \(F^{-1}(w)=2\operatorname{Log}w/(\pi i)\), with
+        \(0<\arg w<\pi/2\) on \(Q\). Both functions are holomorphic.
+
+  - title: Taylor coefficients of a rational function
+    statement: >-
+      Find the Taylor expansion of \((z+1)/(z-2)\) at zero and determine its radius of
+      convergence.
+    solution:
+      - >-
+        For \(|z|<2\), the geometric series gives
+        \[
+          \begin{aligned}
+            \frac{z+1}{z-2}
+              &=1-\frac{3}{2}\frac{1}{1-z/2}\\
+              &=-\frac12-\sum_{n=1}^{\infty}\frac{3}{2^{n+1}}z^n .
+          \end{aligned}
+        \]
+        The radius is exactly \(\boxed{2}\), since \(z=2\) is a genuine pole.
+
+  - title: An obstruction to a logarithm
+    statement: >-
+      Let \(D=\{z:|z|<1\}\). If \(\phi\) is holomorphic on \(D\) and \(\phi(0)=0\), prove
+      that no holomorphic \(\psi\) on \(D\setminus\{0\}\) satisfies \(e^\psi=\phi\) there.
+    solution:
+      - >-
+        If \(\phi\equiv0\), the conclusion follows because an exponential never vanishes.
+        Otherwise write \(\phi(z)=z^m h(z)\), where \(m\ge1\) and \(h\) is holomorphic with
+        \(h(0)\ne0\). Choose \(0<r<1\) so that \(h\) never vanishes on a neighborhood of
+        \(|z|\le r\). If \(e^\psi=\phi\), differentiation gives
+        \(\psi'=\phi'/\phi=m/z+h'/h\) on \(0<|z|\le r\).
+      - >-
+        Let \(C\) be the counterclockwise circle \(|z|=r\). Then
+        \[
+          \begin{aligned}
+            0&=\int_C\psi'(z)\,dz\\
+             &=m\int_C\frac{dz}{z}+\int_C\frac{h'(z)}{h(z)}\,dz\\
+             &=2\pi i m .
+          \end{aligned}
+        \]
+        The first equality uses the single-valued primitive \(\psi\), and the last integral
+        vanishes by holomorphy in the disk. This contradicts \(m\ge1\).
+      - figure: >-
+          The positive circle winds once about the zero of order \(m\).
+
+  - title: The convergence set of a rational series
+    statement: >-
+      Prove that the set of \(z\in\mathbb C\) for which
+      \(\displaystyle\sum_{n=1}^{\infty}\frac{z^n}{1+z^{3n}}\) converges is open and that
+      the sum is holomorphic there.
+    solution:
+      - >-
+        On \(|z|\le r<1\), each summand is holomorphic and has modulus at most
+        \(r^n/(1-r^3)\). On \(|z|\ge s>1\), divide numerator and denominator by \(z^{3n}\)
+        to get
+        \[
+          \left|\frac{z^{-2n}}{1+z^{-3n}}\right|
+               \le\frac{s^{-2n}}{1-s^{-3}} .
+        \]
+        Both bounds are summable geometric sequences.
+      - >-
+        The series therefore converges locally uniformly on \(|z|<1\) and on \(|z|>1\), to a
+        holomorphic function in each region. If \(|z|=1\), either some denominator vanishes
+        or every term has modulus at least \(1/2\), since \(|z^n|=1\) and
+        \(|1+z^{3n}|\le2\). In either case the original series fails to converge. The
+        convergence set is precisely the open set \(\boxed{\mathbb C\setminus\{|z|=1\}}\).
+
+  - title: Schwarz’s lemma and disk automorphisms
+    statement: >-
+      State and prove Schwarz’s lemma. Use it to give an explicit description of every
+      biholomorphic map from the open unit disk \(D\) onto itself.
+    solution:
+      - >-
+        Schwarz’s lemma states that a holomorphic \(g:D\to D\) with \(g(0)=0\) satisfies
+        \(|g(z)|\le|z|\) and \(|g'(0)|\le1\). Equality in the first inequality at any
+        nonzero point, or equality in the second, forces \(g(z)=\lambda z\) with
+        \(|\lambda|=1\). Conversely, these rotations give equality.
+      - >-
+        Indeed \(h(z)=g(z)/z\) extends analytically at zero by \(h(0)=g'(0)\). On
+        \(|z|=r<1\) we have \(|h(z)|\le1/r\). The maximum modulus principle gives the same
+        bound inside. Letting \(r\uparrow1\) yields \(|h|\le1\) everywhere. Either stated
+        equality would place a maximum of \(|h|\) in the interior, so \(h\) would be a
+        unimodular constant.
+      - >-
+        For \(a\in D\) put \(T_a(z)=(z-a)/(1-\bar a z)\). The identity
+        \[
+          1-|T_a(z)|^2=\frac{(1-|a|^2)(1-|z|^2)}{|1-\bar a z|^2}
+        \]
+        has a positive right side for \(z\in D\). Thus \(T_a\) maps \(D\) to \(D\),
+        and \(T_a^{-1}=T_{-a}\). Given a biholomorphism \(F:D\to D\), take \(a=F^{-1}(0)\).
+        Then \(G=F\circ T_a^{-1}\) and its inverse are disk maps fixing zero. Applying the
+        lemma to both gives \(|G(z)|\le|z|\le|G(z)|\), hence \(G(z)=\lambda z\). The
+        complete list, with \(a\in D\) and \(|\lambda|=1\), is
+        \[
+          \boxed{F(z)=\lambda\frac{z-a}{1-\bar a z}}.
+        \]
+
+  - title: A constant sum of two moduli
+    statement: >-
+      Let \(F,G\) be holomorphic on a connected open set \(\Omega\subset\mathbb C\). Show
+      that if \(|F|+|G|\) is constant on \(\Omega\), then \(F\) and \(G\) are both constant.
+    solution:
+      - >-
+        Write the constant as \(C\). If \(C=0\), both functions vanish. Otherwise, fix
+        \(p\in\Omega\) and choose unimodular \(\lambda,\mu\) such that \(\lambda
+        F(p)=|F(p)|\) and \(\mu G(p)=|G(p)|\), using any phase for a zero value. Then
+        \(H=\lambda F+\mu G\) satisfies \(|H|\le C\) and \(H(p)=C\).
+      - >-
+        The maximum modulus principle on the connected domain gives \(H\equiv C\).
+        Put \(A=|F|-\operatorname{Re}(\lambda F)\) and
+        \(B=|G|-\operatorname{Re}(\mu G)\). At each point
+        \[
+          A+B=C-\operatorname{Re}H=0.
+        \]
+        Both terms are nonnegative, so \(\lambda F\) and \(\mu G\) each take only
+        nonnegative real values. The open mapping theorem now implies that each is constant.
+---

@@ -1,0 +1,133 @@
+---
+layout: qualifying-exam
+permalink: /teaching/complex-qualifying/2022-01/
+title: January 2022
+exam_url: https://www.math.purdue.edu/files/academic/grad/qualexams/MA53000/MA53000_2022_JAN.pdf
+diagrams: qualifying-exams/2022-01.html
+problems:
+  - title: Opposite windings of a lemniscate
+    statement: >-
+      Compute \(\displaystyle\int_L\frac{e^z}{\cos z}\,dz\) on
+      \(L=\{z:|4z^2-\pi^2|=\pi^2\}\). Follow the arrows of the exam sketch. The right lobe
+      goes counterclockwise and the left lobe clockwise.
+    solution:
+      - >-
+        The poles are the real points \(z=\pi/2+k\pi\), \(k\in\mathbb Z\). On the real axis
+        the lemniscate meets \(0,\pi/\sqrt2,-\pi/\sqrt2\), found from
+        \(|4x^2-\pi^2|=\pi^2\). The right lobe therefore contains only \(\pi/2\), and the
+        left only \(-\pi/2\). Indeed each lobe bounds the corresponding component of
+        \(|4z^2-\pi^2|<\pi^2\). The crossing point \(0\) is regular for the integrand.
+      - figure: >-
+          The winding numbers about \(\pi/2\) and \(-\pi/2\) are \(+1\) and \(-1\),
+          respectively.
+      - >-
+        At a simple zero \(a\) of \(\cos z\), the residue equals \(e^a/(-\sin a)\). Thus it
+        is \(-e^{\pi/2}\) at the right pole and \(e^{-\pi/2}\) at the left pole. Applying
+        the residue theorem separately to the lobes gives the requested integral \(I\) as
+        \[
+          \begin{aligned}
+            I &=2\pi i\bigl(-e^{\pi/2}-e^{-\pi/2}\bigr)\\
+              &=\boxed{-4\pi i\cosh(\pi/2)}.
+          \end{aligned}
+        \]
+
+  - title: A quarter disk and the upper half-plane
+    statement: >-
+      Construct a biholomorphism between \(\{z:|z|<1,\ \operatorname{Re}z>0,\
+      \operatorname{Im}z>0\}\) and the upper half-plane.
+    solution:
+      - >-
+        First \(w=z^2\) doubles the argument, mapping the quarter disk bijectively onto
+        \(\{|w|<1,\operatorname{Im}w>0\}\). Next put \(v=(1+w)/(1-w)\). It satisfies
+        \[
+          \begin{aligned}
+            \operatorname{Re}v&=\frac{1-|w|^2}{|1-w|^2}>0,\\
+            \operatorname{Im}v&=\frac{2\operatorname{Im}w}{|1-w|^2}>0.
+          \end{aligned}
+        \]
+        This maps onto the first quadrant.
+      - >-
+        If \(v\) is in that quadrant, then \(w=(v-1)/(v+1)\) has modulus less than one and
+        imaginary part \(2\operatorname{Im}v/|v+1|^2>0\). Finally \(v\mapsto v^2\) sends the
+        first quadrant biholomorphically onto the upper half-plane. Both squarings have
+        holomorphic inverses on their images by the square-root branch with argument in
+        \((0,\pi/2)\). The resulting map is
+        \[
+          \boxed{z\longmapsto\left(\frac{1+z^2}{1-z^2}\right)^2}.
+        \]
+
+  - title: Laurent coefficients at an integer pole
+    statement: >-
+      For which \(R>0\) does \(1/\sin(\pi z)\) have a Laurent expansion on \(0<|z-1|<R\)?
+      Find its coefficient of \((z-1)^k\) for every integer \(k\le2\).
+    solution:
+      - >-
+        The poles are exactly the integers. The nearest poles distinct from \(1\) are \(0\)
+        and \(2\), each at distance one. Hence every \(0<R\le1\) works, and every larger
+        disk contains further poles, which preclude a Laurent expansion throughout its
+        punctured disk.
+      - >-
+        Set \(w=z-1\). Since \(\sin(\pi z)=-\sin(\pi w)\), the sine series gives
+        \[
+          \frac{\sin(\pi z)}{-\pi w}=1-\frac{\pi^2 w^2}{6}+O(w^4).
+        \]
+        Taking the reciprocal and dividing by \(-\pi w\) yields
+        \[
+          \frac1{\sin(\pi z)}=-\frac1{\pi w}-\frac{\pi}{6}w+O(w^3).
+        \]
+        Thus among \(k\le2\) only \(\boxed{c_{-1}=-1/\pi,\quad c_1=-\pi/6}\) are nonzero.
+        All \(k\le-2\), along with \(k=0,2\), have coefficient zero.
+
+  - title: Radial harmonic functions on a disk
+    statement: >-
+      Let \(u\) be harmonic on \(D=\{z:|z|<1\}\). If \(u\) is constant on each circle
+      centered at zero with radius \(0<r<1\), prove that it is constant on \(D\).
+    solution:
+      - >-
+        Fix \(0<r<1\) and denote the common value on \(|z|=r\) by \(b_r\). By the harmonic
+        mean-value property, the value \(u(0)\) is the average of \(u\) on this circle. That
+        average is \(b_r\). Hence every circle in the hypothesis has the same value
+        \(u(0)\), and together with the center they exhaust the disk.
+
+  - title: Degree of a polynomial univalent on a half-plane
+    statement: >-
+      If a polynomial \(P\) is injective on \(H=\{z:\operatorname{Im}z>0\}\), show that its
+      degree is either one or two.
+    solution:
+      - >-
+        The degree \(d\) is positive, since a constant function cannot be injective on
+        \(H\). Let \(a_d\) be the leading coefficient. For each positive integer \(N\), the
+        rescaled polynomial
+        \[
+          P_N(z)=\frac{P(Nz)}{a_d N^d}
+        \]
+        is injective on \(H\), and \(P_N(z)\to z^d\) locally uniformly there, since all
+        lower-degree coefficients tend to zero after rescaling.
+      - >-
+        If \(d\ge3\), take \(z_1=e^{i(\pi/2-\pi/d)}\) and \(z_2=e^{i(\pi/2+\pi/d)}\). They
+        are distinct points of \(H\) with \(z_1^d=z_2^d\). On the connected domain
+        \(H\setminus\{z_1\}\), each \(P_N(z)-P_N(z_1)\) is zero-free by injectivity. Its
+        locally uniform limit \(z^d-z_1^d\) is nonconstant and has a zero at \(z_2\). This
+        contradicts Hurwitz’s theorem, according to which a locally uniform limit of
+        zero-free holomorphic functions on a domain is either zero-free or identically zero.
+        Therefore \(\boxed{d\in\{1,2\}}\).
+
+  - title: Holomorphy of a series with negative powers
+    statement: >-
+      Show that \(\displaystyle\sum_{n=1}^{\infty}\frac{3^n}{z^n+z^{-n}}\) defines a
+      holomorphic function on \(\{|z|<1/3\}\).
+    solution:
+      - >-
+        At \(z\ne0\) the \(n\text{th}\) term is \((3z)^n/(1+z^{2n})\). This form gives each
+        summand its removable value \(0\) at the origin. No denominator vanishes in
+        \(|z|<1/3\), because the roots of \(1+z^{2n}\) lie on \(|z|=1\).
+      - >-
+        For \(0<r<1/3\) and \(|z|\le r\) we have
+        \[
+          \left|\frac{(3z)^n}{1+z^{2n}}\right|
+             \le\frac{(3r)^n}{1-r^{2n}}\le\frac{(3r)^n}{1-r^2}.
+        \]
+        The last bound is summable since \(3r<1\). The Weierstrass test gives uniform
+        convergence on every such closed disk, and the locally uniform limit theorem then
+        gives a holomorphic sum on \(|z|<1/3\), with value zero at the origin.
+---

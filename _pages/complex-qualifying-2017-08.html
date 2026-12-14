@@ -1,0 +1,175 @@
+---
+layout: qualifying-exam
+permalink: /teaching/complex-qualifying/2017-08/
+title: August 2017
+exam_url: https://www.math.purdue.edu/files/academic/grad/qualexams/MA53000/MA53000_2017_AUG.pdf
+diagrams: qualifying-exams/2017-08.html
+problems:
+  - title: Uniform Taylor convergence on the whole plane
+    statement: >-
+      The Taylor series at \(0\) of an entire function \(f\) converges uniformly on all of
+      \(\mathbb C\). What can \(f\) be? Justify the characterization.
+    solution:
+      - >-
+        Exactly the polynomials have this property. Write \(S_N(z)=\sum_{j=0}^N a_jz^j\). By
+        uniform convergence there is an \(N\) such that \(|f(z)-S_N(z)|<1\) for every
+        \(z\in\mathbb C\). The entire function \(f-S_N\) is bounded, hence constant by
+        Liouville’s theorem. Its value at \(0\) is zero, so \(f=S_N\). Conversely the Taylor
+        partial sums of a polynomial eventually equal that polynomial everywhere.
+
+  - title: Parameter averages of harmonic functions
+    statement: >-
+      Suppose \(u:\mathbb C\times\mathbb R\to\mathbb R\) is continuous and \(u(\cdot,s)\) is
+      harmonic for each fixed \(s\). Set \(U(z)=\int_{-1}^{1}u(z,s)\,ds\).
+    parts:
+      - >-
+        Prove continuity of \(U\) on \(\mathbb C\) using an \(\epsilon\text{–}\delta\)
+        argument.
+      - >-
+        Prove that \(U\) is harmonic on \(\mathbb C\) without taking derivatives.
+    solution:
+      - part: a
+        text: >-
+          Fix \(b\in\mathbb C\) and \(\epsilon>0\). The set \(\{|z-b|\le1\}\times[-1,1]\) is
+          compact, so \(u\) is uniformly continuous on it. Choose \(0<\delta\le1\) such that
+          \(|u(z,s)-u(b,s)|<\epsilon/2\) for every \(|z-b|<\delta\) and every \(-1\le
+          s\le1\). Then \(|U(z)-U(b)|\) is bounded above by
+          \[
+            \int_{-1}^{1}|u(z,s)-u(b,s)|\,ds<\epsilon .
+          \]
+      - part: b
+        text: >-
+          For every \(r>0\) and each fixed \(s\), apply the circle mean-value property at
+          \(b\) to \(u(\cdot,s)\). Write \(z_t=b+re^{it}\).
+          Integrating in \(s\) and exchanging integrals, as
+          permitted by continuity on the compact parameter rectangle, yields
+          \[
+            \begin{aligned}
+              U(b)&=\frac1{2\pi}\int_0^{2\pi}\int_{-1}^1u(z_t,s)\,ds\,dt\\
+                  &=\frac1{2\pi}\int_0^{2\pi}U(z_t)\,dt .
+            \end{aligned}
+          \]
+          By (a), \(U\) is continuous. Since it has the mean-value property for every
+          circle, the converse mean-value theorem implies that it is harmonic.
+      - figure: >-
+          For a fixed parameter \(s\), the average runs once counterclockwise around the
+          circle centered at \(b\).
+
+  - title: Two independent periods
+    statement: >-
+      An entire function \(f\) obeys \(f(z+\pi)=f(z)\) and \(f(z+i\pi)=f(z)\) for every
+      \(z\). Prove that \(f\) is constant.
+    solution:
+      - >-
+        Continuity bounds \(|f|\) by some \(M\) on the compact square \([0,\pi]+i[0,\pi]\).
+        Every \(z\in\mathbb C\) has the form \(w+m\pi+ni\pi\), where \(w\) is in this square
+        and \(m,n\in\mathbb Z\). Iterating the two period identities, also in the negative
+        directions, gives \(f(z)=f(w)\), so \(|f(z)|\le M\) everywhere. Liouville’s theorem
+        now applies.
+
+  - title: A vanishing sum of finite residues
+    statement: >-
+      For complex polynomials \(P,Q\), suppose \(\deg Q\ge\deg P+2\). Show that the sum of
+      all finite residues of \(P/Q\) is zero.
+    solution:
+      - >-
+        Let \(F=P/Q\). For all sufficiently large \(r\), the leading term of \(Q\) bounds
+        its modulus below by a positive constant times \(r^{\deg Q}\) on \(|z|=r\). The
+        numerator is bounded there by a constant times \(r^{\deg P}\). Thus \(|F(z)|\le
+        C/r^2\) on the circle, with \(C\) independent of \(r\).
+      - >-
+        Enlarge \(r\) to enclose every finite pole and let \(S\) be the sum of the
+        residues at these poles. The residue theorem and the length estimate give
+        \[
+          \begin{aligned}
+            |2\pi i S|&=\left|\int_{|z|=r} F(z)\,dz\right|\\
+                      &\le 2\pi r\,\frac C{r^2}\longrightarrow0 .
+          \end{aligned}
+        \]
+        The sum is independent of \(r\), so it is zero.
+      - figure: >-
+          A sufficiently large counterclockwise circle encloses every finite pole. The dots
+          illustrate possible pole locations.
+
+  - title: Moving a point in a horizontal strip
+    statement: >-
+      Let \(S=\{z:0<\operatorname{Im}z<1\}\). Prove that for every pair \(z_1,z_2\in S\)
+      there is a one-to-one conformal map of \(S\) onto itself sending \(z_1\) to \(z_2\).
+    solution:
+      - >-
+        The exponential \(E(z)=e^{\pi z}\) sends \(S\) biholomorphically onto the upper
+        half-plane. Its argument is \(\pi\operatorname{Im}z\in(0,\pi)\), and its modulus is
+        \(e^{\pi\operatorname{Re}z}\). The inverse is \(E^{-1}(w)=\pi^{-1}\log w\) using
+        that argument interval.
+      - >-
+        Write \(w_j=E(z_j)=x_j+iy_j\), so \(y_j>0\). The affine map
+        \[
+          L(w)=x_2+\frac{y_2}{y_1}(w-x_1)
+        \]
+        is a biholomorphism of the upper half-plane onto itself. Its slope is positive real,
+        its translation is real, and \(L(w_1)=w_2\). Therefore \(E^{-1}\circ L\circ E\) is
+        the desired automorphism of \(S\).
+      - figure: >-
+          For \(z_1=i/4\) and \(z_2=3i/4\), the corresponding upper half-plane map
+          \(L(w)=w-\sqrt2\) is a horizontal translation.
+
+  - title: A primitive off a segment
+    statement: >-
+      Explain why \(\sin(z^2)/[(z-1)(z+1)]\) has a holomorphic antiderivative on \(\mathbb
+      C\setminus[-1,1]\).
+    solution:
+      - >-
+        Write \(F(z)=\sin(z^2)/(z^2-1)\). The poles at \(1\) and \(-1\) are simple, with
+        residues \((\sin 1)/2\) and \(-(\sin 1)/2\), respectively. For any closed piecewise
+        smooth curve \(\gamma\) disjoint from the segment, the winding number is locally
+        constant off \(\gamma\). It is therefore constant on the connected set \([-1,1]\).
+      - >-
+        Write \(n_\pm=\operatorname{Ind}_\gamma(\pm1)\). The residue theorem with
+        winding numbers gives
+        \[
+          \begin{aligned}
+            \int_\gamma F(z)\,dz
+            &=2\pi i\,\frac{\sin 1}{2}(n_+-n_-)\\
+            &=0 .
+          \end{aligned}
+        \]
+        The domain is path-connected. Vanishing on all closed curves is the criterion for a
+        single-valued holomorphic primitive.
+      - figure: >-
+          This example winds once counterclockwise around both endpoints. Every loop in the
+          domain has equal winding numbers at the endpoints.
+
+  - title: A clockwise ellipse and the sine series
+    statement: >-
+      If \(\gamma\) is an ellipse with one focus at \(0\) and is traversed clockwise,
+      evaluate \(\displaystyle\int_\gamma(\sin z)/z^{10}\,dz\).
+    solution:
+      - >-
+        The focus is inside the ellipse, so the winding number at zero is \(-1\). The only
+        residue of the integrand is the coefficient of \(z^9\) in \(\sin z\). It is
+        \(1/9!\), from the term \((-1)^4z^{2\cdot4+1}/(2\cdot4+1)!\). The clockwise residue
+        formula gives
+        \[
+          \boxed{\displaystyle\int_\gamma\frac{\sin z}{z^{10}}\,dz=-\frac{2\pi i}{9!}}.
+        \]
+      - figure: >-
+          This clockwise ellipse has foci \(0\) and \(2\). Only the focus \(0\) is a
+          singularity of the integrand.
+
+  - title: Logarithms of moduli
+    statement: >-
+      Let \(u\) be a real harmonic function on a simply connected domain \(\Omega\). Show
+      that \(u(z)=\log|f(z)|\) for a holomorphic \(f\) with no zeros in \(\Omega\).
+      Determine whether \(f\) is unique and justify your answer.
+    solution:
+      - >-
+        Simple connectivity gives \(u\) a harmonic conjugate \(v\) on \(\Omega\). Then
+        \(h=u+iv\) is holomorphic, \(f=e^h\) is holomorphic and nonvanishing, and
+        \(\log|f|=\log e^u=u\).
+      - >-
+        If \(g\) is a second such function, then \(g/f\) is holomorphic and has modulus
+        \(1\) throughout \(\Omega\). By the open mapping theorem \(g/f\) is a constant of
+        modulus \(1\), since its image lies on a circle. Conversely every \(e^{i\theta}f\)
+        gives the same \(u\). This unit-modulus constant is exactly the freedom in the
+        choice of \(f\).
+---

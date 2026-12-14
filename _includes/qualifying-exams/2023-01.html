@@ -1,0 +1,51 @@
+{% case include.number %}
+{% when 1 %}
+  <svg viewBox="0 0 340 228" style="{{ diagram_style }}" fill="currentColor" role="img" aria-labelledby="real-poles-title">
+    <title id="real-poles-title">The circle of radius 2 runs counterclockwise around the two poles at −π/2 and π/2.</title>
+    <g opacity="0.65">
+      <path d="M23 114H288" stroke="currentColor"/>
+      <path d="{{ arrow }}" transform="translate(288 114) scale(.75)"/>
+    </g>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <circle cx="158" cy="114" r="95" fill="none" stroke="currentColor" stroke-width="2.3"/>
+      <path d="{{ arrow }}" transform="translate(158 19) rotate(180)"/>
+      <path d="{{ arrow }}" transform="translate(158 209)"/>
+    </g>
+    <circle cx="83.39" cy="114" r="3.2"/>
+    <circle cx="232.61" cy="114" r="3.2"/>
+    <text x="89" y="137">−π/2</text>
+    <text x="226" y="103" text-anchor="end">π/2</text>
+    <text x="260" y="134">2</text>
+    <text x="299" y="119">Re <tspan font-style="italic">z</tspan></text>
+  </svg>
+{% when 2 %}
+  <svg viewBox="0 0 390 280" style="{{ diagram_style }};max-width:27rem" fill="currentColor" role="img" aria-labelledby="sinc-zeros-title">
+    <title id="sinc-zeros-title">A counterclockwise comparison circle of radius 10 surrounds the six zeros ±π, ±2π and ±3π of the sinc function.</title>
+    <g opacity="0.65">
+      <path d="M22 140H335 M185 136V144" stroke="currentColor"/>
+      <path d="{{ arrow }}" transform="translate(335 140) scale(.75)"/>
+    </g>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <circle cx="185" cy="140" r="120" fill="none" stroke="currentColor" stroke-width="2.3"/>
+      <path d="{{ arrow }}" transform="translate(185 20) rotate(180)"/>
+      <path d="{{ arrow }}" transform="translate(185 260)"/>
+    </g>
+    <circle cx="71.90" cy="140" r="3"/>
+    <circle cx="109.60" cy="140" r="3"/>
+    <circle cx="147.30" cy="140" r="3"/>
+    <circle cx="222.70" cy="140" r="3"/>
+    <circle cx="260.40" cy="140" r="3"/>
+    <circle cx="298.10" cy="140" r="3"/>
+    <g text-anchor="middle">
+      <text x="93" y="126">−3π</text>
+      <text x="109.6" y="163">−2π</text>
+      <text x="147.3" y="126">−π</text>
+      <text x="185" y="163">0</text>
+      <text x="222.7" y="126">π</text>
+      <text x="260.4" y="163">2π</text>
+      <text x="282" y="126">3π</text>
+    </g>
+    <text x="279" y="52">|z| = 10</text>
+    <text x="346" y="145">Re <tspan font-style="italic">z</tspan></text>
+  </svg>
+{% endcase %}

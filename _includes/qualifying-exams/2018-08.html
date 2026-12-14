@@ -1,0 +1,15 @@
+{% case include.number %}
+{% when 2 %}
+  <svg viewBox="0 0 342 216" style="{{ diagram_style }}" fill="currentColor" role="img" aria-labelledby="double-pole-circle-title">
+    <title id="double-pole-circle-title">A counterclockwise circle of radius one half surrounds the double pole at the origin.</title>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <circle cx="155" cy="108" r="88" fill="none" stroke="currentColor" stroke-width="2.3"/>
+      <path d="{{ arrow }}" transform="translate(155 20) rotate(180)"/>
+      <path d="{{ arrow }}" transform="translate(155 196)"/>
+    </g>
+    <path d="M155 108H243" stroke="currentColor" stroke-dasharray="5 4" opacity="0.65"/>
+    <circle cx="155" cy="108" r="3"/>
+    <text x="151" y="130">0</text>
+    <text x="252" y="113">½</text>
+  </svg>
+{% endcase %}

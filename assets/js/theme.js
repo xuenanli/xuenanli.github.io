@@ -1,34 +1,45 @@
-// Has to be in the head tag, otherwise a flicker effect will occur.
+// Apply the theme in the head, before the page is painted.
+const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
 
-let toggleTheme = (theme) => {
-  if (theme == "dark") {
-    setTheme("light");
-  } else {
-    setTheme("dark");
+function readTheme() {
+  try {
+    const value = localStorage.getItem("theme");
+    return value === "light" || value === "dark" ? value : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+let themePreference = readTheme();
+
+let toggleTheme = () => {
+  themePreference = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(themePreference);
+  try {
+    localStorage.setItem("theme", themePreference);
+  } catch (error) {
+    // The toggle still works when the browser blocks storage.
   }
 };
 
 let setTheme = (theme) => {
-  transTheme();
+  const root = document.documentElement;
+  if (root.dataset.theme === theme) return;
+  if (root.dataset.theme) transTheme();
+  root.dataset.theme = theme;
   setHighlight(theme);
   setGiscusTheme(theme);
 
-  if (theme) {
-    document.documentElement.setAttribute("data-theme", theme);
-
-    // Add class to tables.
-    let tables = document.getElementsByTagName("table");
-    for (let i = 0; i < tables.length; i++) {
-      if (theme == "dark") {
-        tables[i].classList.add("table-dark");
-      } else {
-        tables[i].classList.remove("table-dark");
-      }
-    }
-  } else {
-    document.documentElement.removeAttribute("data-theme");
+  // Some layouts use a stylesheet with its own dark-mode class.
+  const darkClass = root.dataset.darkClass;
+  if (darkClass) {
+    root.classList.remove(darkClass + "-auto");
+    root.classList.toggle(darkClass, theme === "dark");
   }
-  localStorage.setItem("theme", theme);
+
+  for (const table of document.querySelectorAll("table")) {
+    table.classList.toggle("table-dark", theme === "dark");
+  }
 
   // Updates the background of medium-zoom overlay.
   if (typeof medium_zoom !== "undefined") {
@@ -42,13 +53,10 @@ let setTheme = (theme) => {
 };
 
 let setHighlight = (theme) => {
-  if (theme == "dark") {
-    document.getElementById("highlight_theme_light").media = "none";
-    document.getElementById("highlight_theme_dark").media = "";
-  } else {
-    document.getElementById("highlight_theme_dark").media = "none";
-    document.getElementById("highlight_theme_light").media = "";
-  }
+  const light = document.getElementById("highlight_theme_light");
+  const dark = document.getElementById("highlight_theme_dark");
+  if (light) light.media = theme === "dark" ? "none" : "";
+  if (dark) dark.media = theme === "dark" ? "" : "none";
 };
 
 let setGiscusTheme = (theme) => {
@@ -72,15 +80,25 @@ let transTheme = () => {
   }, 500);
 };
 
-let initTheme = (theme) => {
-  if (theme == null || theme == "null") {
-    const userPref = window.matchMedia;
-    if (userPref && userPref("(prefers-color-scheme: dark)").matches) {
-      theme = "dark";
-    }
-  }
+// Only explicit choices are saved. Automatic mode follows device changes.
+function applyTheme() {
+  setTheme(themePreference || (systemTheme.matches ? "dark" : "light"));
+}
 
-  setTheme(theme);
-};
+function syncTheme() {
+  themePreference = readTheme();
+  applyTheme();
+}
 
-initTheme(localStorage.getItem("theme"));
+applyTheme();
+if (systemTheme.addEventListener) {
+  systemTheme.addEventListener("change", applyTheme);
+} else {
+  systemTheme.addListener(applyTheme);
+}
+window.addEventListener("storage", (event) => {
+  if (event.key === "theme" || event.key === null) syncTheme();
+});
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) syncTheme();
+});

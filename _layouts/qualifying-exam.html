@@ -1,0 +1,13 @@
+---
+layout: qualifying
+---
+<header class="note-title">
+  <div>Purdue University · {{ page.title | escape }}</div>
+  <h1>Complex Analysis Qualifying Exam</h1>
+  <p><a href="{{ page.exam_url | escape }}">Original exam (PDF)</a></p>
+</header>
+<div id="exercise-list">
+  {% for item in page.problems %}
+    {% include qualifying-problem.html exam=page problem=item number=forloop.index %}
+  {% endfor %}
+</div>

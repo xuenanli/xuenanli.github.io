@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}" class="latex-dark-auto" data-dark-class="latex-dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page.title | escape }} · Purdue Complex Analysis Qualifying Exam</title>
+    <link rel="stylesheet" href="https://latex.vercel.app/style.css">
+    <link rel="stylesheet" href="{{ '/assets/css/lecture-note.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <style>
+      .theorem-review h2, .exercise h2 {
+        font-size: 1.25rem;
+        line-height: 1.35;
+        margin: 0 0 0.45rem;
+        text-wrap: balance;
+      }
+      .review-heading {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.2rem 1rem;
+      }
+      .review-heading h2 { margin: 0; }
+      .review-heading a, .review-reference { font-size: 1rem; }
+      .review-heading a { line-height: 1.35; }
+      .theorem-review .review-book { margin: 0.9rem 0; text-align: left; }
+      .review-book, .review-book cite { font-style: normal; }
+      .theorem-review .review-book, .theorem-review ul { line-height: 1.55; }
+      .theorem-review ul {
+        margin: 0 0 1.5rem;
+        padding-left: 1.35rem;
+      }
+      .theorem-review .result { margin: 1.05rem 0 0; }
+      .theorem-review .result:first-child { margin-top: 0; }
+      .theorem-review .result h3 { line-height: 1.35; margin-bottom: 0.1rem; }
+      .theorem-review .claim { margin: 0.15rem 0 0; text-align: left; }
+      .theorem-review .claim > strong { font-style: normal; }
+      .review-reference {
+        color: var(--link-visited);
+        line-height: 1.4;
+      }
+      .review-reference a { color: inherit; text-decoration: none; }
+      .review-reference a:hover, .review-reference a:focus { text-decoration: underline; }
+      .theorem-review mjx-container[display="true"] {
+        margin: 0.4em 0 !important;
+      }
+      .theorem-review mjx-container:not([display="true"]) {
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+      }
+      #exercise-list {
+        scroll-margin-top: 1rem;
+      }
+      .exercise ol {
+        margin: 0.5rem 0;
+        padding-left: 2rem;
+      }
+      .exercise li::marker {
+        content: "(" counter(list-item, lower-alpha) ") ";
+        font-style: normal;
+      }
+      .exercise .exercise-source {
+        margin: 0 0 0.25rem;
+        font-size: 1rem;
+      }
+      /* Keep MathJax's visually hidden MathML available without widening the page. */
+      main mjx-assistive-mml {
+        max-width: 1px;
+        height: 1px;
+      }
+      .more-problems {
+        margin-top: 1.5rem;
+        border-top: 1px solid var(--rule);
+      }
+      .more-problems h2 { font-size: 1.4rem; }
+      .more-problems h3 { font-size: 1.12rem; }
+      .more-problems ul {
+        list-style: none;
+        margin: 0.55rem 0;
+        padding: 0;
+      }
+      .more-problems li { margin: 0.5rem 0; }
+      .more-problems a {
+        display: grid;
+        grid-template-columns: 13.5rem 1fr;
+        gap: 0.8rem;
+        text-decoration: none;
+      }
+      .more-problems a span:first-child {
+        font-size: 1rem;
+        align-self: baseline;
+      }
+      .more-problems a span:last-child { color: var(--body-color); }
+      .more-problems a:hover, .more-problems a:focus { text-decoration: underline; }
+      @media (max-width: 38rem) {
+        .more-problems a { display: block; }
+        .more-problems a span { display: block; }
+        .more-problems li { margin-bottom: 0.9rem; }
+      }
+      @media (max-width: 26rem) {
+        .exercise mjx-container[display="true"], .theorem-review mjx-container {
+          font-size: 100% !important;
+        }
+      }
+      @media (max-width: 22rem) {
+        body { padding-inline: 0.75rem; }
+        main mjx-container:not([display="true"]) { font-size: 100% !important; }
+      }
+    </style>
+    {% if site.enable_darkmode %}{% include scripts/theme.html %}{% endif %}
+    {% include scripts/mathjax.html %}
+  </head>
+  <body>
+    {% assign exam_list = '/teaching/complex-qualifying/' | relative_url %}
+    {% if page.examples %}
+      {% assign exam_list = exam_list | append: '#topics' %}
+    {% endif %}
+    <nav class="running-head" aria-label="Exam navigation">
+      <a href="{{ exam_list }}"><span aria-hidden="true">← </span>{% if page.examples %}All topics{% else %}All exams{% endif %}</a>
+      <span class="note-term">
+        {% if site.enable_darkmode %}
+          <button type="button" id="light-toggle" title="Change theme" aria-label="Change theme">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path class="moon" d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"/>
+              <g class="sun">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+              </g>
+            </svg>
+          </button>
+        {% endif %}
+      </span>
+    </nav>
+    <main>
+      {% comment %}Keep punctuation in the inline MathJax box so it cannot wrap alone.{% endcomment %}
+      {{ content | replace: '\).', '.\)' | replace: '\),', ',\)' | replace: '\)?', '?\)' }}
+    </main>
+    <footer>
+      <a href="{{ exam_list }}"><span aria-hidden="true">← </span>{% if page.examples %}All topics{% else %}All complex analysis exams{% endif %}</a>
+    </footer>
+  </body>
+</html>

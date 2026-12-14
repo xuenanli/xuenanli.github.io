@@ -1,0 +1,168 @@
+---
+layout: qualifying-exam
+permalink: /teaching/complex-qualifying/2017-01/
+title: January 2017
+exam_url: https://www.math.purdue.edu/files/academic/grad/qualexams/MA53000/MA53000_2017_JAN.pdf
+diagrams: qualifying-exams/2017-01.html
+problems:
+  - title: What the pole determines about a Taylor radius
+    statement: >-
+      Suppose \(f\) is holomorphic on \(\{\operatorname{Im}z>-3\}\) except for a simple pole
+      at \(2\). What does this imply about the radius of its Taylor series at \(0\)? Answer
+      the same question when the pole is at \(4\) instead.
+    solution:
+      - >-
+        With a pole at \(2\) the radius is exactly \(2\). The disk \(|z|<2\) lies in the
+        holomorphy region, and a larger Taylor disk would extend \(f\) holomorphically
+        across its pole by the identity theorem.
+      - >-
+        With a pole at \(4\) the sharp bounds are \(3\le R\le4\). The disk \(|z|<3\) lies in
+        the given half-plane. A radius larger than \(4\) would again extend \(f\) through
+        its pole, since the series and \(f\) agree by analytic continuation from \(0\) along
+        the positive real axis up to \(4\). Every \(s\in[3,4]\) is possible. For example,
+        \[
+          f_s(z)=\frac1{z-4}+\frac1{z+is}
+        \]
+        has its second pole on or below the boundary of the half-plane, and its nearest pole
+        to \(0\) has modulus \(s\). Thus no single exact radius follows in the second case.
+
+  - title: Two enclosed simple poles
+    statement: >-
+      Evaluate the counterclockwise contour integral \(\displaystyle\int_{|z|=2}
+      e^z/(z-z^2)\,dz\).
+    solution:
+      - >-
+        The denominator \(z(1-z)\) gives simple poles at \(0\) and \(1\), both inside the
+        contour. Their residues are respectively
+        \[
+          \left.\frac{e^z}{1-z}\right|_{z=0}=1,\qquad
+          \left.-\frac{e^z}{z}\right|_{z=1}=-e .
+        \]
+        The residue theorem gives the integral as \(\boxed{2\pi i(1-e)}\).
+      - figure: >-
+          The circle winds once counterclockwise about each pole.
+
+  - title: Arbitrary roots exclude poles
+    statement: >-
+      Let \(\varphi\) be holomorphic on an open set \(\Omega\subset\mathbb C\) except at
+      isolated singularities. Assume that for each positive integer \(k\) one can write
+      \(\varphi=\psi^k\), where \(\psi\) is holomorphic on \(\Omega\) except at isolated
+      singularities and may depend on \(k\). Show that each singularity of \(\varphi\) is
+      removable or essential.
+    solution:
+      - >-
+        If \(\varphi\) had a pole of order \(m\ge1\) at \(a\), choose \(k=m+1\). On a
+        sufficiently small punctured disk about \(a\),
+        \[
+          |\psi(z)|=|\varphi(z)|^{1/k}\longrightarrow\infty
+          \quad(z\to a).
+        \]
+        Therefore \(\psi\) has a pole at \(a\), of some positive integer order \(j\).
+        Raising its Laurent series to the \(k\text{th}\) power gives a pole of order \(kj\) for
+        \(\varphi\), whereas \(kj\ge m+1\). This contradiction rules out poles. The
+        classification of isolated singularities gives the assertion.
+
+  - title: An integral along three sides of a strip
+    statement: >-
+      For \(a,R>0\) let \(\Gamma_{a,R}\) follow straight segments through the points \(R-\pi
+      i,\ a-\pi i,\ a+\pi i,\ R+\pi i\), in that order. Prove that
+      \[
+        E_a(z)=\lim_{R\to\infty}\int_{\Gamma_{a,R}}
+               \frac{\exp(e^\zeta)}{\zeta-z}\,d\zeta
+      \]
+      exists and is holomorphic on \(H_a=\{z:\operatorname{Re}z<a\}\). Show also that
+      \(E_a=E_b\) on \(H_a\) whenever \(a<b\).
+    solution:
+      - >-
+        For \(R>a\) the entire path lies in \(\operatorname{Re}\zeta\ge a\). For \(z\in
+        H_a\) the finite path integral is holomorphic in \(z\), since one can differentiate
+        its integrand in \(z\) under each finite parameter integral. In fact if \(K\subset
+        H_a\) is compact, then \(d=a-\max_{z\in K}\operatorname{Re}z>0\) and \(|\zeta-z|\ge
+        d\) on the path for all \(z\in K\).
+      - >-
+        On either horizontal segment \(\zeta=x\pm\pi i\), so
+        \[
+          \left|\exp(e^\zeta)\right|=\exp(-e^x).
+        \]
+        For \(S>R>a\) the two finite path integrals differ only along their horizontal
+        tails. Their difference is bounded, uniformly on \(K\), by
+        \[
+          \begin{aligned}
+            \frac2d\int_R^S e^{-e^x}\,dx
+            &\le\frac2d\int_R^\infty e^{-x}\,dx\\
+            &=\frac{2e^{-R}}d .
+          \end{aligned}
+        \]
+        Here \(e^x\ge x\). The Cauchy criterion gives a locally uniform limit on \(H_a\),
+        and the locally uniform limit theorem proves that \(E_a\) is holomorphic.
+      - >-
+        For \(a<b<R\), subtract the integrals for \(a\) and \(b\). The common horizontal
+        parts cancel, leaving the clockwise boundary of \([a,b]+i[-\pi,\pi]\). For a fixed
+        \(z\in H_a\) its only possible integrand singularity in \(\zeta\) is \(z\), strictly
+        to the left of the rectangle. Cauchy’s theorem gives zero. Taking \(R\to\infty\)
+        proves \(E_a(z)=E_b(z)\).
+      - figure: >-
+          Left, the path for \(c=a\) or \(b\). Right, the clockwise rectangle left after
+          subtracting the two integrals.
+
+  - title: A disk and an upper half-disk
+    statement: >-
+      Find a biholomorphic map between the open unit disk and its upper half
+      \(D^+=\{z:|z|<1,\ \operatorname{Im}z>0\}\). You may specify a composition by
+      explaining its factors.
+    solution:
+      - >-
+        Start with \(D^+\). The map \(q=(1+z)/(1-z)\) takes it onto the first quadrant,
+        since
+        \[
+          \operatorname{Re}q=\frac{1-|z|^2}{|1-z|^2},\qquad
+          \operatorname{Im}q=\frac{2\operatorname{Im}z}{|1-z|^2}.
+        \]
+        Conversely \(z=(q-1)/(q+1)\) lies in \(D^+\) for every \(q\) in the first quadrant
+        by the same identities.
+      - >-
+        Next \(v=q^2\) maps the quadrant biholomorphically onto the upper half-plane,
+        doubling arguments from \((0,\pi/2)\) to \((0,\pi)\). Finally \(w=(v-i)/(v+i)\)
+        takes the upper half-plane to the disk, with inverse \(v=i(1+w)/(1-w)\). These maps
+        give the required equivalence. To go from the disk to \(D^+\), apply the three
+        inverse maps in reverse order, taking the square root with argument in
+        \((0,\pi/2)\).
+      - figure: >-
+          The open upper half-disk maps through the first quadrant and upper half-plane onto
+          the open disk.
+
+  - title: Sublinear growth of a harmonic function
+    statement: >-
+      Suppose \(u\) is harmonic on \(\mathbb C\) and \(|u(z)|\le\sqrt{|z|}\) everywhere.
+      Prove that \(u\) is constant.
+    solution:
+      - >-
+        The bound gives \(u(0)=0\). On \(|z|<R\), the harmonic function \(h_R=\sqrt R+u\) is
+        positive because \(u(z)\ge-\sqrt{|z|}>-\sqrt R\). Fix \(z\) and write \(r=|z|<R\).
+        Harnack’s inequality, with \(h_R(0)=\sqrt R\), yields
+        \[
+          \frac{R-r}{R+r}\sqrt R\le h_R(z)
+          \le\frac{R+r}{R-r}\sqrt R .
+        \]
+        Subtracting \(\sqrt R\) shows that \(|u(z)|\le 2r\sqrt R/(R-r)\). Let \(R\to\infty\)
+        with \(z\) fixed. The right side tends to zero, so \(u\equiv0\).
+
+  - title: An entire function tending to infinity
+    statement: >-
+      Prove that if \(P\) is entire and \(|P(z)|\to\infty\) as \(|z|\to\infty\), then \(P\)
+      is a polynomial.
+    solution:
+      - >-
+        For small nonzero \(w\), \(P(1/w)\ne0\), and \(G(w)=1/P(1/w)\to0\). The removable
+        singularity theorem extends \(G\) holomorphically by \(G(0)=0\). Its zero has finite
+        order \(m\ge1\), since \(G\) is nonzero off \(0\) in a small disk. Thus
+        \(P(1/w)=1/G(w)\) has a pole of order \(m\) at zero.
+      - >-
+        As \(|z|\to\infty\), its Laurent expansion gives
+        \[
+          P(z)=\sum_{j=0}^m a_j z^j+O(1/z).
+        \]
+        Subtract the displayed polynomial. The difference is entire, tends to zero at
+        infinity, and is bounded on every closed disk. It is therefore bounded everywhere
+        and is identically zero by Liouville’s theorem and its limit at infinity.
+---

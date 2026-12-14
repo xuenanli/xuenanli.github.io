@@ -1,0 +1,42 @@
+{% case include.number %}
+{% when 1 %}
+  <svg viewBox="0 0 430 184" style="{{ diagram_style }};max-width:28rem" fill="currentColor" role="img" aria-labelledby="lemniscate-title">
+    <title id="lemniscate-title">A lemniscate crosses at 0. Its left lobe winds clockwise around −π/2 and its right lobe winds counterclockwise around π/2.</title>
+    <g opacity="0.65">
+      <path d="M16 100H379M200 175V15" stroke="currentColor"/>
+      <path d="{{ arrow }}" transform="translate(379 100) scale(.78)"/>
+      <path d="{{ arrow }}" transform="translate(200 15) rotate(-90) scale(.78)"/>
+    </g>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <path d="M200 100
+               C209.69 109.69 219.37 119.43 230.56 128.23
+               S254.55 145.03 269.77 149.33
+               S303.17 153.91 319.27 145.64
+               S348 119.37 348 100
+               S335.36 62.62 319.27 54.36
+               S284.99 46.36 269.77 50.67
+               S241.74 62.97 230.56 71.77
+               S209.69 90.31 200 100
+               S180.63 119.43 169.44 128.23
+               S145.45 145.03 130.23 149.33
+               S96.83 153.91 80.73 145.64
+               S52 119.37 52 100
+               S64.64 62.62 80.73 54.36
+               S115.01 46.36 130.23 50.67
+               S158.26 62.97 169.44 71.77
+               S190.31 90.31 200 100Z"
+            fill="none" stroke="currentColor" stroke-width="2.3"/>
+      <path d="{{ arrow }}" transform="translate(109.37 47.67)"/>
+      <path d="{{ arrow }}" transform="translate(109.37 152.33) rotate(180)"/>
+      <path d="{{ arrow }}" transform="translate(290.63 47.67) rotate(180)"/>
+      <path d="{{ arrow }}" transform="translate(290.63 152.33)"/>
+    </g>
+    <circle cx="95.35" cy="100" r="3"/>
+    <circle cx="304.65" cy="100" r="3"/>
+    <text x="95.35" y="123" text-anchor="middle">−π/2</text>
+    <text x="304.65" y="123" text-anchor="middle">π/2</text>
+    <text x="184" y="73">0</text>
+    <text x="389" y="105">Re <tspan font-style="italic">z</tspan></text>
+    <text x="210" y="21">Im <tspan font-style="italic">z</tspan></text>
+  </svg>
+{% endcase %}

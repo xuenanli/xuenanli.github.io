@@ -1,0 +1,76 @@
+{% case include.number %}
+{% when 1 %}
+  <svg viewBox="0 0 320 210" style="{{ diagram_style }}" fill="currentColor" role="img" aria-labelledby="comparison-title">
+    <title id="comparison-title">The counterclockwise unit circle encloses the triple zero at the origin.</title>
+    <path d="M140 105L216.21 61" stroke="currentColor" stroke-dasharray="5 4" opacity="0.65"/>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <circle cx="140" cy="105" r="88" fill="none" stroke="currentColor" stroke-width="2.3"/>
+      <path d="{{ arrow }}" transform="translate(140 17) rotate(180)"/>
+      <path d="{{ arrow }}" transform="translate(140 193)"/>
+    </g>
+    <circle cx="140" cy="105" r="3"/>
+    <text x="135" y="126">0</text>
+    <text x="228" y="62">|z| = 1</text>
+  </svg>
+{% when 2 %}
+  <svg viewBox="0 0 368 182" style="{{ diagram_style }}" fill="currentColor" role="img" aria-labelledby="rational-title">
+    <title id="rational-title">The counterclockwise unit circle contains the pole r₊. The pole r₋ lies to its left, outside the circle.</title>
+    <g opacity="0.65">
+      <path d="M12 91H313" stroke="currentColor"/>
+      <path d="{{ arrow }}" transform="translate(313 91) scale(.78)"/>
+    </g>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <circle cx="202" cy="91" r="74" fill="none" stroke="currentColor" stroke-width="2.3"/>
+      <path d="{{ arrow }}" transform="translate(202 17) rotate(180)"/>
+      <path d="{{ arrow }}" transform="translate(202 165)"/>
+    </g>
+    <circle cx="33.22" cy="91" r="3"/>
+    <circle cx="185.78" cy="91" r="3"/>
+    <text x="25" y="112" font-style="italic">r<tspan dy="4" font-size="13">−</tspan></text>
+    <text x="178" y="112" font-style="italic">r<tspan dy="4" font-size="13">+</tspan></text>
+    <text x="283" y="112">1</text>
+    <text x="324" y="96">Re <tspan font-style="italic">z</tspan></text>
+  </svg>
+{% when 5 %}
+  <svg viewBox="0 0 332 226" style="{{ diagram_style }}" fill="currentColor" role="img" aria-labelledby="sector-title">
+    <title id="sector-title">A sector of angle 2π/3 encloses the pole at exp(iπ/3). Its outer arc goes counterclockwise and its inner arc clockwise.</title>
+    <path d="M110 168.75L124 193H152" fill="none" stroke="currentColor" opacity="0.65" stroke-dasharray="4 3"/>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <path d="M152 193H294A170 170 0 0 0 39 45.78L110 168.75A28 28 0 0 1 152 193Z"
+            stroke="currentColor" stroke-width="2.3" fill="none"/>
+      <path d="{{ arrow }}" transform="translate(223 193)"/>
+      <path d="{{ arrow }}" transform="translate(209 45.78) rotate(-150)"/>
+      <path d="{{ arrow }}" transform="translate(74.5 107.27) rotate(60)"/>
+      <path d="{{ arrow }}" transform="translate(138 168.75) rotate(30)"/>
+    </g>
+    <circle cx="165" cy="121.99" r="3"/>
+    <text x="175" y="127" font-style="italic">e<tspan dy="-7" font-size="12">iπ/3</tspan></text>
+    <text x="119" y="215">0</text>
+    <g font-style="italic">
+      <text x="215" y="215">L<tspan dy="4" font-size="13">1</tspan></text>
+      <text x="293" y="215">R</text>
+      <text x="221" y="38">C<tspan dy="4" font-size="13">R</tspan></text>
+      <text x="12" y="37">Rω</text>
+      <text x="44" y="115">L<tspan dy="4" font-size="13">2</tspan></text>
+    </g>
+  </svg>
+{% when 7 %}
+  <svg viewBox="0 0 326 210" style="{{ diagram_style }}" fill="currentColor" role="img" aria-labelledby="poisson-title">
+    <title id="poisson-title">An angle t measured counterclockwise from the positive real axis locates the boundary point (cos t, sin t).</title>
+    <g fill="none" stroke="currentColor" opacity="0.65">
+      <path d="M194.02 40.64L134 105H222" stroke-dasharray="5 4"/>
+      <path d="M160 105A26 26 0 0 0 151.73 85.98"/>
+    </g>
+    <g style="color:var(--link-visited)" fill="currentColor">
+      <circle cx="134" cy="105" r="88" fill="none" stroke="currentColor" stroke-width="2.3"/>
+      <path d="{{ arrow }}" transform="translate(134 17) rotate(180)"/>
+      <path d="{{ arrow }}" transform="translate(134 193)"/>
+    </g>
+    <circle cx="134" cy="105" r="3"/>
+    <circle cx="194.02" cy="40.64" r="3"/>
+    <text x="129" y="126">0</text>
+    <text x="166" y="96" font-style="italic">t</text>
+    <text x="231" y="111">1</text>
+    <text x="204" y="37">(cos <tspan font-style="italic">t</tspan>, sin <tspan font-style="italic">t</tspan>)</text>
+  </svg>
+{% endcase %}

@@ -1,0 +1,149 @@
+---
+layout: qualifying-exam
+permalink: /teaching/complex-qualifying/2020-08/
+title: August 2020
+exam_url: https://www.math.purdue.edu/files/academic/grad/qualexams/MA53000/MA53000_2020_AUG.pdf
+diagrams: qualifying-exams/2020-08.html
+problems:
+  - title: An integral with two upper-half-plane poles
+    statement: >-
+      Evaluate \(\displaystyle\int_{-\infty}^{\infty}\frac{dx}{(x^2+1)(x^2+4)}\).
+    solution:
+      - >-
+        Let \(F(z)=1/((z^2+1)(z^2+4))\). Close \([-R,R]\) with the upper semicircle from
+        \(R\) to \(-R\), taking \(R>2\). The enclosed poles are simple and have residues
+        \[
+          \begin{aligned}
+            \operatorname{Res}_{i}F&=\frac{1}{2i(3)}=\frac1{6i},\\
+            \operatorname{Res}_{2i}F&=\frac{1}{4i(-3)}=-\frac1{12i}.
+          \end{aligned}
+        \]
+      - figure: >-
+          The diameter goes to the right and the semicircle returns counterclockwise,
+          enclosing both poles.
+      - >-
+        The arc integral is at most \(\pi R/((R^2-1)(R^2-4))\) in absolute value and tends
+        to zero. The real integral converges absolutely by its \(O(|x|^{-4})\) decay.
+        Passing to the limit in the residue theorem gives \(2\pi
+        i(1/(6i)-1/(12i))=\boxed{\pi/6}\).
+
+  - title: Self-maps of an exterior disk
+    statement: >-
+      Let \(f\) be holomorphic on \(\Omega=\{z:|z|>2\}\), with \(f(\Omega)\subseteq\Omega\).
+    parts:
+      - >-
+        Can infinity be an essential singularity of \(f\)? Explain.
+      - >-
+        If \(f(z)\to\infty\) as \(z\to\infty\), prove \(|f(z)|\ge |z|\) throughout
+        \(\Omega\).
+    solution:
+      - part: a
+        text: >-
+          For \(0<|w|<1\) set \(g(w)=2/f(2/w)\). The image condition gives \(|g(w)|<1\), so
+          \(g\) extends holomorphically across \(0\). If \(g(0)\ne0\), then
+          \(f(2/w)=2/g(w)\) also extends holomorphically across zero. If \(g(0)=0\), the
+          zero has finite order, since \(g\) is nonzero on the punctured disk. Then \(2/g\)
+          has a pole. These alternatives rule out an essential singularity at infinity.
+      - part: b
+        text: >-
+          Under the extra hypothesis, \(g(0)=0\). Schwarz’s lemma gives \(|g(w)|\le |w|\) on
+          the unit disk. Taking \(w=2/z\) yields \(2/|f(z)|\le2/|z|\), as claimed.
+
+  - title: Maximizers of a polynomial
+    statement: >-
+      Find every point with \(|z|\le1\) at which \(|z^3+z^9|\) reaches its largest value.
+    solution:
+      - >-
+        The triangle inequality gives \(|z^3+z^9|\le |z|^3+|z|^9\le2\), and \(z=1\) attains
+        \(2\). Equality forces \(|z|=1\). On that circle, \(|z^3+z^9|=|1+z^6|\) reaches
+        \(2\) exactly when \(z^6=1\), since the two unit summands must point in the same
+        direction. Thus the maximizers are \(\boxed{e^{ik\pi/3},\;k=0,\ldots,5}\).
+
+  - title: A primitive on an exterior annulus
+    statement: >-
+      Let \(A\) be a finite set, \(R=\max_{a\in A}|a|\), and \(f\) holomorphic on \(\mathbb
+      C\setminus A\). If \(\sum_{a\in A}\operatorname{Res}_a f=0\), prove that \(f\) has a
+      holomorphic primitive on \(\{|z|>R\}\).
+    solution:
+      - >-
+        Expand \(f(z)=\sum_{n\in\mathbb Z}c_nz^n\) on \(R<|z|<\infty\). Choose \(s>R\). The
+        coefficient formula and residue theorem on the counterclockwise circle of radius
+        \(s\) give
+        \[
+          \begin{aligned}
+            c_{-1}&=\frac{1}{2\pi i}\int_{|z|=s} f(z)\,dz\\
+                  &=\sum_{a\in A}\operatorname{Res}_a f=0.
+          \end{aligned}
+        \]
+      - figure: >-
+          A single positively oriented circle encloses all points of \(A\).
+      - >-
+        All remaining Laurent monomials admit single-valued primitives. Termwise integration
+        of the Laurent series on its annulus gives
+        \[
+          F(z)=\sum_{n\ne-1}\frac{c_n}{n+1}z^{n+1}.
+        \]
+        On compact subannuli this series converges locally uniformly, by absolute
+        convergence of the original Laurent series and \(|n+1|\ge1\). Its derivative is
+        \(f\).
+
+  - title: A bounded function on a slit plane
+    statement: >-
+      Remove the curve \(\sigma=\{t+i\sin t:t\ge0\}\) from \(\mathbb C\). Prove that the
+      remaining domain supports a bounded, nonconstant holomorphic function.
+    solution:
+      - >-
+        The plane homeomorphism \(T(x+iy)=x+i(y-\sin x)\) sends \(\sigma\) onto
+        \([0,\infty)\). Indeed, its continuous inverse is \(T^{-1}(u+iv)=u+i(v+\sin u)\).
+        The plane slit along \([0,\infty)\) is simply connected because the branch of the
+        square root with \(0<\arg z<2\pi\) maps it bijectively and conformally onto the
+        upper half-plane.
+      - >-
+        Simple connectivity is preserved by homeomorphisms. Hence \(\Omega=\mathbb
+        C\setminus\sigma\) is a nonempty simply connected proper plane domain. The Riemann
+        mapping theorem provides a biholomorphism from \(\Omega\) to the unit disk. This is
+        the required bounded nonconstant function.
+
+  - title: Harmonic extension through a boundary arc
+    statement: >-
+      The disk Poisson kernel is
+      \[
+        \begin{aligned}
+          P(z,\theta)&=\frac{1-|z|^2}{2\pi|e^{i\theta}-z|^2}\\
+                     &=\frac1{2\pi}\operatorname{Re}\frac{e^{i\theta}+z}{e^{i\theta}-z}.
+        \end{aligned}
+      \]
+      Suppose real, continuous boundary data \(\phi\) on \([0,2\pi]\) satisfy
+      \(\phi(0)=\phi(2\pi)\) and vanish on a nonempty interval \((\alpha,\beta)\). Prove
+      that their disk Dirichlet solution \(u\) extends harmonically to \(\mathbb
+      C\setminus\sigma\), where \(\sigma=\{e^{i\theta}:\beta\le\theta\le2\pi+\alpha\}\). If
+      \(u\) admits a harmonic extension to all of \(\mathbb C\), prove that \(\phi\)
+      vanishes everywhere.
+    solution:
+      - >-
+        Extend \(\phi\) periodically. Because the missing open arc has zero boundary data,
+        the Poisson formula in the disk is \(u=\operatorname{Re}H\), where
+        \[
+          H(z)=\frac1{2\pi}\int_{\beta}^{2\pi+\alpha}
+                   \phi(\theta)\frac{e^{i\theta}+z}{e^{i\theta}-z}\,d\theta .
+        \]
+      - figure: >-
+          Integration follows the solid arc in increasing \(\theta\) from \(\beta\) to
+          \(2\pi+\alpha\).
+      - >-
+        For compact subsets of \(\mathbb C\setminus\sigma\), the denominator stays uniformly
+        away from zero over the integration range. Differentiation under the integral there
+        proves that \(H\) is holomorphic, so \(\operatorname{Re}H\) is the desired
+        extension.
+      - >-
+        Suppose \(U\) is an entire harmonic extension. The complement of the proper closed
+        arc \(\sigma\) is connected (one can move between the disk and its exterior through
+        the omitted arc). Harmonic uniqueness by real analyticity gives
+        \(U=\operatorname{Re}H\) throughout that complement.
+      - >-
+        When \(|z|\ge2\), the kernel quotient in \(H\) has modulus at most
+        \((|z|+1)/(|z|-1)\le3\). Thus \(U\) is bounded outside the disk of radius two and,
+        by continuity, also on that closed disk. Liouville’s theorem for harmonic functions
+        makes \(U\) constant. Its continuous boundary values are \(\phi\), and these vanish
+        on a nonempty arc, so the constant is zero.
+---

@@ -1,0 +1,37 @@
+---
+layout: page
+permalink: /teaching/complex-qualifying/
+title: Complex Analysis Qualifying Exams
+---
+
+{% include qualifying-exam-source.html %}
+
+<p style="margin-bottom: 2rem;">
+  The goal of this website is to help students who are preparing for Purdue’s Complex Analysis Qualifying Exam
+  develop their problem-solving skills and gain familiarity with the types of questions that appear on the exam.
+  Students are encouraged to attempt each problem independently before consulting the worked solutions
+  and to critically examine each step of the reasoning.
+</p>
+
+{% assign exams = site.pages | where: "layout", "qualifying-exam" | sort: "url" | reverse %}
+<ul class="row mx-0 pl-4">
+  {% for exam in exams %}
+    <li class="col-6 col-sm-3 pl-0 mb-2"><a href="{{ exam.url | relative_url }}">{{ exam.title | escape }}</a></li>
+  {% endfor %}
+</ul>
+
+<h2 id="topics" class="h4 mt-4 mb-3" style="scroll-margin-top: 5rem;">Problems by topic</h2>
+<p>
+  The topics follow the sequence in Stein and Shakarchi’s
+  <a href="https://www.fing.edu.uy/~cerminar/Complex_Analysis.pdf"><cite>Complex Analysis</cite></a> (textbook for MATH 530).
+  Each topic page pairs key theorems for review with practice problems from recent qualifying exams.
+  Students preparing for the qualifying exam should be able to reproduce the proofs of these theorems
+  and apply them to unfamiliar problems.
+</p>
+
+{% assign topics = site.pages | where: "layout", "qualifying-topic" | sort: "topic_order" %}
+<ul class="pl-4">
+  {% for topic in topics %}
+    <li class="mb-2"><a href="{{ topic.url | relative_url }}">{{ topic.title | escape }}</a></li>
+  {% endfor %}
+</ul>
