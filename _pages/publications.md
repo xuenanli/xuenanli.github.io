@@ -20,6 +20,6 @@ nav_order: 3
 
 <div class="publications">
 
-{% bibliography -f {{ site.scholar.bibliography }} -q @*[status=published] %}
+{% bibliography -f {{ site.scholar.bibliography }} -q @*[status=published || status=accepted] %}
 
 </div>
